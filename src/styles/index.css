@@ -331,3 +331,35 @@ code {
     opacity: 0;
   }
 }
+
+/* The static block of index.html, until the app replaces it. */
+.boot {
+  display: flex;
+  min-height: 100svh;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 24px;
+  background: var(--page-bg);
+  color: var(--gray-900);
+  text-align: center;
+}
+.boot-title {
+  margin: 0;
+  font-size: 2rem;
+  font-weight: 800;
+}
+.boot-text,
+.boot-status,
+.boot-links {
+  max-width: 26rem;
+  margin: 0;
+  color: var(--gray-600);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+.boot-links {
+  font-size: 0.78rem;
+  text-decoration: underline;
+}

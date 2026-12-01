@@ -159,15 +159,19 @@ describe("user", () => {
 
   it("refunds everything when a construction is cancelled", () => {
     const user = newUser();
+    // The laboratory needs a habitat of level 2 first.
+    user.homeColony.planet.levels.habitat = 2;
     user.startConstruction("laboratory", T0);
     expect(user.startConstruction("laboratory", T0)).toBe(false);
 
     const rich = newUser();
+    rich.homeColony.planet.levels.habitat = 2;
     setBalance(rich, { metal: 1000, food: 0, offlinium: 1000 });
     rich.startConstruction("laboratory", T0);
     expect(rich.cancelConstruction()).toBe(true);
     expect(rich.getResources()).toEqual({ metal: 1000, food: 0, offlinium: 1000 });
-    expect(rich.homeColony.planet.usedFields).toBe(0);
+    // Only the two habitat levels are left.
+    expect(rich.homeColony.planet.usedFields).toBe(2);
   });
 
   it("buys construction time with Offlinium: 1 per 10 s", () => {
@@ -532,6 +536,7 @@ describe("spaceport", () => {
     expect(getBuildingCost("spaceport", 1)).toEqual({ metal: 600, offlinium: 200 });
     const user = newUser();
     expect(user.homeColony.planet.levels.spaceport).toBe(0);
+    user.homeColony.planet.levels.laboratory = 2;
     setBalance(user, { metal: 1000, food: 0, offlinium: 1000 });
     expect(user.startConstruction("spaceport", T0)).toBe(true);
     user.advance(T0 + getConstructionMs("spaceport", 1), 0);

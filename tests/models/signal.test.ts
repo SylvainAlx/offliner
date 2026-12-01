@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { decodeSignal, encodeSignal, type RadarSignal } from "../../src/models/signal";
 import { User } from "../../src/models/user";
 import { getRadarMessageLength } from "../../src/models/buildings";
+import { Colony } from "../../src/models/colony";
 
 const SIGNAL: Omit<RadarSignal, "id"> = {
   planetName: "Velgol II",
@@ -53,18 +54,18 @@ describe("radar signals", () => {
     expect(decodeSignal(forged)).toEqual({ ok: false, error: "content" });
   });
 
-  it("emits from a planet with a radar, signed by a known inhabitant", () => {
+  it("emits from a planet with a radar, signed by its leader", () => {
     const user = new User("Joueur", 0);
     const home = user.homeColony;
     const leader = user.leader!;
-    expect(user.emitSignal(home.id, leader.id, "Bonjour", 1000)).toBeNull();
+    expect(user.emitSignal(home.id, "Bonjour", 1000)).toBeNull();
     home.planet.levels.radar = 1;
     expect(getRadarMessageLength(1)).toBe(100);
-    expect(user.emitSignal(home.id, leader.id, "x".repeat(101), 1000)).toBeNull();
-    expect(user.emitSignal(home.id, "unknown", "Bonjour", 1000)).toBeNull();
-    expect(user.emitSignal(home.id, leader.id, "   ", 1000)).toBeNull();
+    expect(user.emitSignal(home.id, "x".repeat(101), 1000)).toBeNull();
+    expect(user.emitSignal("unknown", "Bonjour", 1000)).toBeNull();
+    expect(user.emitSignal(home.id, "   ", 1000)).toBeNull();
 
-    const sent = user.emitSignal(home.id, leader.id, "  Bonjour l'univers  ", 1000)!;
+    const sent = user.emitSignal(home.id, "  Bonjour l'univers  ", 1000)!;
     expect(sent).toMatchObject({
       planetName: home.planet.name,
       planetSeed: home.planet.seed,
@@ -78,10 +79,35 @@ describe("radar signals", () => {
     expect(user.stats.signalsSent).toBe(1);
   });
 
+  it("signs a colony's signal with that colony's leader", () => {
+    const user = new User("Joueur", 0);
+    const colony = new Colony({ foundedAt: 0, systemPlanetId: "a" });
+    colony.planet.levels.radar = 1;
+    user.addColony(colony);
+    const leader = user.getLeader(colony.id)!;
+    expect(leader.id).not.toBe(user.getLeader(user.homeColonyId)!.id);
+
+    expect(user.emitSignal(colony.id, "Bonjour", 1000)).toMatchObject({
+      authorName: leader.name,
+      authorTitle: leader.title,
+      authorSeed: leader.seed,
+    });
+  });
+
+  it("emits nothing from a planet left without a leader", () => {
+    const user = new User("Joueur", 0);
+    user.homeColony.planet.levels.radar = 1;
+    // Only a damaged save can lack a leader: no one else may sign instead.
+    user.advance(3 * 7 * 24 * 60 * 60 * 1000, 0);
+    user.notables = user.notables.filter((notable) => notable.role !== "leader");
+    expect(user.notables.length).toBeGreaterThan(0);
+    expect(user.emitSignal(user.homeColonyId, "Bonjour", 1000)).toBeNull();
+  });
+
   it("receives other players' signals once, and recognizes its own", () => {
     const sender = new User("Autre", 0);
     sender.homeColony.planet.levels.radar = 2;
-    const code = sender.emitSignal(sender.homeColonyId, sender.leader!.id, "Ohé !", 5000)!.code;
+    const code = sender.emitSignal(sender.homeColonyId, "Ohé !", 5000)!.code;
 
     const user = new User("Joueur", 0);
     expect(user.receiveSignal(code, 6000)).toEqual({ status: "noRadar" });

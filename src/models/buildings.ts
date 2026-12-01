@@ -139,6 +139,49 @@ export const BUILDINGS: Record<BuildingType, BuildingDefinition> = {
   },
 };
 
+// --- Unlocking ---------------------------------------------------------------
+
+/**
+ * What a planet needs, among its own buildings, before it can start a building
+ * it does not have yet. Mine, farm and reactor are open from the start.
+ */
+export const BUILDING_REQUIREMENTS: Record<BuildingType, Partial<BuildingLevels>> = {
+  metalMine: {},
+  farm: {},
+  reactor: {},
+  habitat: { metalMine: 1, farm: 1 },
+  depot: { habitat: 1 },
+  laboratory: { habitat: 2 },
+  radar: { laboratory: 1 },
+  spaceport: { laboratory: 2 },
+};
+
+export interface BuildingRequirement {
+  type: BuildingType;
+  level: number;
+  isMet: boolean;
+}
+
+export function getRequirements(type: BuildingType, levels: BuildingLevels): BuildingRequirement[] {
+  return BUILDING_TYPES.flatMap((required) => {
+    const level = BUILDING_REQUIREMENTS[type][required];
+    return level ? [{ type: required, level, isMet: levels[required] >= level }] : [];
+  });
+}
+
+/**
+ * Only a building not built yet can be locked: one already standing (in a game
+ * older than the requirements, or after a prerequisite was demolished) can
+ * always be upgraded.
+ */
+export function isBuildingLocked(type: BuildingType, levels: BuildingLevels): boolean {
+  return levels[type] <= 0 && getRequirements(type, levels).some((item) => !item.isMet);
+}
+
+export function describeRequirement({ type, level }: Pick<BuildingRequirement, "type" | "level">): string {
+  return `${BUILDINGS[type].label} niv. ${level}`;
+}
+
 /** Characters a radar signal can carry per radar level, up to a maximum. */
 export const RADAR_MESSAGE_CHARS_PER_LEVEL = 100;
 export const RADAR_MESSAGE_MAX_CHARS = 500;

@@ -12,10 +12,19 @@ export default function Header({
   onMenuOpen: () => void;
 }) {
   const notablesToCustomize = useUser((state) => state.user.notablesToCustomize);
+  const claimableCount = useUser((state) => state.user.claimableAchievementIds.length);
   const score = useUser((state) => state.user.score);
   const offlineCountdownMs = useOnlineStatus(
     (state) => state.offlineCountdownMs,
   );
+
+  // What is waiting behind the menu button, on small screens.
+  const pending = [
+    notablesToCustomize > 0 &&
+      `${notablesToCustomize} habitant${notablesToCustomize > 1 ? "s" : ""} à personnaliser`,
+    claimableCount > 0 &&
+      `${claimableCount} récompense${claimableCount > 1 ? "s" : ""} à réclamer`,
+  ].filter(Boolean);
 
   return (
     <header className="text-center px-5 pt-9 pb-5 max-w-270 mx-auto w-full max-md:px-4 max-md:pt-5 max-md:pb-4">
@@ -24,17 +33,13 @@ export default function Header({
           className="relative hidden max-md:block max-md:mr-auto w-11 h-11 p-0 border border-(--gray-200) rounded-[13px] bg-white/80 text-(--gray-800) cursor-pointer font-[inherit] text-[1.25rem] leading-none"
           type="button"
           onClick={onMenuOpen}
-          aria-label={
-            notablesToCustomize > 0
-              ? `Ouvrir le menu, ${notablesToCustomize} habitant${notablesToCustomize > 1 ? "s" : ""} à personnaliser`
-              : "Ouvrir le menu"
-          }
+          aria-label={["Ouvrir le menu", ...pending].join(", ")}
           aria-haspopup="menu"
           aria-expanded={isMenuOpen}
           aria-controls="app-navigation"
         >
           <span aria-hidden="true">☰</span>
-          {notablesToCustomize > 0 && (
+          {pending.length > 0 && (
             <span
               className="absolute -top-1 -right-1 size-3.5 rounded-full border-2 border-(--page-bg) bg-(--green-solid)"
               aria-hidden="true"
@@ -60,7 +65,8 @@ export default function Header({
           />
         </div>
       </div>
-      <div className="mt-3 flex flex-col gap-2">
+      {/* One line when there is room; the resources move below otherwise. */}
+      <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2">
         <ColonySelector />
         <ResourceBar />
       </div>

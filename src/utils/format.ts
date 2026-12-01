@@ -61,6 +61,13 @@ function formatDuration(ms: number): string {
   return parts.join(" ");
 }
 
+/** A gain or a loss in whole units, "+63" or "−12": below one unit, just "0". */
+export function formatSigned(value: number): string {
+  const units = Math.floor(Math.abs(value));
+  if (units === 0) return "0";
+  return `${value > 0 ? "+" : "−"}${units.toLocaleString("fr-FR")}`;
+}
+
 export const formatCountdown = (milliseconds: number): string => {
   const totalSeconds = Math.max(0, Math.ceil(milliseconds / 1000));
   const hours = Math.floor(totalSeconds / 3600);

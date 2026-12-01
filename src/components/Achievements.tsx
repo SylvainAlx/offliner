@@ -1,8 +1,14 @@
 import { useMemo } from "react";
-import { getAchievements, type AchievementCategory } from "../models/achievement";
+import {
+  ACHIEVEMENT_TIER_LABELS,
+  getAchievements,
+  type AchievementCategory,
+} from "../models/achievement";
+import { formatAmount, RESOURCE_ICONS } from "../models/resources";
 import { useOnlineStatus } from "../stores/onlineStatusStore";
 import { useUser } from "../stores/userStore";
 import { formatDuration } from "../utils/format";
+import Button from "./ui/Button";
 import Card from "./ui/Card";
 
 const CATEGORY_CLASSES: Record<AchievementCategory, string> = {
@@ -28,12 +34,19 @@ const CATEGORIES: Array<{ name: AchievementCategory; icon: string; description: 
 
 export default function Achievements() {
   const user = useUser((state) => state.user);
+  const claimAchievement = useUser((state) => state.claimAchievement);
+  const claimAllAchievements = useUser((state) => state.claimAllAchievements);
   const totalOfflineMs = useOnlineStatus((state) => state.totalOfflineMs);
   const achievements = useMemo(
     () => getAchievements(user, totalOfflineMs),
     [user, totalOfflineMs],
   );
   const unlockedCount = achievements.filter((achievement) => achievement.unlocked).length;
+  const claimable = achievements.filter((achievement) => achievement.claimable);
+  const claimableOfflinium = claimable.reduce(
+    (total, achievement) => total + achievement.reward,
+    0,
+  );
 
   return (
     <Card
@@ -41,11 +54,16 @@ export default function Achievements() {
       title="Succès"
       subtitle="Chaque étape franchie donne une nouvelle raison de rester déconnecté."
     >
-      <div className="w-full border-b border-(--gray-100) pb-3">
+      <div className="flex w-full flex-wrap items-center justify-between gap-3 border-b border-(--gray-100) pb-3">
         <p className="m-0 text-[0.82rem] font-medium text-(--gray-600)">
           {unlockedCount} succès débloqué{unlockedCount > 1 ? "s" : ""} sur{" "}
           {achievements.length}
         </p>
+        {claimable.length > 1 && (
+          <Button onClick={claimAllAchievements}>
+            Tout réclamer : +{formatAmount(claimableOfflinium)} {RESOURCE_ICONS.offlinium}
+          </Button>
+        )}
       </div>
 
       {CATEGORIES.map((category) => {
@@ -117,6 +135,12 @@ export default function Achievements() {
                       <p className="mt-1.5 mb-0 text-[0.74rem] leading-snug text-(--gray-600)">
                         {achievement.description}
                       </p>
+                      <p className="mt-1.5 mb-0 text-[0.68rem] font-semibold text-(--gray-600)">
+                        {ACHIEVEMENT_TIER_LABELS[achievement.tier]} · {formatAmount(achievement.reward)}{" "}
+                        <span aria-hidden="true">{RESOURCE_ICONS.offlinium}</span>
+                        <span className="sr-only">Offlinium</span>
+                        {achievement.claimed && " · récompense reçue"}
+                      </p>
                       <div className="mt-2 flex items-center justify-between gap-2 text-[0.68rem] font-semibold text-(--gray-600)">
                         <span>{achievement.unlocked ? "Débloqué" : "En cours"}</span>
                         <span className="font-(--mono)">{progressLabel}</span>
@@ -137,6 +161,15 @@ export default function Achievements() {
                             }}
                           />
                         </div>
+                      )}
+                      {achievement.claimable && (
+                        <Button
+                          className="mt-2 w-full"
+                          onClick={() => claimAchievement(achievement.id)}
+                          ariaLabel={`Réclamer ${formatAmount(achievement.reward)} Offlinium pour « ${achievement.title} »`}
+                        >
+                          Réclamer +{formatAmount(achievement.reward)} {RESOURCE_ICONS.offlinium}
+                        </Button>
                       )}
                     </div>
                   </article>

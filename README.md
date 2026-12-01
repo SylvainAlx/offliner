@@ -30,7 +30,10 @@ une apparence générés au hasard, 10 colons et quelques ressources.
   plafonnés par le dépôt. L’Offlinium (360 par heure hors ligne au rythme de
   base) n’est jamais plafonné. L’énergie est un bilan : produite moins
   consommée.
-- **Bâtiments.** Mine de métal, ferme, réacteur, dépôt, laboratoire et habitat.
+- **Bâtiments.** Mine de métal, ferme, réacteur, dépôt, laboratoire, habitat,
+  spatioport et radar. Seuls la mine, la ferme et le réacteur sont ouverts au
+  départ : les autres se débloquent planète par planète (habitat, puis dépôt
+  et laboratoire, puis radar et spatioport).
   Chaque niveau coûte plus cher que le précédent, occupe une case et prend un
   temps réel proportionnel à son coût. Une seule construction à la fois.
 - **Accélération.** L’Offlinium permet de terminer une construction plus tôt,
@@ -54,7 +57,8 @@ Les règles chiffrées sont regroupées dans `src/models/buildings.ts` et
   navigateur, avec confirmation des absences que l’application n’a pas pu
   observer (plafonnées à 12 h) ;
 - économie en temps réel rattrapée à chaque ouverture, minute par minute ;
-- six bâtiments à niveaux, avec tableau détaillé des prochains niveaux ;
+- huit bâtiments à niveaux, débloqués progressivement, avec tableau détaillé
+  des prochains niveaux ;
 - accélération et annulation (remboursement complet) de la construction en
   cours ;
 - bilan de la planète et explications sur la population, avec alertes en clair
@@ -71,8 +75,10 @@ Les règles chiffrées sont regroupées dans `src/models/buildings.ts` et
   son histoire ;
 - radar : signaux entre joueurs sans serveur, sous forme de code ou de QR code
   à transmettre par le moyen de son choix, et journal des signaux captés ;
-- succès regroupés par catégorie : planète, exploration spatiale, habitants,
-  communauté, temps hors ligne, régularité ;
+- succès regroupés par catégorie : score, planète, exploration spatiale,
+  habitants, communauté, temps hors ligne, régularité ; un succès débloqué le
+  reste et donne une fois de l’Offlinium à réclamer, de 50 à 1 500 selon son
+  palier ;
 - historique des périodes hors ligne ;
 - thème clair, sombre ou automatique (suit le réglage de l’appareil) ;
 - sauvegarde, export et import des données au format JSON ;
@@ -102,8 +108,8 @@ d’alimentation vers une de vos planètes. Chaque niveau de spatioport porte
 se paie en Offlinium. Les vaisseaux sont sous-entendus : on ne les construit
 pas, leur prix fait partie de celui de l’expédition.
 
-Le radar échange des signaux entre joueurs sans serveur. Un signal (planète,
-auteur, message) devient un code `OFFLINER1.<contenu>.<contrôle>` : le
+Le radar échange des signaux entre joueurs sans serveur. Seul le chef de la
+planète émettrice les signe. Un signal (planète, auteur, message) devient un code `OFFLINER1.<contenu>.<contrôle>` : le
 contenu est du JSON encodé en Base64 « url-safe », et une somme de contrôle
 détecte un code abîmé. Le code est aussi proposé en QR code (généré avec
 `uqr`). À la réception, un QR code photographié est lu par le lecteur du
@@ -180,9 +186,21 @@ Tous les tests sont rassemblés dans `tests/`, qui reprend l’organisation de
 - `tests/services/` et `tests/stores/installStore.test.ts` : détection de
   l’appareil et gestion de l’invite d’installation ;
 - `tests/deployment/` : configuration Vercel (`vercel.json`) ;
+- `tests/seo/` : métadonnées, données structurées, `robots.txt` et plan du
+  site ;
 - `tests/helpers/` : utilitaires partagés par les tests.
 
 Leurs types sont vérifiés par `tsconfig.test.json` lors de `pnpm build`.
+
+## Référencement
+
+L’adresse publique, `https://offliner.vercel.app/`, est écrite dans
+`index.html` (adresse canonique, aperçus de partage, données structurées),
+`public/robots.txt` et `public/sitemap.xml` : en cas de nom de domaine, les
+changer ensemble, ainsi que dans `tests/seo/seo.test.ts`. L’image de partage
+est `public/og-image.png` (1200 × 630). Le bloc de chargement d’`index.html`,
+lu aussi par les robots sans JavaScript, doit rester cohérent avec la page
+d’accueil.
 
 ## Versions
 

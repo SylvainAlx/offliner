@@ -4,6 +4,9 @@ import {
   BASE_STORAGE_CAPACITY,
   BUILDINGS,
   BUILDING_TYPES,
+  describeRequirement,
+  getRequirements,
+  emptyLevels,
   getRadarMessageLength,
   LABORATORY_BONUS_PER_LEVEL,
   SOLAR_ENERGY_PER_LEVEL,
@@ -38,6 +41,11 @@ import {
   UNOBSERVED_GAP_THRESHOLD_MS,
   UNOBSERVED_OFFLINE_CREDIT_CAP_MS,
 } from "../utils/constants";
+import {
+  ACHIEVEMENT_REWARDS,
+  ACHIEVEMENT_TIER_LABELS,
+  type AchievementTier,
+} from "../models/achievement";
 import Card from "./ui/Card";
 
 const text = "m-0 text-[0.86rem] leading-normal text-(--gray-600)";
@@ -154,6 +162,10 @@ export default function Help() {
             <li>le dépôt, quand le métal ou l&apos;alimentation plafonnent.</li>
           </ol>
           <p className={text}>
+            Seuls la mine, la ferme et le réacteur sont ouverts au départ. Les autres
+            bâtiments se débloquent ensuite : voir « Les bâtiments ».
+          </p>
+          <p className={text}>
             Le bilan de la page Planète signale en clair ce qui bloque :
             énergie, personnel, famine ou dépôt plein.
           </p>
@@ -241,6 +253,30 @@ export default function Help() {
           </p>
         </HelpSection>
 
+        <HelpSection icon="🎖️" title="Succès et récompenses">
+          <ul className={list}>
+            <li className={bullet}>
+              Chaque succès donne une fois de l&apos;Offlinium, selon son
+              palier :{" "}
+              {Object.entries(ACHIEVEMENT_REWARDS)
+                .map(
+                  ([tier, reward]) =>
+                    `${ACHIEVEMENT_TIER_LABELS[tier as AchievementTier]} ${format(reward)} ⬡`,
+                )
+                .join(", ")}
+              .
+            </li>
+            <li className={bullet}>
+              Réclamez la récompense dans l&apos;onglet Succès. Le laboratoire
+              ne l&apos;augmente pas.
+            </li>
+            <li className={bullet}>
+              Un succès débloqué le reste, même si vous démolissez un bâtiment
+              ou perdez des habitants.
+            </li>
+          </ul>
+        </HelpSection>
+
         <HelpSection icon="🏆" title="Score">
           <ul className={list}>
             <li className={bullet}>
@@ -266,6 +302,10 @@ export default function Help() {
 
       <HelpGroup title="Votre planète">
         <HelpSection icon="🏭" title="Les bâtiments">
+          <p className={text}>
+            Les prérequis se remplissent planète par planète. Un bâtiment déjà construit
+            reste toujours améliorable.
+          </p>
           <ul className={list}>
             {BUILDING_TYPES.map((type) => (
               <li key={type} className="flex gap-2.5 text-[0.84rem] leading-snug text-(--gray-600)">
@@ -275,6 +315,12 @@ export default function Help() {
                 <span>
                   <strong className="text-(--gray-900)">{BUILDINGS[type].label}</strong> —{" "}
                   {BUILDINGS[type].description}
+                  {getRequirements(type, emptyLevels()).length > 0 && (
+                    <span className="mt-0.5 block text-[0.76rem] text-(--gray-500)">
+                      🔒 Nécessite :{" "}
+                      {getRequirements(type, emptyLevels()).map(describeRequirement).join(", ")}
+                    </span>
+                  )}
                 </span>
               </li>
             ))}
@@ -443,9 +489,9 @@ export default function Help() {
           <ul className={list}>
             <li className={bullet}>
               Le radar ouvre l&apos;onglet Communications. Émettez un signal : choisissez
-              la planète, l&apos;auteur parmi vos habitants célèbres et écrivez
-              votre message ({getRadarMessageLength(1)} caractères par niveau de
-              radar).
+              la planète et écrivez votre message ({getRadarMessageLength(1)} caractères
+              par niveau de radar). Seul son chef planétaire le signe : c&apos;est son
+              rôle, lui qui n&apos;a pas de spécialité.
             </li>
             <li className={bullet}>
               Le signal devient un code et un QR code. Transmettez-les comme vous

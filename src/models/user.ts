@@ -45,8 +45,15 @@ import {
 } from "./specialty";
 import { getScore } from "./score";
 import {
+  getAchievementReward,
+  loadAchievementRecords,
+  recordUnlockedAchievements,
+  type AchievementRecords,
+} from "./achievement";
+import {
   getBuildingCost,
   getRadarMessageLength,
+  isBuildingLocked,
   type BuildingType,
 } from "./buildings";
 import {
@@ -82,7 +89,7 @@ import {
 } from "../utils/sanitize";
 
 /** Why a building level cannot be started right now. */
-export type ConstructionBlocker = "busy" | "noField" | "resources" | null;
+export type ConstructionBlocker = "locked" | "busy" | "noField" | "resources" | null;
 
 /** Why a level cannot be demolished: nothing built, or the level is being built. */
 export type DemolitionBlocker = "notBuilt" | "underConstruction" | null;
@@ -216,6 +223,8 @@ export class User {
   /** What the last expeditions did on arrival, newest first. */
   expeditionReports: ExpeditionReport[];
   stats: GameStats;
+  /** Unlocked achievements, and whether their reward was claimed. */
+  achievements: AchievementRecords;
   /** The radar's journals, newest first. */
   sentSignals: SentSignal[];
   receivedSignals: ReceivedSignal[];
@@ -249,6 +258,7 @@ export class User {
       signalsSent: 0,
       signalsReceived: 0,
     };
+    this.achievements = {};
     this.sentSignals = [];
     this.receivedSignals = [];
     this.realTimeSettledAt = now;
@@ -354,6 +364,7 @@ export class User {
     completed.push(...this.advanceColonies(from, to));
     this.realTimeSettledAt = to;
     this.welcomeNotables(to);
+    recordUnlockedAchievements(this, totalOfflineMs, to);
     return completed;
   }
 
@@ -382,6 +393,13 @@ export class User {
     type: BuildingType,
     colony: Colony = this.activeColony,
   ): ConstructionBlocker {
+    // A construction already under way is never locked.
+    if (
+      colony.planet.construction?.type !== type &&
+      isBuildingLocked(type, colony.planet.levels)
+    ) {
+      return "locked";
+    }
     if (colony.planet.construction) return "busy";
     if (colony.planet.freeFields <= 0) return "noField";
     if (!hasResources(this.getResources(colony), colony.getNextCost(type))) return "resources";
@@ -829,14 +847,14 @@ export class User {
   }
 
   /**
-   * Sends a signal from a colony's radar, signed by one of the player's
-   * notable inhabitants. Returns the signal and its code, or null when the
-   * colony has no radar, the author is unknown or the message is empty or too
-   * long for the radar's level.
+   * Sends a signal from a colony's radar. Only leaders communicate, as they
+   * have no specialty: the colony's own leader signs. Returns the signal and
+   * its code, or null when the colony has no radar or no leader, or when the
+   * message is empty or too long for the radar's level.
    */
-  emitSignal(colonyId: string, authorId: string, message: string, now: number): SentSignal | null {
+  emitSignal(colonyId: string, message: string, now: number): SentSignal | null {
     const colony = this.getColony(colonyId);
-    const author = this.notables.find((notable) => notable.id === authorId);
+    const author = this.getLeader(colonyId);
     const level = colony?.planet.levels.radar ?? 0;
     const text = message.trim();
     if (!colony || !author || level <= 0) return null;
@@ -888,6 +906,34 @@ export class User {
     const before = this.receivedSignals.length;
     this.receivedSignals = this.receivedSignals.filter((signal) => signal.id !== id);
     return this.receivedSignals.length < before;
+  }
+
+  // --- Achievements --------------------------------------------------------
+
+  /** Unlocked achievements whose reward is still waiting. */
+  get claimableAchievementIds(): string[] {
+    return Object.keys(this.achievements).filter((id) => !this.achievements[id].claimed);
+  }
+
+  /**
+   * Gives the Offlinium of an unlocked achievement, once. The laboratories do
+   * not multiply it. Returns the Offlinium received, or 0.
+   */
+  claimAchievement(id: string): number {
+    const record = this.achievements[id];
+    if (!record || record.claimed) return 0;
+    const reward = getAchievementReward(id);
+    record.claimed = true;
+    this.offlinium += reward;
+    return reward;
+  }
+
+  /** Claims every waiting reward; returns the Offlinium received. */
+  claimAllAchievements(): number {
+    return this.claimableAchievementIds.reduce(
+      (total, id) => total + this.claimAchievement(id),
+      0,
+    );
   }
 
   // --- Notable inhabitants ------------------------------------------------
@@ -993,6 +1039,9 @@ export class User {
       cargo: { ...item.cargo },
     }));
     copy.stats = { ...this.stats };
+    copy.achievements = Object.fromEntries(
+      Object.entries(this.achievements).map(([id, record]) => [id, { ...record }]),
+    );
     copy.sentSignals = this.sentSignals.map((signal) => ({ ...signal }));
     copy.receivedSignals = this.receivedSignals.map((signal) => ({ ...signal }));
     copy.realTimeSettledAt = this.realTimeSettledAt;
@@ -1040,6 +1089,9 @@ export class User {
     for (const key of Object.keys(this.stats) as Array<keyof GameStats>) {
       if (isNonNegativeNumber(stats[key])) this.stats[key] = Math.floor(stats[key]);
     }
+    // A save from before the rewards has none: what is already reached is
+    // recorded, claimable, by the next advance().
+    this.achievements = loadAchievementRecords(parsed.achievements);
     this.sentSignals = loadSignals<SentSignal>(
       parsed.sentSignals,
       (item) => (typeof item.code === "string" && item.code.length < 4000 ? { code: item.code } : null),

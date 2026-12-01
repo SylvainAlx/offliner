@@ -1,6 +1,7 @@
 import Button from "./ui/Button";
 import HomeIllustration from "./home/HomeIllustration";
 import RadarShowcase from "./home/RadarShowcase";
+import HomeGuide from "./home/HomeGuide";
 import LegalNoticeLink from "./legal/LegalNotice";
 import { useHomePage } from "../hooks/useHomePage";
 
@@ -20,11 +21,8 @@ export default function HomePage({ onPlay }: { onPlay: () => void }) {
 
       <div className="relative z-1 mx-auto w-full max-w-262.5">
         <header className="flex items-center justify-between gap-5 py-1 max-[430px]:items-start max-[430px]:flex-col max-[430px]:gap-1.5">
-          <div
-            className="inline-flex items-center gap-1 text-[2rem] font-extrabold tracking-[-0.03em]"
-            aria-label="Offliner"
-          >
-            <img className="size-12.5" src="/icons/logo.svg" alt="Offliner" />
+          <div className="inline-flex items-center gap-1 text-[2rem] font-extrabold tracking-[-0.03em]">
+            <img className="size-12.5" src="/icons/logo.svg" alt="" />
             <span>Offliner</span>
           </div>
         </header>
@@ -72,6 +70,8 @@ export default function HomePage({ onPlay }: { onPlay: () => void }) {
         </section>
 
         <RadarShowcase scene={scene} />
+
+        <HomeGuide />
 
         <section
           className="grid grid-cols-[minmax(0,0.78fr)_minmax(0,1.22fr)] gap-3 max-[760px]:grid-cols-1"

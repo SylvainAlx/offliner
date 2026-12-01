@@ -13,6 +13,8 @@ interface CraftTileProps {
   illustration: React.ReactNode;
   /** Short line under the name: a level, a state… */
   status: React.ReactNode;
+  /** What is needed first, for a locked element. */
+  requirement?: string;
   cost: ResourceAmounts;
   /** Resources still missing: shown in red in the cost. */
   missing: ResourceAmounts;
@@ -35,6 +37,7 @@ export function CraftTile({
   elementName,
   illustration,
   status,
+  requirement,
   cost,
   missing,
   craftTime,
@@ -58,6 +61,10 @@ export function CraftTile({
           </span>
         </div>
       </div>
+
+      {requirement && (
+        <p className="m-0 text-[0.7rem] leading-snug text-(--gray-700)">{requirement}</p>
+      )}
 
       <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 font-(--mono) text-[0.7rem]">
         {costParts.map(([type, value]) => (
@@ -86,7 +93,11 @@ export function CraftTile({
           className="min-h-9! min-w-0 flex-1 truncate px-2! py-1.5! text-[0.78rem]!"
           disabled={!canBuild}
           onClick={onClick}
-          ariaLabel={`${actionLabel} ${elementName} pour ${describeCost(cost)}`}
+          ariaLabel={
+            requirement
+              ? `${elementName} verrouillé. ${requirement}`
+              : `${actionLabel} ${elementName} pour ${describeCost(cost)}`
+          }
         >
           {actionLabel}
         </Button>

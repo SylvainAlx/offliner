@@ -4,7 +4,9 @@ import { getPlanetKind } from "../models/planet";
 import {
   BUILDINGS,
   BUILDING_TYPES,
+  getRequirements,
   type BuildingDefinition,
+  type BuildingRequirement,
   type BuildingType,
 } from "../models/buildings";
 import { missingResources, type ResourceAmounts } from "../models/resources";
@@ -19,6 +21,8 @@ export interface BuildingTileData {
   missing: ResourceAmounts;
   constructionMs: number;
   blocker: ConstructionBlocker;
+  /** The prerequisites still missing, when the building is locked. */
+  missingRequirements: BuildingRequirement[];
   isUnderConstruction: boolean;
 }
 
@@ -34,6 +38,7 @@ export function usePlanet() {
   const resources = user.getResources(colony);
 
   const buildings: BuildingTileData[] = BUILDING_TYPES.map((type) => {
+    const blocker = user.getConstructionBlocker(type, colony);
     const nextLevel = colony.getNextLevel(type);
     const cost = colony.getNextCost(type);
     return {
@@ -44,7 +49,11 @@ export function usePlanet() {
       cost,
       missing: missingResources(resources, cost),
       constructionMs: colony.getConstructionMs(type, nextLevel),
-      blocker: user.getConstructionBlocker(type, colony),
+      blocker,
+      missingRequirements:
+        blocker === "locked"
+          ? getRequirements(type, planet.levels).filter((item) => !item.isMet)
+          : [],
       isUnderConstruction: planet.construction?.type === type,
     };
   });

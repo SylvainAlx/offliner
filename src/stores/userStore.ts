@@ -23,8 +23,8 @@ export interface UserStore {
   setActiveColony: (id: string) => boolean;
   /** Exchanges Offlinium for metal or food on the planet shown; returns the units received. */
   exchangeOfflinium: (resource: ExchangeResource, offlinium: number) => number;
-  /** Sends a radar signal; returns it with its code, or null. */
-  emitSignal: (colonyId: string, authorId: string, message: string) => SentSignal | null;
+  /** Sends a radar signal, signed by the planet's leader; returns it with its code, or null. */
+  emitSignal: (colonyId: string, message: string) => SentSignal | null;
   /** Decodes a code captured by the radar and keeps a new signal. */
   receiveSignal: (code: string) => SignalReception;
   deleteReceivedSignal: (id: string) => boolean;
@@ -38,6 +38,9 @@ export interface UserStore {
   /** Sends an exploration of the unknown from a colony's spaceport. */
   launchExploration: (fromColonyId: string) => boolean;
   updateNotable: (id: string, changes: NotableChanges) => boolean;
+  /** Claims the Offlinium of an unlocked achievement; returns what was received. */
+  claimAchievement: (id: string) => number;
+  claimAllAchievements: () => number;
   /** Sends a weekly inhabitant to live on another planet of the player. */
   assignNotable: (id: string, colonyId: string) => boolean;
   /** Brings the game up to date with both clocks. Called every second. */
@@ -166,10 +169,10 @@ export const useUser = create<UserStore>((set, get) => {
       return received;
     },
 
-    emitSignal: (colonyId, authorId, message) => {
+    emitSignal: (colonyId, message) => {
       let sent: SentSignal | null = null;
       update((user, now) => {
-        sent = user.emitSignal(colonyId, authorId, message, now);
+        sent = user.emitSignal(colonyId, message, now);
         return sent !== null;
       });
       return sent;
@@ -194,6 +197,24 @@ export const useUser = create<UserStore>((set, get) => {
 
     updateNotable: (id, changes) => update((user) => user.updateNotable(id, changes)),
     assignNotable: (id, colonyId) => update((user) => user.assignNotable(id, colonyId)),
+
+    claimAchievement: (id) => {
+      let received = 0;
+      update((user) => {
+        received = user.claimAchievement(id);
+        return received > 0;
+      });
+      return received;
+    },
+
+    claimAllAchievements: () => {
+      let received = 0;
+      update((user) => {
+        received = user.claimAllAchievements();
+        return received > 0;
+      });
+      return received;
+    },
 
     saveUser: () => persist(get().user),
 

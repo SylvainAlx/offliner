@@ -1,5 +1,5 @@
 import { useUser } from "../../stores/userStore";
-import { BUILDINGS, type BuildingType } from "../../models/buildings";
+import { BUILDINGS, getRequirements, type BuildingType } from "../../models/buildings";
 import {
   RESOURCE_ICONS,
   RESOURCE_LABELS,
@@ -10,6 +10,7 @@ import {
 } from "../../models/resources";
 import { formatCountdown, formatDuration } from "../../utils/format";
 import ConstructionControls from "./ConstructionControls";
+import RequirementList from "./RequirementList";
 
 /** What can be done with a building now: build its next level, or follow it. */
 export default function BuildingActions({ type }: { type: BuildingType }) {
@@ -50,6 +51,14 @@ export default function BuildingActions({ type }: { type: BuildingType }) {
           ⏱️ {formatDuration(colony.getConstructionMs(type, nextLevel))}
         </span>
       </div>
+      {blocker === "locked" && (
+        <div className="flex flex-col gap-1.5">
+          <p className="m-0 text-[0.76rem] text-(--gray-700)">
+            Bâtiment verrouillé. Sur {colony.planet.name}, il faut d&apos;abord :
+          </p>
+          <RequirementList requirements={getRequirements(type, colony.planet.levels)} />
+        </div>
+      )}
       {reason && <p className="m-0 text-[0.76rem] text-(--gray-700)">{reason}</p>}
       <button
         type="button"
@@ -57,7 +66,11 @@ export default function BuildingActions({ type }: { type: BuildingType }) {
         disabled={blocker !== null}
         onClick={() => startConstruction(type)}
       >
-        {nextLevel === 1 ? "Construire" : `Améliorer au niveau ${nextLevel}`}
+        {blocker === "locked"
+          ? "Verrouillé"
+          : nextLevel === 1
+            ? "Construire"
+            : `Améliorer au niveau ${nextLevel}`}
       </button>
     </div>
   );
