@@ -38,6 +38,9 @@ export interface UserStore {
   /** Sends an exploration of the unknown from a colony's spaceport. */
   launchExploration: (fromColonyId: string) => boolean;
   updateNotable: (id: string, changes: NotableChanges) => boolean;
+  /** Claims the Offlinium of an unlocked achievement; returns what was received. */
+  claimAchievement: (id: string) => number;
+  claimAllAchievements: () => number;
   /** Sends a weekly inhabitant to live on another planet of the player. */
   assignNotable: (id: string, colonyId: string) => boolean;
   /** Brings the game up to date with both clocks. Called every second. */
@@ -194,6 +197,24 @@ export const useUser = create<UserStore>((set, get) => {
 
     updateNotable: (id, changes) => update((user) => user.updateNotable(id, changes)),
     assignNotable: (id, colonyId) => update((user) => user.assignNotable(id, colonyId)),
+
+    claimAchievement: (id) => {
+      let received = 0;
+      update((user) => {
+        received = user.claimAchievement(id);
+        return received > 0;
+      });
+      return received;
+    },
+
+    claimAllAchievements: () => {
+      let received = 0;
+      update((user) => {
+        received = user.claimAllAchievements();
+        return received > 0;
+      });
+      return received;
+    },
 
     saveUser: () => persist(get().user),
 

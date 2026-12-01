@@ -13,4 +13,15 @@ import type { ReleaseNote } from "../models/release";
  *   changes: ["Une nouveauté, décrite pour le joueur."],
  * }
  */
-export const RELEASE_NOTES: readonly ReleaseNote[] = [];
+export const RELEASE_NOTES: readonly ReleaseNote[] = [
+  {
+    version: "1.1.0",
+    date: "2026-12-01",
+    title: "Des récompenses pour vos succès",
+    changes: [
+      "Chaque succès donne désormais de l'Offlinium, de 50 à 1 500 selon son palier : bronze, argent, or ou légendaire.",
+      "Les succès que vous avez déjà atteints vous attendent : réclamez leurs récompenses dans l'onglet Succès.",
+      "Un succès débloqué le reste, même si vous démolissez un bâtiment ou perdez des habitants.",
+    ],
+  },
+];

@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { ACHIEVEMENT_DEFINITIONS, getAchievements } from "../../src/models/achievement";
+import {
+  ACHIEVEMENT_DEFINITIONS,
+  ACHIEVEMENT_REWARDS,
+  getAchievements,
+  loadAchievementRecords,
+} from "../../src/models/achievement";
 import { Colony } from "../../src/models/colony";
 import { User } from "../../src/models/user";
 import { HOUR, local } from "../helpers/time";
@@ -114,5 +119,113 @@ describe("achievements", () => {
     user.addColony(new Colony({ foundedAt: 0, systemPlanetId: neighbor.planets[0].id }));
     expect(progressOf(user, "interstellar-colony").unlocked).toBe(true);
     expect(progressOf(user, "galaxy-wide").progress).toBe(2);
+  });
+});
+
+describe("achievement rewards", () => {
+  const withMine = () => {
+    const user = new User("Joueur", 0);
+    user.homeColony.planet.levels.metalMine = 1;
+    user.advance(user.realTimeSettledAt, 0);
+    return user;
+  };
+
+  it("gives a reward to every achievement, by tier", () => {
+    for (const achievement of getAchievements(new User(), 0)) {
+      expect(achievement.reward).toBe(ACHIEVEMENT_REWARDS[achievement.tier]);
+    }
+  });
+
+  it("records an achievement reached, once", () => {
+    const user = new User("Joueur", 0);
+    user.advance(1000, HOUR);
+    user.advance(2000, 2 * HOUR);
+    expect(user.achievements["offline-hour"]).toEqual({ unlockedAt: 1000, claimed: false });
+    expect(progressOf(user, "offline-hour")).toMatchObject({ unlocked: true, claimable: true });
+  });
+
+  it("keeps an achievement unlocked when the progress goes back", () => {
+    const user = withMine();
+    user.demolishBuilding("metalMine");
+    expect(progressOf(user, "first-building")).toMatchObject({
+      unlocked: true,
+      progress: 1,
+      claimable: true,
+    });
+  });
+
+  it("gives the Offlinium of a reward only once", () => {
+    const user = withMine();
+    const before = user.offlinium;
+    expect(user.claimAchievement("first-building")).toBe(ACHIEVEMENT_REWARDS.bronze);
+    expect(user.claimAchievement("first-building")).toBe(0);
+    expect(user.offlinium).toBe(before + ACHIEVEMENT_REWARDS.bronze);
+    expect(progressOf(user, "first-building")).toMatchObject({ claimed: true, claimable: false });
+  });
+
+  it("refuses a locked or unknown achievement", () => {
+    const user = new User();
+    expect(user.claimAchievement("city")).toBe(0);
+    expect(user.claimAchievement("unknown")).toBe(0);
+  });
+
+  it("claims every waiting reward at once", () => {
+    const user = withMine();
+    const ids = user.claimableAchievementIds;
+    expect(ids.length).toBeGreaterThan(0);
+    const expected = getAchievements(user, 0)
+      .filter((item) => item.claimable)
+      .reduce((total, item) => total + item.reward, 0);
+    const before = user.offlinium;
+    expect(user.claimAllAchievements()).toBe(expected);
+    expect(user.offlinium).toBe(before + expected);
+    expect(user.claimableAchievementIds).toEqual([]);
+    expect(user.claimAllAchievements()).toBe(0);
+  });
+
+  it("does not change the records of the user it was cloned from", () => {
+    const user = withMine();
+    user.clone().claimAchievement("first-building");
+    expect(user.achievements["first-building"].claimed).toBe(false);
+  });
+
+  it("saves the claimed rewards", () => {
+    const user = withMine();
+    user.claimAchievement("first-building");
+    const loaded = new User();
+    loaded.loadFromSnapshot(JSON.parse(JSON.stringify(user)));
+    expect(loaded.achievements).toEqual(user.achievements);
+    expect(loaded.claimAchievement("first-building")).toBe(0);
+  });
+
+  it("loads a save from before the rewards, with what it reached claimable", () => {
+    const snapshot = JSON.parse(JSON.stringify(withMine()));
+    delete snapshot.achievements;
+    const loaded = new User();
+    loaded.loadFromSnapshot(snapshot);
+    expect(loaded.homeColony.planet.levels.metalMine).toBe(1);
+    expect(loaded.achievements).toEqual({});
+    loaded.advance(loaded.realTimeSettledAt, 0);
+    expect(loaded.claimableAchievementIds).toContain("first-building");
+  });
+
+  it("ignores unknown or invalid saved records", () => {
+    expect(
+      loadAchievementRecords({
+        unknown: { unlockedAt: 1, claimed: true },
+        village: { claimed: true },
+        city: { unlockedAt: 5, claimed: "yes" },
+      }),
+    ).toEqual({ city: { unlockedAt: 5, claimed: false } });
+  });
+
+  it("does not pay again after the offline counter starts over", () => {
+    const user = new User("Joueur", 0);
+    user.advance(1000, HOUR);
+    user.claimAchievement("offline-hour");
+    user.periodList.clearPeriods();
+    user.settledOfflineMs = 0;
+    user.advance(2000, HOUR);
+    expect(user.claimAchievement("offline-hour")).toBe(0);
   });
 });

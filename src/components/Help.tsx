@@ -38,6 +38,11 @@ import {
   UNOBSERVED_GAP_THRESHOLD_MS,
   UNOBSERVED_OFFLINE_CREDIT_CAP_MS,
 } from "../utils/constants";
+import {
+  ACHIEVEMENT_REWARDS,
+  ACHIEVEMENT_TIER_LABELS,
+  type AchievementTier,
+} from "../models/achievement";
 import Card from "./ui/Card";
 
 const text = "m-0 text-[0.86rem] leading-normal text-(--gray-600)";
@@ -239,6 +244,30 @@ export default function Help() {
             l&apos;améliorer ; la flèche verte signale ceux que vous pouvez
             améliorer tout de suite.
           </p>
+        </HelpSection>
+
+        <HelpSection icon="🎖️" title="Succès et récompenses">
+          <ul className={list}>
+            <li className={bullet}>
+              Chaque succès donne une fois de l&apos;Offlinium, selon son
+              palier :{" "}
+              {Object.entries(ACHIEVEMENT_REWARDS)
+                .map(
+                  ([tier, reward]) =>
+                    `${ACHIEVEMENT_TIER_LABELS[tier as AchievementTier]} ${format(reward)} ⬡`,
+                )
+                .join(", ")}
+              .
+            </li>
+            <li className={bullet}>
+              Réclamez la récompense dans l&apos;onglet Succès. Le laboratoire
+              ne l&apos;augmente pas.
+            </li>
+            <li className={bullet}>
+              Un succès débloqué le reste, même si vous démolissez un bâtiment
+              ou perdez des habitants.
+            </li>
+          </ul>
         </HelpSection>
 
         <HelpSection icon="🏆" title="Score">

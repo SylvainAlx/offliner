@@ -87,6 +87,9 @@ export default function Sidebar({
   const notablesToCustomize = useUser(
     (state) => state.user.notablesToCustomize,
   );
+  const claimableCount = useUser(
+    (state) => state.user.claimableAchievementIds.length,
+  );
   const { closeButtonRef, handleSelect } = useSideBar(
     isOpen,
     onClose,
@@ -164,7 +167,16 @@ export default function Sidebar({
                 }
               : menuItem;
             const isActive = activeSection === item.id;
-            const badge = item.id === "inhabitants" ? notablesToCustomize : 0;
+            const badge =
+              item.id === "inhabitants"
+                ? notablesToCustomize
+                : item.id === "achievements"
+                  ? claimableCount
+                  : 0;
+            const badgeLabel =
+              item.id === "achievements"
+                ? `${badge} récompense${badge > 1 ? "s" : ""} à réclamer`
+                : `${badge} à personnaliser`;
             return (
               <button
                 className={[
@@ -183,7 +195,7 @@ export default function Sidebar({
                   isLocked
                     ? `${item.label} : verrouillé, construisez ${lockedBy}`
                     : badge > 0
-                      ? `${item.label} : ${badge} à personnaliser`
+                      ? `${item.label} : ${badgeLabel}`
                       : undefined
                 }
                 key={item.id}

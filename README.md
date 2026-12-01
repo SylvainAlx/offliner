@@ -71,8 +71,10 @@ Les règles chiffrées sont regroupées dans `src/models/buildings.ts` et
   son histoire ;
 - radar : signaux entre joueurs sans serveur, sous forme de code ou de QR code
   à transmettre par le moyen de son choix, et journal des signaux captés ;
-- succès regroupés par catégorie : planète, exploration spatiale, habitants,
-  communauté, temps hors ligne, régularité ;
+- succès regroupés par catégorie : score, planète, exploration spatiale,
+  habitants, communauté, temps hors ligne, régularité ; un succès débloqué le
+  reste et donne une fois de l’Offlinium à réclamer, de 50 à 1 500 selon son
+  palier ;
 - historique des périodes hors ligne ;
 - thème clair, sombre ou automatique (suit le réglage de l’appareil) ;
 - sauvegarde, export et import des données au format JSON ;

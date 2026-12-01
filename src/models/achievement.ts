@@ -1,5 +1,6 @@
 import type { User } from "./user";
 import type { BuildingType } from "./buildings";
+import { isFiniteNumber, isRecord } from "../utils/sanitize";
 
 export type AchievementCategory =
   | "Planète"
@@ -10,8 +11,26 @@ export type AchievementCategory =
   | "Régularité"
   | "Score";
 
+export type AchievementTier = "bronze" | "silver" | "gold" | "legendary";
+
+export const ACHIEVEMENT_TIER_LABELS: Record<AchievementTier, string> = {
+  bronze: "Bronze",
+  silver: "Argent",
+  gold: "Or",
+  legendary: "Légendaire",
+};
+
+/** Offlinium given once for each achievement of a tier. */
+export const ACHIEVEMENT_REWARDS: Record<AchievementTier, number> = {
+  bronze: 50,
+  silver: 150,
+  gold: 500,
+  legendary: 1500,
+};
+
 export interface AchievementDefinition {
   id: string;
+  tier: AchievementTier;
   title: string;
   description: string;
   category: AchievementCategory;
@@ -23,7 +42,21 @@ export interface AchievementDefinition {
 export interface Achievement extends AchievementDefinition {
   progress: number;
   unlocked: boolean;
+  /** Offlinium this achievement gives. */
+  reward: number;
+  /** Unlocked, and its reward still waiting. */
+  claimable: boolean;
+  claimed: boolean;
 }
+
+/** What is saved of an unlocked achievement: it never locks again. */
+export interface AchievementRecord {
+  unlockedAt: number;
+  claimed: boolean;
+}
+
+/** The unlocked achievements, by id. */
+export type AchievementRecords = Record<string, AchievementRecord>;
 
 const HOUR_MS = 60 * 60 * 1000;
 
@@ -40,6 +73,7 @@ export const ACHIEVEMENT_DEFINITIONS: AchievementDefinition[] = [
   // --- Score -------------------------------------------------------------------
   {
     id: "score-ten",
+    tier: "bronze",
     title: "Premiers points",
     description: "Atteignez 10 points de score.",
     category: "Score",
@@ -49,6 +83,7 @@ export const ACHIEVEMENT_DEFINITIONS: AchievementDefinition[] = [
   },
   {
     id: "score-hundred",
+    tier: "silver",
     title: "Empire naissant",
     description: "Atteignez 100 points de score.",
     category: "Score",
@@ -58,6 +93,7 @@ export const ACHIEVEMENT_DEFINITIONS: AchievementDefinition[] = [
   },
   {
     id: "score-thousand",
+    tier: "silver",
     title: "Puissance planétaire",
     description: "Atteignez 1 000 points de score.",
     category: "Score",
@@ -67,6 +103,7 @@ export const ACHIEVEMENT_DEFINITIONS: AchievementDefinition[] = [
   },
   {
     id: "score-ten-thousand",
+    tier: "gold",
     title: "Légende des étoiles",
     description: "Atteignez 10 000 points de score.",
     category: "Score",
@@ -76,6 +113,7 @@ export const ACHIEVEMENT_DEFINITIONS: AchievementDefinition[] = [
   },
   {
     id: "score-hundred-thousand",
+    tier: "legendary",
     title: "Hégémonie galactique",
     description: "Atteignez 100 000 points de score.",
     category: "Score",
@@ -87,6 +125,7 @@ export const ACHIEVEMENT_DEFINITIONS: AchievementDefinition[] = [
   // --- Planète ---------------------------------------------------------------
   {
     id: "first-building",
+    tier: "bronze",
     title: "Premières fondations",
     description: "Terminez votre premier bâtiment.",
     category: "Planète",
@@ -96,6 +135,7 @@ export const ACHIEVEMENT_DEFINITIONS: AchievementDefinition[] = [
   },
   {
     id: "village",
+    tier: "bronze",
     title: "Premiers foyers",
     description: "Construisez l'habitat pour loger vos colons.",
     category: "Planète",
@@ -105,6 +145,7 @@ export const ACHIEVEMENT_DEFINITIONS: AchievementDefinition[] = [
   },
   {
     id: "laboratory",
+    tier: "bronze",
     title: "Esprit scientifique",
     description: "Construisez le laboratoire.",
     category: "Planète",
@@ -114,6 +155,7 @@ export const ACHIEVEMENT_DEFINITIONS: AchievementDefinition[] = [
   },
   {
     id: "city",
+    tier: "silver",
     title: "Quartiers animés",
     description: "Montez l'habitat au niveau 6.",
     category: "Planète",
@@ -123,6 +165,7 @@ export const ACHIEVEMENT_DEFINITIONS: AchievementDefinition[] = [
   },
   {
     id: "population-hundred",
+    tier: "silver",
     title: "Centaine",
     description: "Atteignez 100 habitants, toutes planètes confondues.",
     category: "Planète",
@@ -132,6 +175,7 @@ export const ACHIEVEMENT_DEFINITIONS: AchievementDefinition[] = [
   },
   {
     id: "mine-ten",
+    tier: "gold",
     title: "Filon profond",
     description: "Montez la mine de métal au niveau 10.",
     category: "Planète",
@@ -141,6 +185,7 @@ export const ACHIEVEMENT_DEFINITIONS: AchievementDefinition[] = [
   },
   {
     id: "farm-ten",
+    tier: "silver",
     title: "Greniers pleins",
     description: "Montez la ferme au niveau 10.",
     category: "Planète",
@@ -150,6 +195,7 @@ export const ACHIEVEMENT_DEFINITIONS: AchievementDefinition[] = [
   },
   {
     id: "reactor-ten",
+    tier: "silver",
     title: "Cœur nucléaire",
     description: "Montez le réacteur au niveau 10.",
     category: "Planète",
@@ -159,6 +205,7 @@ export const ACHIEVEMENT_DEFINITIONS: AchievementDefinition[] = [
   },
   {
     id: "builder",
+    tier: "silver",
     title: "Bâtisseur",
     description: "Cumulez 50 niveaux de bâtiments sur vos planètes.",
     category: "Planète",
@@ -168,6 +215,7 @@ export const ACHIEVEMENT_DEFINITIONS: AchievementDefinition[] = [
   },
   {
     id: "population-five-hundred",
+    tier: "gold",
     title: "Cité florissante",
     description: "Atteignez 500 habitants, toutes planètes confondues.",
     category: "Planète",
@@ -177,6 +225,7 @@ export const ACHIEVEMENT_DEFINITIONS: AchievementDefinition[] = [
   },
   {
     id: "academy",
+    tier: "silver",
     title: "Académie des sciences",
     description: "Montez le laboratoire au niveau 5.",
     category: "Planète",
@@ -186,6 +235,7 @@ export const ACHIEVEMENT_DEFINITIONS: AchievementDefinition[] = [
   },
   {
     id: "metropolis",
+    tier: "gold",
     title: "Horizon urbain",
     description: "Montez l'habitat au niveau 11.",
     category: "Planète",
@@ -195,6 +245,7 @@ export const ACHIEVEMENT_DEFINITIONS: AchievementDefinition[] = [
   },
   {
     id: "population-thousand",
+    tier: "gold",
     title: "Mille âmes",
     description: "Atteignez 1 000 habitants, toutes planètes confondues.",
     category: "Planète",
@@ -204,6 +255,7 @@ export const ACHIEVEMENT_DEFINITIONS: AchievementDefinition[] = [
   },
   {
     id: "mine-twenty",
+    tier: "gold",
     title: "Noyau planétaire",
     description: "Montez la mine de métal au niveau 20.",
     category: "Planète",
@@ -213,6 +265,7 @@ export const ACHIEVEMENT_DEFINITIONS: AchievementDefinition[] = [
   },
   {
     id: "architect",
+    tier: "gold",
     title: "Architecte planétaire",
     description: "Cumulez 150 niveaux de bâtiments sur vos planètes.",
     category: "Planète",
@@ -224,6 +277,7 @@ export const ACHIEVEMENT_DEFINITIONS: AchievementDefinition[] = [
   // --- Exploration spatiale ------------------------------------------------
   {
     id: "spaceport",
+    tier: "bronze",
     title: "Vers les étoiles",
     description: "Construisez le spatioport et découvrez votre système planétaire.",
     category: "Exploration spatiale",
@@ -233,6 +287,7 @@ export const ACHIEVEMENT_DEFINITIONS: AchievementDefinition[] = [
   },
   {
     id: "first-expedition",
+    tier: "bronze",
     title: "Premier envol",
     description: "Lancez votre première expédition.",
     category: "Exploration spatiale",
@@ -242,6 +297,7 @@ export const ACHIEVEMENT_DEFINITIONS: AchievementDefinition[] = [
   },
   {
     id: "first-colony",
+    tier: "gold",
     title: "Nouveau monde",
     description: "Fondez votre première colonie.",
     category: "Exploration spatiale",
@@ -251,6 +307,7 @@ export const ACHIEVEMENT_DEFINITIONS: AchievementDefinition[] = [
   },
   {
     id: "first-cargo",
+    tier: "bronze",
     title: "Ligne commerciale",
     description: "Livrez un premier cargo à l'une de vos planètes.",
     category: "Exploration spatiale",
@@ -260,6 +317,7 @@ export const ACHIEVEMENT_DEFINITIONS: AchievementDefinition[] = [
   },
   {
     id: "distant-city",
+    tier: "silver",
     title: "Colonie prospère",
     description: "Montez l'habitat d'une colonie au niveau 6.",
     category: "Exploration spatiale",
@@ -272,6 +330,7 @@ export const ACHIEVEMENT_DEFINITIONS: AchievementDefinition[] = [
   },
   {
     id: "expeditions-twenty-five",
+    tier: "silver",
     title: "Flotte rodée",
     description: "Lancez 25 expéditions.",
     category: "Exploration spatiale",
@@ -281,6 +340,7 @@ export const ACHIEVEMENT_DEFINITIONS: AchievementDefinition[] = [
   },
   {
     id: "space-bridge",
+    tier: "gold",
     title: "Pont spatial",
     description: "Livrez 50 000 unités de métal et d'alimentation par cargo.",
     category: "Exploration spatiale",
@@ -290,6 +350,7 @@ export const ACHIEVEMENT_DEFINITIONS: AchievementDefinition[] = [
   },
   {
     id: "full-range",
+    tier: "gold",
     title: "Portée maximale",
     description: "Montez un spatioport au niveau 6 : tout le système est à portée.",
     category: "Exploration spatiale",
@@ -299,6 +360,7 @@ export const ACHIEVEMENT_DEFINITIONS: AchievementDefinition[] = [
   },
   {
     id: "interstellar-colony",
+    tier: "gold",
     title: "Au-delà de l'étoile",
     description: "Fondez une colonie dans un système voisin.",
     category: "Exploration spatiale",
@@ -309,6 +371,7 @@ export const ACHIEVEMENT_DEFINITIONS: AchievementDefinition[] = [
   },
   {
     id: "galaxy-wide",
+    tier: "legendary",
     title: "Maîtres de la carte",
     description: "Possédez une planète dans chacun des 5 systèmes de la carte stellaire.",
     category: "Exploration spatiale",
@@ -319,6 +382,7 @@ export const ACHIEVEMENT_DEFINITIONS: AchievementDefinition[] = [
   },
   {
     id: "star-empire",
+    tier: "gold",
     title: "Empire stellaire",
     description: "Possédez 3 colonies en plus de votre planète de départ.",
     category: "Exploration spatiale",
@@ -330,6 +394,7 @@ export const ACHIEVEMENT_DEFINITIONS: AchievementDefinition[] = [
   // --- Communauté ----------------------------------------------------------
   {
     id: "radar",
+    tier: "bronze",
     title: "À l'écoute",
     description: "Construisez le radar.",
     category: "Communauté",
@@ -339,6 +404,7 @@ export const ACHIEVEMENT_DEFINITIONS: AchievementDefinition[] = [
   },
   {
     id: "first-signal",
+    tier: "bronze",
     title: "Premier signal",
     description: "Émettez un signal vers l'espace.",
     category: "Communauté",
@@ -348,6 +414,7 @@ export const ACHIEVEMENT_DEFINITIONS: AchievementDefinition[] = [
   },
   {
     id: "first-contact",
+    tier: "bronze",
     title: "Contact établi",
     description: "Captez le signal de la planète d'un autre joueur.",
     category: "Communauté",
@@ -357,6 +424,7 @@ export const ACHIEVEMENT_DEFINITIONS: AchievementDefinition[] = [
   },
   {
     id: "galactic-network",
+    tier: "silver",
     title: "Réseau galactique",
     description: "Captez 10 signaux venus d'autres planètes.",
     category: "Communauté",
@@ -366,6 +434,7 @@ export const ACHIEVEMENT_DEFINITIONS: AchievementDefinition[] = [
   },
   {
     id: "voice-of-the-stars",
+    tier: "silver",
     title: "Voix des étoiles",
     description: "Émettez 25 signaux.",
     category: "Communauté",
@@ -377,6 +446,7 @@ export const ACHIEVEMENT_DEFINITIONS: AchievementDefinition[] = [
   // --- Habitants -------------------------------------------------------------
   {
     id: "leader-story",
+    tier: "bronze",
     title: "Biographe",
     description: "Donnez un nom, un titre et une histoire à votre chef planétaire.",
     category: "Habitants",
@@ -386,6 +456,7 @@ export const ACHIEVEMENT_DEFINITIONS: AchievementDefinition[] = [
   },
   {
     id: "first-notable",
+    tier: "bronze",
     title: "Habitant de la semaine",
     description: "Accueillez votre premier habitant de la semaine.",
     category: "Habitants",
@@ -395,6 +466,7 @@ export const ACHIEVEMENT_DEFINITIONS: AchievementDefinition[] = [
   },
   {
     id: "chronicler",
+    tier: "silver",
     title: "Chroniqueur",
     description: "Racontez l'histoire de 10 habitants de la semaine.",
     category: "Habitants",
@@ -404,6 +476,7 @@ export const ACHIEVEMENT_DEFINITIONS: AchievementDefinition[] = [
   },
   {
     id: "colony-memory",
+    tier: "legendary",
     title: "Mémoire de la colonie",
     description: "Accueillez 52 habitants de la semaine : une année entière.",
     category: "Habitants",
@@ -415,6 +488,7 @@ export const ACHIEVEMENT_DEFINITIONS: AchievementDefinition[] = [
   // --- Temps hors ligne ------------------------------------------------------
   {
     id: "offline-hour",
+    tier: "bronze",
     title: "Première heure",
     description: "Cumulez une heure passée hors ligne.",
     category: "Temps hors ligne",
@@ -424,6 +498,7 @@ export const ACHIEVEMENT_DEFINITIONS: AchievementDefinition[] = [
   },
   {
     id: "offline-day",
+    tier: "silver",
     title: "Journée déconnectée",
     description: "Cumulez 24 heures passées hors ligne.",
     category: "Temps hors ligne",
@@ -433,6 +508,7 @@ export const ACHIEVEMENT_DEFINITIONS: AchievementDefinition[] = [
   },
   {
     id: "offline-week",
+    tier: "gold",
     title: "Maître du temps",
     description: "Cumulez une semaine passée hors ligne.",
     category: "Temps hors ligne",
@@ -442,6 +518,7 @@ export const ACHIEVEMENT_DEFINITIONS: AchievementDefinition[] = [
   },
   {
     id: "offline-month",
+    tier: "gold",
     title: "Ermite numérique",
     description: "Cumulez 30 jours passés hors ligne.",
     category: "Temps hors ligne",
@@ -451,6 +528,7 @@ export const ACHIEVEMENT_DEFINITIONS: AchievementDefinition[] = [
   },
   {
     id: "offline-hundred-days",
+    tier: "legendary",
     title: "Légende déconnectée",
     description: "Cumulez 100 jours passés hors ligne.",
     category: "Temps hors ligne",
@@ -462,6 +540,7 @@ export const ACHIEVEMENT_DEFINITIONS: AchievementDefinition[] = [
   // --- Régularité ------------------------------------------------------------
   {
     id: "offline-days-three",
+    tier: "bronze",
     title: "Régulier",
     description: "Passez hors ligne pendant trois jours différents.",
     category: "Régularité",
@@ -471,6 +550,7 @@ export const ACHIEVEMENT_DEFINITIONS: AchievementDefinition[] = [
   },
   {
     id: "offline-streak-seven",
+    tier: "silver",
     title: "Rituel quotidien",
     description: "Passez hors ligne au moins une fois pendant sept jours consécutifs.",
     category: "Régularité",
@@ -480,6 +560,7 @@ export const ACHIEVEMENT_DEFINITIONS: AchievementDefinition[] = [
   },
   {
     id: "offline-days-thirty",
+    tier: "gold",
     title: "Habitué",
     description: "Passez hors ligne pendant 30 jours différents.",
     category: "Régularité",
@@ -489,6 +570,7 @@ export const ACHIEVEMENT_DEFINITIONS: AchievementDefinition[] = [
   },
   {
     id: "offline-streak-thirty",
+    tier: "gold",
     title: "Un mois sans faille",
     description: "Passez hors ligne au moins une fois pendant 30 jours consécutifs.",
     category: "Régularité",
@@ -498,6 +580,7 @@ export const ACHIEVEMENT_DEFINITIONS: AchievementDefinition[] = [
   },
   {
     id: "offline-days-hundred",
+    tier: "legendary",
     title: "Centenaire",
     description: "Passez hors ligne pendant 100 jours différents.",
     category: "Régularité",
@@ -512,13 +595,49 @@ export function getAchievements(
   totalOfflineMs: number,
 ): Achievement[] {
   return ACHIEVEMENT_DEFINITIONS.map((definition) => {
+    const record = user.achievements[definition.id];
     const progress = Math.max(0, definition.getProgress(user, totalOfflineMs));
+    const unlocked = record !== undefined || progress >= definition.target;
     return {
       ...definition,
-      progress: Math.min(definition.target, progress),
-      unlocked: progress >= definition.target,
+      progress: unlocked ? definition.target : progress,
+      unlocked,
+      reward: ACHIEVEMENT_REWARDS[definition.tier],
+      claimable: record !== undefined && !record.claimed,
+      claimed: record?.claimed === true,
     };
   });
+}
+
+export function getAchievementReward(id: string): number {
+  const definition = ACHIEVEMENT_DEFINITIONS.find((item) => item.id === id);
+  return definition ? ACHIEVEMENT_REWARDS[definition.tier] : 0;
+}
+
+/** Records the achievements reached for the first time. */
+export function recordUnlockedAchievements(
+  user: User,
+  totalOfflineMs: number,
+  now: number,
+): void {
+  for (const definition of ACHIEVEMENT_DEFINITIONS) {
+    if (user.achievements[definition.id]) continue;
+    if (definition.getProgress(user, totalOfflineMs) >= definition.target) {
+      user.achievements[definition.id] = { unlockedAt: now, claimed: false };
+    }
+  }
+}
+
+/** Keeps only known achievements, with valid values. */
+export function loadAchievementRecords(value: unknown): AchievementRecords {
+  const records: AchievementRecords = {};
+  if (!isRecord(value)) return records;
+  for (const { id } of ACHIEVEMENT_DEFINITIONS) {
+    const item = value[id];
+    if (!isRecord(item) || !isFiniteNumber(item.unlockedAt)) continue;
+    records[id] = { unlockedAt: item.unlockedAt, claimed: item.claimed === true };
+  }
+  return records;
 }
 
 function countOfflineDays(user: User): number {

@@ -45,6 +45,12 @@ import {
 } from "./specialty";
 import { getScore } from "./score";
 import {
+  getAchievementReward,
+  loadAchievementRecords,
+  recordUnlockedAchievements,
+  type AchievementRecords,
+} from "./achievement";
+import {
   getBuildingCost,
   getRadarMessageLength,
   type BuildingType,
@@ -216,6 +222,8 @@ export class User {
   /** What the last expeditions did on arrival, newest first. */
   expeditionReports: ExpeditionReport[];
   stats: GameStats;
+  /** Unlocked achievements, and whether their reward was claimed. */
+  achievements: AchievementRecords;
   /** The radar's journals, newest first. */
   sentSignals: SentSignal[];
   receivedSignals: ReceivedSignal[];
@@ -249,6 +257,7 @@ export class User {
       signalsSent: 0,
       signalsReceived: 0,
     };
+    this.achievements = {};
     this.sentSignals = [];
     this.receivedSignals = [];
     this.realTimeSettledAt = now;
@@ -354,6 +363,7 @@ export class User {
     completed.push(...this.advanceColonies(from, to));
     this.realTimeSettledAt = to;
     this.welcomeNotables(to);
+    recordUnlockedAchievements(this, totalOfflineMs, to);
     return completed;
   }
 
@@ -890,6 +900,34 @@ export class User {
     return this.receivedSignals.length < before;
   }
 
+  // --- Achievements --------------------------------------------------------
+
+  /** Unlocked achievements whose reward is still waiting. */
+  get claimableAchievementIds(): string[] {
+    return Object.keys(this.achievements).filter((id) => !this.achievements[id].claimed);
+  }
+
+  /**
+   * Gives the Offlinium of an unlocked achievement, once. The laboratories do
+   * not multiply it. Returns the Offlinium received, or 0.
+   */
+  claimAchievement(id: string): number {
+    const record = this.achievements[id];
+    if (!record || record.claimed) return 0;
+    const reward = getAchievementReward(id);
+    record.claimed = true;
+    this.offlinium += reward;
+    return reward;
+  }
+
+  /** Claims every waiting reward; returns the Offlinium received. */
+  claimAllAchievements(): number {
+    return this.claimableAchievementIds.reduce(
+      (total, id) => total + this.claimAchievement(id),
+      0,
+    );
+  }
+
   // --- Notable inhabitants ------------------------------------------------
 
   /** The leader of a colony, the active one by default. */
@@ -993,6 +1031,9 @@ export class User {
       cargo: { ...item.cargo },
     }));
     copy.stats = { ...this.stats };
+    copy.achievements = Object.fromEntries(
+      Object.entries(this.achievements).map(([id, record]) => [id, { ...record }]),
+    );
     copy.sentSignals = this.sentSignals.map((signal) => ({ ...signal }));
     copy.receivedSignals = this.receivedSignals.map((signal) => ({ ...signal }));
     copy.realTimeSettledAt = this.realTimeSettledAt;
@@ -1040,6 +1081,9 @@ export class User {
     for (const key of Object.keys(this.stats) as Array<keyof GameStats>) {
       if (isNonNegativeNumber(stats[key])) this.stats[key] = Math.floor(stats[key]);
     }
+    // A save from before the rewards has none: what is already reached is
+    // recorded, claimable, by the next advance().
+    this.achievements = loadAchievementRecords(parsed.achievements);
     this.sentSignals = loadSignals<SentSignal>(
       parsed.sentSignals,
       (item) => (typeof item.code === "string" && item.code.length < 4000 ? { code: item.code } : null),
