@@ -23,8 +23,8 @@ export interface UserStore {
   setActiveColony: (id: string) => boolean;
   /** Exchanges Offlinium for metal or food on the planet shown; returns the units received. */
   exchangeOfflinium: (resource: ExchangeResource, offlinium: number) => number;
-  /** Sends a radar signal; returns it with its code, or null. */
-  emitSignal: (colonyId: string, authorId: string, message: string) => SentSignal | null;
+  /** Sends a radar signal, signed by the planet's leader; returns it with its code, or null. */
+  emitSignal: (colonyId: string, message: string) => SentSignal | null;
   /** Decodes a code captured by the radar and keeps a new signal. */
   receiveSignal: (code: string) => SignalReception;
   deleteReceivedSignal: (id: string) => boolean;
@@ -169,10 +169,10 @@ export const useUser = create<UserStore>((set, get) => {
       return received;
     },
 
-    emitSignal: (colonyId, authorId, message) => {
+    emitSignal: (colonyId, message) => {
       let sent: SentSignal | null = null;
       update((user, now) => {
-        sent = user.emitSignal(colonyId, authorId, message, now);
+        sent = user.emitSignal(colonyId, message, now);
         return sent !== null;
       });
       return sent;

@@ -55,6 +55,12 @@ export default function NotableEditModal({
           />
         </div>
       </div>
+      {isLeader && (
+        <p className="m-0 mt-3 rounded-xl border border-(--accent-border) bg-(--accent-bg) p-3 text-[0.8rem] text-(--gray-800)">
+          <strong>📡 Communications</strong> : sans spécialité, mais le chef est le seul à
+          signer les signaux de sa planète.
+        </p>
+      )}
       {specialty && (
         <div className="mt-3 rounded-xl border border-(--accent-border) bg-(--accent-bg) p-3 text-[0.8rem] text-(--gray-800)">
           <p className="m-0">

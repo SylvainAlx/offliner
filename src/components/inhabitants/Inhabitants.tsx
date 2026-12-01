@@ -53,6 +53,9 @@ function LeaderHero({ leader, onEdit }: { leader: Notable; onEdit: () => void })
         <span className="mt-1.5 block text-[0.7rem] text-(--gray-500)">
           À la tête de la colonie depuis le {formatFeaturedDay(leader.featuredAt)}
         </span>
+        <span className="mt-1.5 inline-block rounded-full bg-(--accent-bg) px-2 py-0.5 text-[0.68rem] font-bold text-(--gray-800)">
+          📡 Signe les signaux de sa planète
+        </span>
       </div>
       <button
         type="button"
@@ -129,7 +132,7 @@ function NotableTile({
           notable.isCustomized ? "border-(--gray-200)" : "border-(--accent-border) shadow-(--shadow-sm)",
         ].join(" ")}
         onClick={onEdit}
-        aria-label={`${notable.name}, ${notable.title}, ${label}${specialty ? `, ${SPECIALTIES[specialty].label}` : ""}${notable.isCustomized ? "" : ", à personnaliser"}`}
+        aria-label={`${notable.name}, ${notable.title}, ${label}${notable.role === "leader" ? ", signe les signaux de sa planète" : ""}${specialty ? `, ${SPECIALTIES[specialty].label}` : ""}${notable.isCustomized ? "" : ", à personnaliser"}`}
       >
         <div className="flex w-full items-center justify-between gap-1">
           <span className="font-(--mono) text-[0.62rem] font-bold text-(--gray-500) [overflow-wrap:anywhere] text-left">
@@ -152,6 +155,11 @@ function NotableTile({
             title={describeSpecialtyBonus(specialty)}
           >
             {SPECIALTIES[specialty].icon} {SPECIALTIES[specialty].label}
+          </span>
+        )}
+        {notable.role === "leader" && (
+          <span className="rounded-full bg-(--accent-bg) px-2 py-0.5 text-[0.64rem] font-bold text-(--gray-800)">
+            📡 Communique
           </span>
         )}
         {planetName && (

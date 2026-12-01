@@ -839,14 +839,14 @@ export class User {
   }
 
   /**
-   * Sends a signal from a colony's radar, signed by one of the player's
-   * notable inhabitants. Returns the signal and its code, or null when the
-   * colony has no radar, the author is unknown or the message is empty or too
-   * long for the radar's level.
+   * Sends a signal from a colony's radar. Only leaders communicate, as they
+   * have no specialty: the colony's own leader signs. Returns the signal and
+   * its code, or null when the colony has no radar or no leader, or when the
+   * message is empty or too long for the radar's level.
    */
-  emitSignal(colonyId: string, authorId: string, message: string, now: number): SentSignal | null {
+  emitSignal(colonyId: string, message: string, now: number): SentSignal | null {
     const colony = this.getColony(colonyId);
-    const author = this.notables.find((notable) => notable.id === authorId);
+    const author = this.getLeader(colonyId);
     const level = colony?.planet.levels.radar ?? 0;
     const text = message.trim();
     if (!colony || !author || level <= 0) return null;

@@ -104,8 +104,8 @@ d’alimentation vers une de vos planètes. Chaque niveau de spatioport porte
 se paie en Offlinium. Les vaisseaux sont sous-entendus : on ne les construit
 pas, leur prix fait partie de celui de l’expédition.
 
-Le radar échange des signaux entre joueurs sans serveur. Un signal (planète,
-auteur, message) devient un code `OFFLINER1.<contenu>.<contrôle>` : le
+Le radar échange des signaux entre joueurs sans serveur. Seul le chef de la
+planète émettrice les signe. Un signal (planète, auteur, message) devient un code `OFFLINER1.<contenu>.<contrôle>` : le
 contenu est du JSON encodé en Base64 « url-safe », et une somme de contrôle
 détecte un code abîmé. Le code est aussi proposé en QR code (généré avec
 `uqr`). À la réception, un QR code photographié est lu par le lecteur du

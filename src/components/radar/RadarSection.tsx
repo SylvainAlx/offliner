@@ -1,5 +1,6 @@
 import { useRef, useState } from "react";
 import Card from "../ui/Card";
+import CompanionSprite from "../CompanionSprite";
 import SignalCard from "./SignalCard";
 import SignalShare from "./SignalShare";
 import { useUser } from "../../stores/userStore";
@@ -25,14 +26,14 @@ function EmitPanel() {
   const [colonyId, setColonyId] = useState(
     radars.find((colony) => colony.id === user.activeColonyId)?.id ?? radars[0]?.id ?? "",
   );
-  const [authorId, setAuthorId] = useState(user.leader?.id ?? user.notables[0]?.id ?? "");
   const [message, setMessage] = useState("");
   const [sent, setSent] = useState<SentSignal | null>(null);
 
   const colony = radars.find((item) => item.id === colonyId) ?? radars[0];
+  const author = colony && user.getLeader(colony.id);
   const maxLength = getRadarMessageLength(colony?.planet.levels.radar ?? 0);
   const text = message.trim();
-  const canEmit = Boolean(colony && authorId && text && text.length <= maxLength);
+  const canEmit = Boolean(author && text && text.length <= maxLength);
 
   if (sent) {
     return (
@@ -54,7 +55,7 @@ function EmitPanel() {
       onSubmit={(event) => {
         event.preventDefault();
         if (!colony) return;
-        const result = emitSignal(colony.id, authorId, message);
+        const result = emitSignal(colony.id, message);
         if (result) {
           setSent(result);
           setMessage("");
@@ -71,16 +72,23 @@ function EmitPanel() {
           ))}
         </select>
       </label>
-      <label className={labelClass}>
-        Auteur
-        <select className={fieldClass} value={authorId} onChange={(event) => setAuthorId(event.target.value)}>
-          {user.notables.map((notable) => (
-            <option key={notable.id} value={notable.id}>
-              {notable.name} — {notable.title}
-            </option>
-          ))}
-        </select>
-      </label>
+      {author && (
+        <div className="flex items-center gap-3 rounded-[10px] border border-(--gray-200) bg-(--surface) p-2.5">
+          <div className="grid size-12 shrink-0 place-items-center rounded-lg bg-(--gray-50)">
+            <CompanionSprite
+              id={author.seed}
+              className="block size-10 [image-rendering:pixelated] [shape-rendering:crispEdges]"
+            />
+          </div>
+          <div className="min-w-0 [overflow-wrap:anywhere]" aria-live="polite">
+            <strong className="block text-[0.85rem] text-(--gray-900)">{author.name}</strong>
+            <span className="block text-[0.72rem] font-bold text-(--accent)">{author.title}</span>
+            <span className="block text-[0.68rem] text-(--gray-500)">
+              Seul le chef d&apos;une planète signe ses signaux.
+            </span>
+          </div>
+        </div>
+      )}
       <label className={labelClass}>
         Message
         <textarea

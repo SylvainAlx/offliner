@@ -472,9 +472,9 @@ export default function Help() {
           <ul className={list}>
             <li className={bullet}>
               Le radar ouvre l&apos;onglet Communications. Émettez un signal : choisissez
-              la planète, l&apos;auteur parmi vos habitants célèbres et écrivez
-              votre message ({getRadarMessageLength(1)} caractères par niveau de
-              radar).
+              la planète et écrivez votre message ({getRadarMessageLength(1)} caractères
+              par niveau de radar). Seul son chef planétaire le signe : c&apos;est son
+              rôle, lui qui n&apos;a pas de spécialité.
             </li>
             <li className={bullet}>
               Le signal devient un code et un QR code. Transmettez-les comme vous
