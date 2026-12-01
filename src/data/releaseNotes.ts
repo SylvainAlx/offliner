@@ -17,11 +17,14 @@ export const RELEASE_NOTES: readonly ReleaseNote[] = [
   {
     version: "1.1.0",
     date: "2026-12-01",
-    title: "Des récompenses pour vos succès",
+    title: "Récompenses de succès et confort de jeu",
     changes: [
       "Chaque succès donne désormais de l'Offlinium, de 50 à 1 500 selon son palier : bronze, argent, or ou légendaire.",
       "Les succès que vous avez déjà atteints vous attendent : réclamez leurs récompenses dans l'onglet Succès.",
       "Un succès débloqué le reste, même si vous démolissez un bâtiment ou perdez des habitants.",
+      "Choisissez la planète affichée dans une liste déroulante, qui indique le chantier de chacune.",
+      "Le bilan de la planète est réorganisé : production, fonctionnement et capacité, avec des jauges.",
+      "Dans l'onglet Système, la carte d'un système suit directement la carte stellaire : « Explorer l'inconnu » et le suivi des expéditions sont en bas de page.",
     ],
   },
 ];

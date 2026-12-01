@@ -524,15 +524,15 @@ export default function StarSystemView({
         onSelect={setSystemId}
       />
 
-      <ExplorationPanel />
-
-      <ExpeditionsOverview />
-
       {markers[selected.id].isOpen ? (
         <SystemPanel key={selected.id} system={selected} onOpenPlanet={onOpenPlanet} />
       ) : (
         <LockedSystem system={selected} levelToReach={markers[selected.id].levelToReach} />
       )}
+
+      <ExplorationPanel />
+
+      <ExpeditionsOverview />
     </Card>
   );
 }

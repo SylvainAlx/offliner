@@ -65,7 +65,8 @@ export default function Header({
           />
         </div>
       </div>
-      <div className="mt-3 flex flex-col gap-2">
+      {/* One line when there is room; the resources move below otherwise. */}
+      <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2">
         <ColonySelector />
         <ResourceBar />
       </div>
