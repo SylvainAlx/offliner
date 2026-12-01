@@ -1,7 +1,7 @@
 {
   "name": "Offliner",
   "short_name": "Offliner",
-  "description": "Déconnectez-vous et peuplez votre village.",
+  "description": "Un jeu de gestion de planète qui récompense le temps passé hors ligne.",
   "lang": "fr",
   "dir": "ltr",
   "id": "/",
@@ -11,7 +11,7 @@
   "orientation": "portrait",
   "background_color": "#1A1033",
   "theme_color": "#111827",
-  "categories": ["health", "lifestyle", "productivity", "utilities"],
+  "categories": ["games", "lifestyle", "health"],
   "icons": [
     {
       "src": "./icons/icon-192.png",

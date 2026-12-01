@@ -26,6 +26,7 @@ export const RELEASE_NOTES: readonly ReleaseNote[] = [
       "Le bilan de la planète est réorganisé : production, fonctionnement et capacité, avec des jauges.",
       "Dans l'onglet Système, la carte d'un système suit directement la carte stellaire : « Explorer l'inconnu » et le suivi des expéditions sont en bas de page.",
       "Seul le chef d'une planète signe désormais les signaux qu'elle émet. Les signaux déjà émis ou reçus ne changent pas.",
+      "La page d'accueil explique comment jouer et répond aux questions fréquentes.",
     ],
   },
 ];

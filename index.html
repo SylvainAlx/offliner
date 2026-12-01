@@ -30,13 +30,72 @@
     <meta name="format-detection" content="telephone=no" />
     <meta
       name="description"
-      content="Suivez votre temps passé hors ligne et déconnectez-vous de votre téléphone."
+      content="Jeu de gestion de planète gratuit et sans compte : bâtissez en temps réel, et accélérez en vous déconnectant. Moins de temps d'écran, plus de progrès."
     />
+    <link rel="canonical" href="https://offliner.vercel.app/" />
     <link rel="manifest" href="/manifest.webmanifest" />
-    <title>Offliner — Déconnecte-toi</title>
+    <title>Offliner : jeu de gestion de planète qui récompense le temps hors ligne</title>
+
+    <!-- Link previews (messages, social networks) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Offliner" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:url" content="https://offliner.vercel.app/" />
+    <meta property="og:title" content="Offliner : jeu de gestion de planète qui récompense le temps hors ligne" />
+    <meta property="og:description" content="Et si votre temps hors ligne faisait grandir une planète ? Un jeu de gestion gratuit, sans compte ni serveur." />
+    <meta property="og:image" content="https://offliner.vercel.app/og-image.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Offliner : cinq planètes en pixel art et la question « Et si votre temps hors ligne faisait grandir une planète ? »" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Offliner : jeu de gestion de planète qui récompense le temps hors ligne" />
+    <meta name="twitter:description" content="Et si votre temps hors ligne faisait grandir une planète ? Un jeu de gestion gratuit, sans compte ni serveur." />
+    <meta name="twitter:image" content="https://offliner.vercel.app/og-image.png" />
+    <meta name="twitter:image:alt" content="Offliner : cinq planètes en pixel art et la question « Et si votre temps hors ligne faisait grandir une planète ? »" />
+
+    <!-- Structured data: not a script the browser runs, so the CSP allows it. -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": ["VideoGame", "WebApplication"],
+        "name": "Offliner",
+        "url": "https://offliner.vercel.app/",
+        "image": "https://offliner.vercel.app/og-image.png",
+        "description": "Jeu de gestion de planète gratuit et sans compte : bâtissez en temps réel, et accélérez en vous déconnectant. Moins de temps d'écran, plus de progrès.",
+        "inLanguage": "fr",
+        "genre": "Jeu de gestion",
+        "applicationCategory": "GameApplication",
+        "operatingSystem": "Navigateur web",
+        "isAccessibleForFree": true,
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+        "author": { "@type": "Person", "name": "Sylvain Alexandre" }
+      }
+    </script>
   </head>
   <body>
-    <div id="root"></div>
+    <!--
+      Shown while the app loads, then replaced by it. It is also what robots
+      that do not run JavaScript read. No inline style: the CSP refuses it.
+    -->
+    <div id="root">
+      <main class="boot">
+        <img class="boot-logo" src="/icons/logo.svg" alt="" width="72" height="72" />
+        <h1 class="boot-title">Offliner</h1>
+        <p class="boot-text">
+          Un jeu de gestion de planète qui récompense le temps hors ligne :
+          mines, fermes et habitats se construisent en temps réel, et vous
+          accélérez en vous déconnectant. Gratuit, sans compte ni serveur.
+        </p>
+        <p class="boot-status">Chargement…</p>
+        <noscript>
+          <p class="boot-text">Activez JavaScript pour jouer à Offliner.</p>
+        </noscript>
+        <p class="boot-links">
+          <a href="https://github.com/SylvainAlx/offliner">Le projet sur GitHub</a>
+        </p>
+      </main>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

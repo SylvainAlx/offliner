@@ -182,9 +182,21 @@ Tous les tests sont rassemblés dans `tests/`, qui reprend l’organisation de
 - `tests/services/` et `tests/stores/installStore.test.ts` : détection de
   l’appareil et gestion de l’invite d’installation ;
 - `tests/deployment/` : configuration Vercel (`vercel.json`) ;
+- `tests/seo/` : métadonnées, données structurées, `robots.txt` et plan du
+  site ;
 - `tests/helpers/` : utilitaires partagés par les tests.
 
 Leurs types sont vérifiés par `tsconfig.test.json` lors de `pnpm build`.
+
+## Référencement
+
+L’adresse publique, `https://offliner.vercel.app/`, est écrite dans
+`index.html` (adresse canonique, aperçus de partage, données structurées),
+`public/robots.txt` et `public/sitemap.xml` : en cas de nom de domaine, les
+changer ensemble, ainsi que dans `tests/seo/seo.test.ts`. L’image de partage
+est `public/og-image.png` (1200 × 630). Le bloc de chargement d’`index.html`,
+lu aussi par les robots sans JavaScript, doit rester cohérent avec la page
+d’accueil.
 
 ## Versions
 
