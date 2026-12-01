@@ -30,7 +30,10 @@ une apparence générés au hasard, 10 colons et quelques ressources.
   plafonnés par le dépôt. L’Offlinium (360 par heure hors ligne au rythme de
   base) n’est jamais plafonné. L’énergie est un bilan : produite moins
   consommée.
-- **Bâtiments.** Mine de métal, ferme, réacteur, dépôt, laboratoire et habitat.
+- **Bâtiments.** Mine de métal, ferme, réacteur, dépôt, laboratoire, habitat,
+  spatioport et radar. Seuls la mine, la ferme et le réacteur sont ouverts au
+  départ : les autres se débloquent planète par planète (habitat, puis dépôt
+  et laboratoire, puis radar et spatioport).
   Chaque niveau coûte plus cher que le précédent, occupe une case et prend un
   temps réel proportionnel à son coût. Une seule construction à la fois.
 - **Accélération.** L’Offlinium permet de terminer une construction plus tôt,
@@ -54,7 +57,8 @@ Les règles chiffrées sont regroupées dans `src/models/buildings.ts` et
   navigateur, avec confirmation des absences que l’application n’a pas pu
   observer (plafonnées à 12 h) ;
 - économie en temps réel rattrapée à chaque ouverture, minute par minute ;
-- six bâtiments à niveaux, avec tableau détaillé des prochains niveaux ;
+- huit bâtiments à niveaux, débloqués progressivement, avec tableau détaillé
+  des prochains niveaux ;
 - accélération et annulation (remboursement complet) de la construction en
   cours ;
 - bilan de la planète et explications sur la population, avec alertes en clair

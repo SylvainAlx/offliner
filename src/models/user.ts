@@ -53,6 +53,7 @@ import {
 import {
   getBuildingCost,
   getRadarMessageLength,
+  isBuildingLocked,
   type BuildingType,
 } from "./buildings";
 import {
@@ -88,7 +89,7 @@ import {
 } from "../utils/sanitize";
 
 /** Why a building level cannot be started right now. */
-export type ConstructionBlocker = "busy" | "noField" | "resources" | null;
+export type ConstructionBlocker = "locked" | "busy" | "noField" | "resources" | null;
 
 /** Why a level cannot be demolished: nothing built, or the level is being built. */
 export type DemolitionBlocker = "notBuilt" | "underConstruction" | null;
@@ -392,6 +393,13 @@ export class User {
     type: BuildingType,
     colony: Colony = this.activeColony,
   ): ConstructionBlocker {
+    // A construction already under way is never locked.
+    if (
+      colony.planet.construction?.type !== type &&
+      isBuildingLocked(type, colony.planet.levels)
+    ) {
+      return "locked";
+    }
     if (colony.planet.construction) return "busy";
     if (colony.planet.freeFields <= 0) return "noField";
     if (!hasResources(this.getResources(colony), colony.getNextCost(type))) return "resources";

@@ -1,6 +1,6 @@
 import { useCallback, useMemo, useState, type KeyboardEvent } from "react";
 import { usePlanet, type BuildingTileData } from "../../hooks/usePlanet";
-import type { BuildingType } from "../../models/buildings";
+import { describeRequirement, type BuildingType } from "../../models/buildings";
 import { generateBuildingSprite } from "../../utils/buildingSprite";
 import { formatCountdown } from "../../utils/format";
 import type { PlanetKind } from "../../utils/planetSprite";
@@ -37,6 +37,9 @@ function Runs({ runs }: { runs: Array<{ x: number; y: number; width: number; col
 function describeTile(tile: BuildingTileData): string {
   const name = tile.definition.label;
   if (tile.isUnderConstruction) return `${name}, en construction vers le niveau ${tile.nextLevel}`;
+  if (tile.blocker === "locked") {
+    return `${name}, verrouillé, nécessite ${tile.missingRequirements.map(describeRequirement).join(" et ")}`;
+  }
   const state = tile.level > 0 ? `niveau ${tile.level}` : "pas encore construit";
   return `${name}, ${state}${tile.blocker === null ? ", amélioration possible" : ""}`;
 }
@@ -63,6 +66,7 @@ function SurfaceBuilding({
   const top = anchor.y - BUILDING_HEIGHT;
   const isPreview = tile.level === 0 && !tile.isUnderConstruction;
   const canUpgrade = tile.blocker === null;
+  const isLocked = tile.blocker === "locked";
 
   function handleKeyDown(event: KeyboardEvent<SVGGElement>) {
     if (event.key === "Enter" || event.key === " ") {
@@ -97,7 +101,7 @@ function SurfaceBuilding({
       <g
         transform={`translate(${left} ${top})`}
         filter={isPreview ? "url(#surface-unbuilt)" : undefined}
-        opacity={isPreview ? 0.45 : tile.isUnderConstruction ? 0.8 : 1}
+        opacity={isLocked ? 0.25 : isPreview ? 0.45 : tile.isUnderConstruction ? 0.8 : 1}
       >
         <Runs runs={sprite.runs} />
       </g>
@@ -141,7 +145,9 @@ function SurfaceBuilding({
             ? formatCountdown(remainingMs)
             : tile.level > 0
               ? tile.level
-              : "+"}
+              : isLocked
+                ? "🔒"
+                : "+"}
         </text>
       </g>
     </g>
@@ -220,7 +226,9 @@ export default function PlanetSurface() {
       </div>
       <p className="m-0 text-center text-[0.72rem] text-(--gray-500)">
         Touchez un bâtiment pour le construire ou l&apos;améliorer.{" "}
-        <span aria-hidden="true">⬆</span> = amélioration possible.
+        <span aria-hidden="true">⬆</span> = amélioration possible ·{" "}
+        <span aria-hidden="true">🔒</span>
+        <span className="sr-only">cadenas</span> = prérequis manquants.
       </p>
       <BuildingDetailModal
         type={detail}

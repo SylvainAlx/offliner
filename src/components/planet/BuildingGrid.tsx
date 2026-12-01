@@ -1,6 +1,6 @@
 import { useCallback, useState } from "react";
 import { usePlanet, type BuildingTileData } from "../../hooks/usePlanet";
-import type { BuildingType } from "../../models/buildings";
+import { describeRequirement, type BuildingType } from "../../models/buildings";
 import { formatDuration } from "../../utils/format";
 import { CraftTile } from "../CraftTile";
 import PlanetSection from "../PlanetSection";
@@ -10,6 +10,7 @@ import BuildingSprite from "../BuildingSprite";
 function actionLabel(tile: BuildingTileData): string {
   // Short labels: the button shares a narrow tile with the "?" button.
   if (tile.isUnderConstruction) return "En cours";
+  if (tile.blocker === "locked") return "Bloqué";
   if (tile.blocker === "busy") return "Occupé";
   if (tile.blocker === "noField") return "Complet";
   return tile.level === 0 ? "Bâtir" : `Niv. ${tile.nextLevel}`;
@@ -41,9 +42,16 @@ export default function BuildingGrid() {
             status={
               tile.isUnderConstruction
                 ? `En construction → ${tile.nextLevel}`
-                : tile.level > 0
+                : tile.blocker === "locked"
+                  ? "🔒 Verrouillé"
+                  : tile.level > 0
                   ? `Niveau ${tile.level}`
                   : "Non construit"
+            }
+            requirement={
+              tile.missingRequirements.length > 0
+                ? `Nécessite : ${tile.missingRequirements.map(describeRequirement).join(", ")}`
+                : undefined
             }
             cost={tile.cost}
             missing={tile.missing}

@@ -27,6 +27,7 @@ export const RELEASE_NOTES: readonly ReleaseNote[] = [
       "Dans l'onglet Système, la carte d'un système suit directement la carte stellaire : « Explorer l'inconnu » et le suivi des expéditions sont en bas de page.",
       "Seul le chef d'une planète signe désormais les signaux qu'elle émet. Les signaux déjà émis ou reçus ne changent pas.",
       "La page d'accueil explique comment jouer et répond aux questions fréquentes.",
+      "Les bâtiments se débloquent progressivement sur chaque planète, à partir de la mine, de la ferme et du réacteur. Vos bâtiments déjà construits restent améliorables.",
     ],
   },
 ];
