@@ -9,7 +9,7 @@ const STEPS = [
   {
     icon: "✍️",
     title: "Écrivez",
-    text: "Choisissez votre planète, un de vos habitants célèbres pour signer, et votre message.",
+    text: "Choisissez la planète qui émet et écrivez votre message : son chef planétaire le signe.",
   },
   {
     icon: "📤",
