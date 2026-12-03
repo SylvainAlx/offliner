@@ -575,6 +575,13 @@ export default function Help() {
             <li className={bullet}>
               Un rappel apparaît après 7 jours sans sauvegarde.
             </li>
+            <li className={bullet}>
+              Offliner compte anonymement les onglets ouverts et les liens
+              externes cliqués, sans cookie ni identifiant et sans rien de
+              votre partie. Vous pouvez le
+              désactiver dans l&apos;onglet Compte, rubrique « Mesure
+              d&apos;audience ».
+            </li>
           </ul>
         </HelpSection>
       </HelpGroup>

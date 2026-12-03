@@ -52,7 +52,7 @@ const QUESTIONS = [
   {
     question: "Où sont enregistrées mes données ?",
     answer:
-      "Sur votre appareil uniquement. Vous pouvez exporter votre partie dans un fichier pour la sauvegarder ou la transférer.",
+      "Sur votre appareil uniquement. Vous pouvez exporter votre partie dans un fichier pour la sauvegarder ou la transférer. Seules des statistiques de visite anonymes, sans cookie, sont comptées, et vous pouvez les désactiver dans l'onglet Compte.",
   },
 ];
 

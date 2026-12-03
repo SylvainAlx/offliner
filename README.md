@@ -230,6 +230,26 @@ change à chaque build), `sw.js` jamais mis en cache.
 La Content-Security-Policy interdit les scripts écrits directement dans
 `index.html` : tout code doit passer par les modules de `src/`.
 
+## Mesure d’audience
+
+Les visites sont comptées anonymement avec Matomo, auto-hébergé sur
+`stats.alx-solutions-numeriques.fr` (site n° 12). L’adresse et l’identifiant
+sont dans `src/utils/analyticsConfig.ts`, lue aussi par le plugin de build
+pour ouvrir la Content-Security-Policy à cette adresse seulement
+(`script-src`, `connect-src`, `img-src`) : `vercel.json` doit rester d’accord,
+un test le vérifie.
+
+- le suivi est coupé en développement, quand le navigateur demande de ne pas
+  être suivi et quand le joueur le désactive (onglet Compte) ;
+- aucun cookie, aucun identifiant : seuls les onglets ouverts et l’adresse des
+  liens externes cliqués (`enableLinkTracking`) sont envoyés
+  (`src/services/analytics.ts`), jamais de donnée de la partie ;
+- côté serveur Matomo, garder l’anonymisation de l’adresse IP et la
+  suppression des données brutes au bout de 25 mois, comme l’annoncent les
+  mentions légales ;
+- le service worker ignore ces requêtes (autre origine) : hors ligne, le
+  script ne se charge pas et le jeu n’en souffre pas.
+
 ## Stack technique
 
 - [React](https://react.dev/) 19, avec le React Compiler ;

@@ -15,6 +15,8 @@ import { useUser } from "./stores/userStore";
 import DataBackup from "./components/DataBackup";
 import Sidebar from "./components/layouts/Sidebar";
 import { useSectionRoute } from "./hooks/useSectionRoute";
+import { trackSection } from "./services/analytics";
+import AnalyticsSettings from "./components/AnalyticsSettings";
 import InstallGuide from "./components/install/InstallGuide";
 import InstallBanner from "./components/install/InstallBanner";
 import BackupReminder from "./components/BackupReminder";
@@ -52,6 +54,9 @@ function AppContent() {
   );
 
   useEffect(() => useOnlineStatus.getState().initialize(), []);
+
+  // Anonymous audience measurement: which tab is opened, nothing else.
+  useEffect(() => trackSection(activeSection), [activeSection]);
 
   // A game under way is worth keeping: ask the browser not to evict it.
   useEffect(() => {
@@ -121,6 +126,7 @@ function AppContent() {
             <Status />
             <Tracking />
             <DataBackup />
+            <AnalyticsSettings />
           </>
         );
       case "achievements":

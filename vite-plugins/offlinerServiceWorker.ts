@@ -2,19 +2,21 @@ import { createHash } from 'node:crypto'
 import { readFile, writeFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import type { Plugin } from 'vite'
+import { ANALYTICS_ORIGIN } from '../src/utils/analyticsConfig.ts'
 
 export const SW_VERSION_PLACEHOLDER = '"__OFFLINER_BUILD_VERSION__"'
 export const SW_PRECACHE_PLACEHOLDER = '/*__OFFLINER_PRECACHE__*/ []'
 
 // Production-only Content-Security-Policy. The app has no backend and loads
-// nothing from other origins, so everything is restricted to the app itself.
+// nothing from other origins, so everything is restricted to the app itself,
+// except the anonymous audience measurement (script, beacon and fallback pixel).
 export const CONTENT_SECURITY_POLICY = [
   "default-src 'self'",
-  "script-src 'self'",
+  `script-src 'self' ${ANALYTICS_ORIGIN}`,
   "style-src 'self'",
-  "img-src 'self' data: blob:",
+  `img-src 'self' data: blob: ${ANALYTICS_ORIGIN}`,
   "font-src 'self'",
-  "connect-src 'self'",
+  `connect-src 'self' ${ANALYTICS_ORIGIN}`,
   "manifest-src 'self'",
   "worker-src 'self'",
   "object-src 'none'",
