@@ -1,16 +1,8 @@
 import { useSideBar } from "../../hooks/useSideBar";
 import { useUser } from "../../stores/userStore";
+import type { AppSection } from "../../utils/sectionRoute";
 
-export type AppSection =
-  | "account"
-  | "planet"
-  | "empire"
-  | "inhabitants"
-  | "system"
-  | "radar"
-  | "achievements"
-  | "help"
-  | "support";
+export type { AppSection };
 
 const menuItems: Array<{
   id: AppSection;

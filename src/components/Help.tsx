@@ -171,6 +171,25 @@ export default function Help() {
           </p>
         </HelpSection>
 
+        <HelpSection icon="🧭" title="Se déplacer">
+          <ul className={list}>
+            <li className={bullet}>
+              Chaque onglet a sa propre adresse, par exemple{" "}
+              <strong>/#/empire</strong> ou <strong>/#/aide</strong> : vous pouvez
+              l&apos;ajouter à vos favoris, et la page se rouvre sur le même
+              onglet.
+            </li>
+            <li className={bullet}>
+              La touche « précédent » de votre téléphone ou de votre navigateur
+              ramène à l&apos;onglet que vous veniez de quitter, au lieu de
+              fermer l&apos;application.
+            </li>
+            <li className={bullet}>
+              Cela fonctionne aussi sans connexion.
+            </li>
+          </ul>
+        </HelpSection>
+
         <HelpSection icon="⏱️" title="Deux horloges">
           <ul className={list}>
             <li className={bullet}>

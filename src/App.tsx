@@ -13,7 +13,8 @@ import SystemLocked from "./components/system/SystemLocked";
 import BuildingLocked from "./components/BuildingLocked";
 import { useUser } from "./stores/userStore";
 import DataBackup from "./components/DataBackup";
-import Sidebar, { type AppSection } from "./components/layouts/Sidebar";
+import Sidebar from "./components/layouts/Sidebar";
+import { useSectionRoute } from "./hooks/useSectionRoute";
 import InstallGuide from "./components/install/InstallGuide";
 import InstallBanner from "./components/install/InstallBanner";
 import BackupReminder from "./components/BackupReminder";
@@ -38,7 +39,8 @@ const Support = lazy(() => import("./components/Support"));
 
 function AppContent() {
   const isOnline = useOnlineStatus((state) => state.isOnline);
-  const [activeSection, setActiveSection] = useState<AppSection>("planet");
+  // The open tab lives in the address, so that "back" returns to the last one.
+  const [activeSection, setActiveSection] = useSectionRoute();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const isSystemUnlocked = useUser((state) => state.user.isSystemUnlocked);
   const isRadarBuilt = useUser((state) => state.user.isRadarBuilt);
