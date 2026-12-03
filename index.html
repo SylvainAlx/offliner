@@ -75,25 +75,37 @@
   </head>
   <body>
     <!--
-      Shown while the app loads, then replaced by it. It is also what robots
-      that do not run JavaScript read. No inline style: the CSP refuses it.
+      Shown while the app loads, then replaced by it: the logo and the title.
+      Robots that do not run JavaScript read the <noscript> text. No inline style: the CSP refuses it.
     -->
     <div id="root">
       <main class="boot">
-        <img class="boot-logo" src="/icons/logo.svg" alt="" width="72" height="72" />
+        <!-- Same logo as LoadingLogo.tsx; keep both in step. -->
+        <svg class="loading-logo" viewBox="0 0 100 100" width="72" height="72" role="img" aria-label="Offliner">
+          <rect width="100" height="100" rx="22" fill="#1A1033" />
+          <g transform="translate(11 12.17) scale(0.78)" fill="none" stroke="#C9A2FF" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round">
+            <path class="loading-bar loading-bar-3" opacity="0.4" d="M17 41 L50 15 L83 41" />
+            <path class="loading-bar loading-bar-2" opacity="0.7" d="M28 54 L50 36.5 L72 54" />
+            <path class="loading-bar loading-bar-1" d="M39 66 L50 57.5 L61 66" />
+            <circle class="loading-bar loading-dot" cx="50" cy="79" r="6.5" fill="#4ADE80" stroke="none" />
+          </g>
+        </svg>
         <h1 class="boot-title">Offliner</h1>
-        <p class="boot-text">
-          Un jeu de gestion de planète qui récompense le temps hors ligne :
-          mines, fermes et habitats se construisent en temps réel, et vous
-          accélérez en vous déconnectant. Gratuit, sans compte ni serveur.
-        </p>
-        <p class="boot-status">Chargement…</p>
+        <!--
+          The description and the link are only read without JavaScript (robots
+          and visitors who disabled it): the loading screen stays minimal.
+        -->
         <noscript>
+          <p class="boot-text">
+            Un jeu de gestion de planète qui récompense le temps hors ligne :
+            mines, fermes et habitats se construisent en temps réel, et vous
+            accélérez en vous déconnectant. Gratuit, sans compte ni serveur.
+          </p>
           <p class="boot-text">Activez JavaScript pour jouer à Offliner.</p>
+          <p class="boot-links">
+            <a href="https://github.com/SylvainAlx/offliner">Le projet sur GitHub</a>
+          </p>
         </noscript>
-        <p class="boot-links">
-          <a href="https://github.com/SylvainAlx/offliner">Le projet sur GitHub</a>
-        </p>
       </main>
     </div>
     <script type="module" src="/src/main.tsx"></script>

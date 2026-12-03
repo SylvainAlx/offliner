@@ -1,0 +1,79 @@
+import type { User } from "./user";
+import { OFFLINIUM_PER_HOUR } from "../utils/constants";
+
+/** One planet of the empire: what it holds and what it produces per hour. */
+export interface EmpirePlanet {
+  id: string;
+  name: string;
+  isHome: boolean;
+  metal: number;
+  food: number;
+  /** Metal and food stop at this amount (depot). */
+  storageCapacity: number;
+  metalPerHour: number;
+  foodPerHour: number;
+  foodEatenPerHour: number;
+  /** Energy produced minus energy consumed. */
+  energyBalance: number;
+  population: number;
+  populationMax: number;
+}
+
+export interface EmpireTotals {
+  metal: number;
+  food: number;
+  metalPerHour: number;
+  foodPerHour: number;
+  foodEatenPerHour: number;
+  energyBalance: number;
+  population: number;
+  populationMax: number;
+  /** Offlinium belongs to the player, not to a planet. */
+  offlinium: number;
+  offliniumPerHour: number;
+}
+
+export interface EmpireOverview {
+  planets: EmpirePlanet[];
+  totals: EmpireTotals;
+}
+
+/** Every planet of the player side by side, and what they add up to. */
+export function getEmpireOverview(user: User): EmpireOverview {
+  const planets = user.colonies.map((colony): EmpirePlanet => {
+    const economy = colony.economy;
+    return {
+      id: colony.id,
+      name: colony.planet.name,
+      isHome: colony.id === user.homeColonyId,
+      metal: colony.resources.metal,
+      food: colony.resources.food,
+      storageCapacity: economy.storageCapacity,
+      metalPerHour: economy.metalPerHour,
+      foodPerHour: economy.foodPerHour,
+      foodEatenPerHour: economy.foodEatenPerHour,
+      energyBalance: economy.energyProduced - economy.energyConsumed,
+      population: colony.population,
+      populationMax: economy.populationMax,
+    };
+  });
+
+  const sum = (value: (planet: EmpirePlanet) => number) =>
+    planets.reduce((total, planet) => total + value(planet), 0);
+
+  return {
+    planets,
+    totals: {
+      metal: sum((planet) => planet.metal),
+      food: sum((planet) => planet.food),
+      metalPerHour: sum((planet) => planet.metalPerHour),
+      foodPerHour: sum((planet) => planet.foodPerHour),
+      foodEatenPerHour: sum((planet) => planet.foodEatenPerHour),
+      energyBalance: sum((planet) => planet.energyBalance),
+      population: sum((planet) => planet.population),
+      populationMax: sum((planet) => planet.populationMax),
+      offlinium: user.offlinium,
+      offliniumPerHour: OFFLINIUM_PER_HOUR * user.offliniumMultiplier,
+    },
+  };
+}

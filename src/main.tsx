@@ -7,6 +7,7 @@ import { useUser } from "./stores/userStore";
 import { setupServiceWorker } from "./services/serviceWorker";
 import { setupInstallTracking } from "./stores/installStore";
 import { setupTheme } from "./stores/themeStore";
+import { setupAnalytics } from "./services/analytics";
 
 async function bootstrap() {
   // First, so that even the loading and error screens use the right theme.
@@ -14,6 +15,7 @@ async function bootstrap() {
   setupServiceWorker();
   // Before any await: the install prompt event can fire very early.
   setupInstallTracking();
+  setupAnalytics();
   const root = createRoot(document.getElementById("root")!);
 
   try {

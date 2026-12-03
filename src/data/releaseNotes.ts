@@ -15,6 +15,21 @@ import type { ReleaseNote } from "../models/release";
  */
 export const RELEASE_NOTES: readonly ReleaseNote[] = [
   {
+    version: "1.2.0",
+    date: "2026-12-03",
+    title: "Vue Empire, navigation par onglets et correctifs",
+    changes: [
+      "Nouvel onglet Empire : le métal, l'alimentation, l'énergie et la population de chacune de vos planètes, leur production à l'heure et le total de l'empire, avec un accès direct à chaque planète.",
+      "Chaque onglet a désormais sa propre adresse, et la touche « précédent » de votre téléphone ramène à l'onglet précédent au lieu de quitter l'application.",
+      "Un logo animé, dont les barres s'allument une à une jusqu'au point vert, s'affiche pendant les chargements.",
+      "Offliner compte désormais anonymement les visites (onglets ouverts et liens externes cliqués, sans cookie ni identifiant, rien de votre partie). Vous pouvez le désactiver dans l'onglet Compte, rubrique « Mesure d'audience ».",
+      "Dans la vue en liste de la planète, les bâtiments disposent de plus de place et s'affichent en plus grand.",
+      "Le bouton « Partager une sauvegarde » disparaît de l'onglet Compte : utilisez « Exporter mes données ».",
+      "L'icône de l'application n'a plus de bords blancs sur certains téléphones Android, comme les Samsung. Pour la voir, retirez l'application de l'écran d'accueil puis réinstallez-la.",
+      "Le jeu se charge plus vite : les écrans les moins utilisés ne sont chargés qu'à leur ouverture, et restent disponibles hors ligne.",
+    ],
+  },
+  {
     version: "1.1.0",
     date: "2026-12-01",
     title: "Récompenses de succès et confort de jeu",

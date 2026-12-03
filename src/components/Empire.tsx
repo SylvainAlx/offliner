@@ -1,0 +1,164 @@
+import { getEmpireOverview } from "../models/empire";
+import {
+  ENERGY_ICON,
+  POPULATION_ICON,
+  RESOURCE_ICONS,
+  RESOURCE_LABELS,
+  formatAmount,
+} from "../models/resources";
+import { useUser } from "../stores/userStore";
+import Button from "./ui/Button";
+import Card from "./ui/Card";
+
+/** "+12/h", "−3/h": a rate per hour, rounded down to whole units. */
+function formatRate(value: number): string {
+  const whole = Math.trunc(value);
+  if (whole === 0) return "0/h";
+  return `${whole > 0 ? "+" : "−"}${formatAmount(Math.abs(whole))}/h`;
+}
+
+function Stat({
+  icon,
+  label,
+  value,
+  detail,
+  isAlert = false,
+}: {
+  icon: string;
+  label: string;
+  value: string;
+  detail?: string;
+  isAlert?: boolean;
+}) {
+  return (
+    <div
+      className={`flex min-w-0 flex-col gap-0.5 rounded-xl border px-3 py-2 ${
+        isAlert
+          ? "border-(--warning-border) bg-(--warning-bg) text-(--warning-text)"
+          : "border-(--gray-200) bg-(--surface) text-(--gray-900)"
+      }`}
+    >
+      <span className="text-[0.7rem] font-bold uppercase tracking-wide opacity-70">
+        <span aria-hidden="true">{icon}</span> {label}
+      </span>
+      <span className="font-(--mono) text-[0.95rem] font-bold">{value}</span>
+      {detail && <span className="text-[0.72rem] opacity-80">{detail}</span>}
+    </div>
+  );
+}
+
+const grid = "grid w-full grid-cols-2 gap-2 max-[420px]:grid-cols-1";
+
+/** Every planet side by side, and what they add up to. */
+export default function Empire({
+  onOpenPlanet,
+}: {
+  onOpenPlanet: (colonyId: string) => void;
+}) {
+  const user = useUser((state) => state.user);
+  const { planets, totals } = getEmpireOverview(user);
+  const foodNet = totals.foodPerHour - totals.foodEatenPerHour;
+
+  return (
+    <Card
+      ariaLabel="Empire"
+      title="Empire"
+      subtitle="Les ressources et la production de toutes vos planètes, additionnées."
+    >
+      <section className="flex w-full flex-col gap-2.5" aria-labelledby="empire-total">
+        <h3 id="empire-total" className="m-0 text-[0.95rem] font-extrabold text-(--gray-900)">
+          Total de l&apos;empire · {planets.length} planète{planets.length > 1 ? "s" : ""}
+        </h3>
+        <div className={grid}>
+          <Stat
+            icon={RESOURCE_ICONS.metal}
+            label={RESOURCE_LABELS.metal}
+            value={formatAmount(totals.metal)}
+            detail={formatRate(totals.metalPerHour)}
+          />
+          <Stat
+            icon={RESOURCE_ICONS.food}
+            label={RESOURCE_LABELS.food}
+            value={formatAmount(totals.food)}
+            detail={`${formatRate(foodNet)} (${formatAmount(totals.foodPerHour)} produits, ${formatAmount(totals.foodEatenPerHour)} mangés)`}
+            isAlert={foodNet < 0}
+          />
+          <Stat
+            icon={RESOURCE_ICONS.offlinium}
+            label={RESOURCE_LABELS.offlinium}
+            value={formatAmount(totals.offlinium)}
+            detail={`${formatRate(totals.offliniumPerHour)} hors ligne`}
+          />
+          <Stat
+            icon={ENERGY_ICON}
+            label="Énergie"
+            value={`${totals.energyBalance < 0 ? "−" : ""}${formatAmount(Math.abs(totals.energyBalance))}`}
+            detail="produite − consommée"
+            isAlert={totals.energyBalance < 0}
+          />
+          <Stat
+            icon={POPULATION_ICON}
+            label="Population"
+            value={`${formatAmount(totals.population)} / ${formatAmount(totals.populationMax)}`}
+          />
+        </div>
+      </section>
+
+      {planets.map((planet) => {
+        const energyDeficit = planet.energyBalance < 0;
+        const net = planet.foodPerHour - planet.foodEatenPerHour;
+        const metalFull = planet.metal >= planet.storageCapacity;
+        const foodFull = planet.food >= planet.storageCapacity;
+        return (
+          <section
+            key={planet.id}
+            className="flex w-full flex-col gap-2.5 border-t border-(--gray-100) pt-4"
+            aria-labelledby={`empire-${planet.id}`}
+          >
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h3
+                id={`empire-${planet.id}`}
+                className="m-0 text-[0.95rem] font-extrabold text-(--gray-900)"
+              >
+                <span aria-hidden="true">🪐</span> {planet.name}
+                {planet.isHome && (
+                  <span className="ml-2 text-[0.7rem] font-bold text-(--gray-600)">
+                    Planète d&apos;origine
+                  </span>
+                )}
+              </h3>
+              <Button onClick={() => onOpenPlanet(planet.id)}>Ouvrir la planète</Button>
+            </div>
+            <div className={grid}>
+              <Stat
+                icon={RESOURCE_ICONS.metal}
+                label={RESOURCE_LABELS.metal}
+                value={`${formatAmount(planet.metal)} / ${formatAmount(planet.storageCapacity)}`}
+                detail={`${formatRate(planet.metalPerHour)}${metalFull ? " · dépôt plein" : ""}`}
+                isAlert={metalFull}
+              />
+              <Stat
+                icon={RESOURCE_ICONS.food}
+                label={RESOURCE_LABELS.food}
+                value={`${formatAmount(planet.food)} / ${formatAmount(planet.storageCapacity)}`}
+                detail={`${formatRate(net)}${foodFull ? " · dépôt plein" : ""}`}
+                isAlert={foodFull || net < 0}
+              />
+              <Stat
+                icon={ENERGY_ICON}
+                label="Énergie"
+                value={`${energyDeficit ? "−" : ""}${formatAmount(Math.abs(planet.energyBalance))}`}
+                isAlert={energyDeficit}
+              />
+              <Stat
+                icon={POPULATION_ICON}
+                label="Population"
+                value={`${formatAmount(planet.population)} / ${formatAmount(planet.populationMax)}`}
+              />
+            </div>
+          </section>
+        );
+      })}
+    </Card>
+  );
+}

@@ -3,6 +3,7 @@ import Modal from "../ui/Modal";
 import { AUTHOR_GITHUB_URL, CONTACT_EMAIL } from "../../utils/constants";
 
 const AUTHOR = "Sylvain Alexandre";
+const CURRENT_YEAR = new Date().getFullYear();
 
 const heading = "m-0 mt-4 mb-1 text-[0.88rem] font-extrabold text-(--gray-900)";
 const text = "m-0 text-[0.8rem] leading-normal text-(--gray-600)";
@@ -54,7 +55,7 @@ function LegalNoticeContent() {
 
       <Section title="Propriété intellectuelle">
         <p className={text}>
-          © {new Date().getFullYear()} {AUTHOR}. Tous droits réservés. Le code, les
+          © {CURRENT_YEAR} {AUTHOR}. Tous droits réservés. Le code, les
           textes et les graphismes d&apos;Offliner sont protégés par le droit
           d&apos;auteur : toute reproduction, modification ou réutilisation sans
           autorisation écrite est interdite.
@@ -66,8 +67,23 @@ function LegalNoticeContent() {
           Offliner fonctionne sans compte et sans serveur de jeu. Votre partie,
           votre pseudo et votre historique hors ligne sont enregistrés uniquement
           sur votre appareil (stockage local du navigateur) ; le jeu ne les
-          transmet jamais à l&apos;éditeur. Le jeu n&apos;utilise ni cookie, ni publicité, ni
-          outil de mesure d&apos;audience.
+          transmet jamais à l&apos;éditeur. Le jeu n&apos;utilise ni cookie, ni publicité.
+        </p>
+        <p className={text}>
+          <strong>Mesure d&apos;audience :</strong> pour savoir combien de personnes
+          utilisent Offliner et quels onglets servent, l&apos;application compte
+          les visites avec Matomo, un outil que j&apos;héberge moi-même sur{" "}
+          <span className="wrap-anywhere">stats.alx-solutions-numeriques.fr</span>.
+          Sont comptés : la page ouverte, l&apos;adresse des liens externes sur lesquels vous cliquez, le type d&apos;appareil, le navigateur,
+          la taille de l&apos;écran et une localisation approximative déduite de
+          l&apos;adresse IP, qui est anonymisée. Aucun cookie ni identifiant n&apos;est
+          déposé, rien ne relie ces données à votre partie ou à votre pseudo, et
+          elles ne sont ni revendues ni transmises à un tiers. Elles reposent sur
+          mon intérêt légitime à connaître la fréquentation du jeu pour
+          l&apos;améliorer (article 6.1.f du RGPD) et sont conservées 25 mois au
+          plus. Vous pouvez vous y opposer à tout moment dans l&apos;onglet Compte
+          (« Mesure d&apos;audience »), et un navigateur qui demande de ne pas être
+          suivi est respecté.
         </p>
         <p className={text}>
           Vous pouvez tout supprimer à tout moment depuis l&apos;onglet Compte

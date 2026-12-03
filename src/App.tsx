@@ -1,23 +1,22 @@
-import { useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { useOnlineStatus } from "./stores/onlineStatusStore";
 import HomePage from "./components/HomePage";
+import LoadingLogo from "./components/ui/LoadingLogo";
 import Header from "./components/layouts/Header";
 import Footer from "./components/layouts/Footer";
-import Help from "./components/Help";
 import Profile from "./components/Profile";
 import ThemeSettings from "./components/ThemeSettings";
 import Tracking from "./components/Tracking";
 import Status from "./components/Status";
 import Planet from "./components/Planet";
-import Inhabitants from "./components/inhabitants/Inhabitants";
-import StarSystemView from "./components/system/StarSystemView";
 import SystemLocked from "./components/system/SystemLocked";
-import RadarSection from "./components/radar/RadarSection";
 import BuildingLocked from "./components/BuildingLocked";
 import { useUser } from "./stores/userStore";
 import DataBackup from "./components/DataBackup";
-import Achievements from "./components/Achievements";
-import Sidebar, { type AppSection } from "./components/layouts/Sidebar";
+import Sidebar from "./components/layouts/Sidebar";
+import { useSectionRoute } from "./hooks/useSectionRoute";
+import { trackSection } from "./services/analytics";
+import AnalyticsSettings from "./components/AnalyticsSettings";
 import InstallGuide from "./components/install/InstallGuide";
 import InstallBanner from "./components/install/InstallBanner";
 import BackupReminder from "./components/BackupReminder";
@@ -25,15 +24,25 @@ import { useBackup } from "./stores/backupStore";
 import UnobservedGapPrompt from "./components/UnobservedGapPrompt";
 import { useInstall } from "./stores/installStore";
 import WhatsNewModal from "./components/WhatsNewModal";
-import Support from "./components/Support";
 import {
   hasDismissedWelcome,
   rememberWelcomeDismissed,
 } from "./services/welcome";
 
+// Screens opened on demand: kept out of the initial bundle. They are still
+// precached by the service worker, so they work offline.
+const Empire = lazy(() => import("./components/Empire"));
+const Help = lazy(() => import("./components/Help"));
+const Inhabitants = lazy(() => import("./components/inhabitants/Inhabitants"));
+const StarSystemView = lazy(() => import("./components/system/StarSystemView"));
+const RadarSection = lazy(() => import("./components/radar/RadarSection"));
+const Achievements = lazy(() => import("./components/Achievements"));
+const Support = lazy(() => import("./components/Support"));
+
 function AppContent() {
   const isOnline = useOnlineStatus((state) => state.isOnline);
-  const [activeSection, setActiveSection] = useState<AppSection>("planet");
+  // The open tab lives in the address, so that "back" returns to the last one.
+  const [activeSection, setActiveSection] = useSectionRoute();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const isSystemUnlocked = useUser((state) => state.user.isSystemUnlocked);
   const isRadarBuilt = useUser((state) => state.user.isRadarBuilt);
@@ -45,6 +54,9 @@ function AppContent() {
   );
 
   useEffect(() => useOnlineStatus.getState().initialize(), []);
+
+  // Anonymous audience measurement: which tab is opened, nothing else.
+  useEffect(() => trackSection(activeSection), [activeSection]);
 
   // A game under way is worth keeping: ask the browser not to evict it.
   useEffect(() => {
@@ -65,6 +77,15 @@ function AppContent() {
           <Planet
             key={activeColonyId}
             onOpenInhabitants={() => setActiveSection("inhabitants")}
+          />
+        );
+      case "empire":
+        return (
+          <Empire
+            onOpenPlanet={(colonyId) => {
+              useUser.getState().setActiveColony(colonyId);
+              setActiveSection("planet");
+            }}
           />
         );
       case "inhabitants":
@@ -105,6 +126,7 @@ function AppContent() {
             <Status />
             <Tracking />
             <DataBackup />
+            <AnalyticsSettings />
           </>
         );
       case "achievements":
@@ -131,7 +153,15 @@ function AppContent() {
           onSelect={setActiveSection}
         />
         <main className="flex-[1_1_720px] flex flex-col gap-5 min-w-0 max-w-180 pb-6 w-full max-md:max-w-140 max-md:px-4 max-md:mx-auto">
-          {renderSection()}
+          <Suspense
+            fallback={
+              <div className="loading-screen">
+                <LoadingLogo delayed />
+              </div>
+            }
+          >
+            {renderSection()}
+          </Suspense>
         </main>
       </div>
       <Footer

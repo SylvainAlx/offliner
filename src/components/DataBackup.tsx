@@ -7,8 +7,6 @@ import StorageProtectionStatus from "./StorageProtectionStatus";
 export default function DataBackup() {
   const {
     handleExport,
-    handleShare,
-    canShare,
     handleImport,
     handleClearAll,
     fileInputRef,
@@ -43,11 +41,6 @@ export default function DataBackup() {
           >
             Exporter mes données
           </Button>
-          {canShare && (
-            <Button onClick={handleShare} color="var(--accent-solid)">
-              Partager une sauvegarde
-            </Button>
-          )}
           <Button
             onClick={() => setIsImportModalOpen(true)}
             color="var(--green-solid)"

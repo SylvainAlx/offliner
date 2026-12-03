@@ -1,15 +1,8 @@
 import { useSideBar } from "../../hooks/useSideBar";
 import { useUser } from "../../stores/userStore";
+import type { AppSection } from "../../utils/sectionRoute";
 
-export type AppSection =
-  | "account"
-  | "planet"
-  | "inhabitants"
-  | "system"
-  | "radar"
-  | "achievements"
-  | "help"
-  | "support";
+export type { AppSection };
 
 const menuItems: Array<{
   id: AppSection;
@@ -22,6 +15,12 @@ const menuItems: Array<{
     label: "Planète",
     description: "Bâtiments et ressources",
     icon: "🪐",
+  },
+  {
+    id: "empire",
+    label: "Empire",
+    description: "Toutes vos planètes en un coup d'œil",
+    icon: "🗺️",
   },
   {
     id: "inhabitants",

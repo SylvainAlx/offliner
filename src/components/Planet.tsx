@@ -12,11 +12,12 @@ import PopulationPanel from "./planet/PopulationPanel";
 import PlanetLeader from "./planet/PlanetLeader";
 import PlanetIdentity from "./planet/PlanetIdentity";
 import PlanetSurface from "./planet/PlanetSurface";
-import PlanetViewToggle, {
+import PlanetViewToggle from "./planet/PlanetViewToggle";
+import {
   loadPlanetView,
   savePlanetView,
   type PlanetView,
-} from "./planet/PlanetViewToggle";
+} from "./planet/planetView";
 
 export default function Planet({ onOpenInhabitants }: { onOpenInhabitants: () => void }) {
   const planet = useActiveColony().planet;
