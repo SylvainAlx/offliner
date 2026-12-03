@@ -3,6 +3,7 @@ import Modal from "../ui/Modal";
 import { AUTHOR_GITHUB_URL, CONTACT_EMAIL } from "../../utils/constants";
 
 const AUTHOR = "Sylvain Alexandre";
+const CURRENT_YEAR = new Date().getFullYear();
 
 const heading = "m-0 mt-4 mb-1 text-[0.88rem] font-extrabold text-(--gray-900)";
 const text = "m-0 text-[0.8rem] leading-normal text-(--gray-600)";
@@ -54,7 +55,7 @@ function LegalNoticeContent() {
 
       <Section title="Propriété intellectuelle">
         <p className={text}>
-          © {new Date().getFullYear()} {AUTHOR}. Tous droits réservés. Le code, les
+          © {CURRENT_YEAR} {AUTHOR}. Tous droits réservés. Le code, les
           textes et les graphismes d&apos;Offliner sont protégés par le droit
           d&apos;auteur : toute reproduction, modification ou réutilisation sans
           autorisation écrite est interdite.

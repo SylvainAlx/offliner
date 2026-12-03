@@ -12,4 +12,18 @@ export default defineConfig({
     babel({ presets: [reactCompilerPreset()] }),
     offlinerServiceWorker(),
   ],
+  build: {
+    rolldownOptions: {
+      output: {
+        codeSplitting: {
+          groups: [
+            // Third-party code changes rarely: its own chunk stays cached
+            // across deployments of the game code.
+            { name: 'react-vendor', test: /node_modules[\\/](react|react-dom|scheduler)[\\/]/ },
+            { name: 'vendor', test: /^(?!.*[\\/]jsqr[\\/]).*node_modules/ },
+          ],
+        },
+      },
+    },
+  },
 })
