@@ -458,6 +458,36 @@ export default function Help() {
           </ul>
         </HelpSection>
 
+        <HelpSection icon="🗺️" title="Empire">
+          <p className={text}>
+            L&apos;onglet Empire réunit toutes vos planètes sur un seul écran,
+            sans avoir à passer de l&apos;une à l&apos;autre.
+          </p>
+          <ul className={list}>
+            <li className={bullet}>
+              <strong>Total de l&apos;empire</strong> : métal, alimentation,
+              énergie et population de toutes vos planètes additionnés, avec la
+              production à l&apos;heure. L&apos;Offlinium, commun à tout
+              l&apos;empire, est compté une seule fois.
+            </li>
+            <li className={bullet}>
+              <strong>Chaque planète</strong> : ses stocks sur la capacité de son
+              dépôt, sa production à l&apos;heure, son énergie et sa population.
+              L&apos;alimentation est comptée nette : production moins ce que
+              mangent les habitants.
+            </li>
+            <li className={bullet}>
+              Un encadré orange signale un problème : dépôt plein (la production
+              en plus est perdue), énergie en déficit ou alimentation qui
+              baisse.
+            </li>
+            <li className={bullet}>
+              « Ouvrir la planète » affiche cette planète dans l&apos;onglet
+              Planète.
+            </li>
+          </ul>
+        </HelpSection>
+
         <HelpSection icon="🌌" title="Explorer l'inconnu">
           <ul className={list}>
             <li className={bullet}>

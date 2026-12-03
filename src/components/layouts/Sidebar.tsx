@@ -4,6 +4,7 @@ import { useUser } from "../../stores/userStore";
 export type AppSection =
   | "account"
   | "planet"
+  | "empire"
   | "inhabitants"
   | "system"
   | "radar"
@@ -22,6 +23,12 @@ const menuItems: Array<{
     label: "Planète",
     description: "Bâtiments et ressources",
     icon: "🪐",
+  },
+  {
+    id: "empire",
+    label: "Empire",
+    description: "Toutes vos planètes en un coup d'œil",
+    icon: "🗺️",
   },
   {
     id: "inhabitants",

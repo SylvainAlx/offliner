@@ -28,6 +28,7 @@ import {
 
 // Screens opened on demand: kept out of the initial bundle. They are still
 // precached by the service worker, so they work offline.
+const Empire = lazy(() => import("./components/Empire"));
 const Help = lazy(() => import("./components/Help"));
 const Inhabitants = lazy(() => import("./components/inhabitants/Inhabitants"));
 const StarSystemView = lazy(() => import("./components/system/StarSystemView"));
@@ -69,6 +70,15 @@ function AppContent() {
           <Planet
             key={activeColonyId}
             onOpenInhabitants={() => setActiveSection("inhabitants")}
+          />
+        );
+      case "empire":
+        return (
+          <Empire
+            onOpenPlanet={(colonyId) => {
+              useUser.getState().setActiveColony(colonyId);
+              setActiveSection("planet");
+            }}
           />
         );
       case "inhabitants":
