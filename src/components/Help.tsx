@@ -524,9 +524,7 @@ export default function Help() {
               indique s&apos;il l&apos;a accepté.
             </li>
             <li className={bullet}>
-              Un rappel apparaît après 7 jours sans sauvegarde. Sur téléphone,
-              « Partager une sauvegarde » l&apos;envoie vers votre cloud, vos
-              e-mails ou une messagerie.
+              Un rappel apparaît après 7 jours sans sauvegarde.
             </li>
           </ul>
         </HelpSection>

@@ -15,6 +15,17 @@ import type { ReleaseNote } from "../models/release";
  */
 export const RELEASE_NOTES: readonly ReleaseNote[] = [
   {
+    version: "1.2.0",
+    date: "2026-12-03",
+    title: "Correctifs et allègement",
+    changes: [
+      "Dans la vue en liste de la planète, les bâtiments disposent de plus de place et s'affichent en plus grand.",
+      "Le bouton « Partager une sauvegarde » disparaît de l'onglet Compte : utilisez « Exporter mes données ».",
+      "L'icône de l'application n'a plus de bords blancs sur certains téléphones Android, comme les Samsung. Pour la voir, retirez l'application de l'écran d'accueil puis réinstallez-la.",
+      "Le jeu se charge plus vite : les écrans les moins utilisés ne sont chargés qu'à leur ouverture, et restent disponibles hors ligne.",
+    ],
+  },
+  {
     version: "1.1.0",
     date: "2026-12-01",
     title: "Récompenses de succès et confort de jeu",
