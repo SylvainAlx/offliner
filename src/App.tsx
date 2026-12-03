@@ -1,6 +1,7 @@
 import { lazy, Suspense, useEffect, useState } from "react";
 import { useOnlineStatus } from "./stores/onlineStatusStore";
 import HomePage from "./components/HomePage";
+import LoadingLogo from "./components/ui/LoadingLogo";
 import Header from "./components/layouts/Header";
 import Footer from "./components/layouts/Footer";
 import Profile from "./components/Profile";
@@ -134,7 +135,15 @@ function AppContent() {
           onSelect={setActiveSection}
         />
         <main className="flex-[1_1_720px] flex flex-col gap-5 min-w-0 max-w-180 pb-6 w-full max-md:max-w-140 max-md:px-4 max-md:mx-auto">
-          <Suspense fallback={null}>{renderSection()}</Suspense>
+          <Suspense
+            fallback={
+              <div className="loading-screen">
+                <LoadingLogo delayed />
+              </div>
+            }
+          >
+            {renderSection()}
+          </Suspense>
         </main>
       </div>
       <Footer

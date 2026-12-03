@@ -19,6 +19,7 @@ export const RELEASE_NOTES: readonly ReleaseNote[] = [
     date: "2026-12-03",
     title: "Correctifs et allègement",
     changes: [
+      "Un logo animé, dont les barres s'allument une à une jusqu'au point vert, s'affiche pendant les chargements.",
       "Dans la vue en liste de la planète, les bâtiments disposent de plus de place et s'affichent en plus grand.",
       "Le bouton « Partager une sauvegarde » disparaît de l'onglet Compte : utilisez « Exporter mes données ».",
       "L'icône de l'application n'a plus de bords blancs sur certains téléphones Android, comme les Samsung. Pour la voir, retirez l'application de l'écran d'accueil puis réinstallez-la.",

@@ -332,6 +332,62 @@ code {
   }
 }
 
+/*
+ * Loading logo (LoadingLogo.tsx and the block of index.html): the dot, then the
+ * bars from the smallest to the largest, light up in turn, then fade out.
+ */
+@keyframes loading-light {
+  0% {
+    opacity: 0.15;
+  }
+  12%,
+  62% {
+    opacity: 1;
+  }
+  82%,
+  100% {
+    opacity: 0.15;
+  }
+}
+@keyframes loading-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.loading-logo {
+  display: block;
+}
+.loading-bar {
+  animation: loading-light 2.2s ease-in-out infinite;
+}
+.loading-bar-1 {
+  animation-delay: 0.25s;
+}
+.loading-bar-2 {
+  animation-delay: 0.5s;
+}
+.loading-bar-3 {
+  animation-delay: 0.75s;
+}
+.loading-delayed {
+  animation: loading-fade-in 0.2s ease-out 0.3s backwards;
+}
+.loading-screen {
+  display: flex;
+  min-height: 40svh;
+  align-items: center;
+  justify-content: center;
+}
+@media (prefers-reduced-motion: reduce) {
+  .loading-bar,
+  .loading-delayed {
+    animation: none;
+  }
+}
+
 /* The static block of index.html, until the app replaces it. */
 .boot {
   display: flex;
@@ -351,7 +407,6 @@ code {
   font-weight: 800;
 }
 .boot-text,
-.boot-status,
 .boot-links {
   max-width: 26rem;
   margin: 0;
