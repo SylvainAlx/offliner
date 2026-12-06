@@ -1,4 +1,5 @@
 import type { User } from "./user";
+import type { StorageCapacity } from "./buildings";
 import { OFFLINIUM_PER_HOUR } from "../utils/constants";
 
 /** One planet of the empire: what it holds and what it produces per hour. */
@@ -8,8 +9,8 @@ export interface EmpirePlanet {
   isHome: boolean;
   metal: number;
   food: number;
-  /** Metal and food stop at this amount (depot). */
-  storageCapacity: number;
+  /** Metal and food each stop at their amount (depot). */
+  storageCapacity: StorageCapacity;
   metalPerHour: number;
   foodPerHour: number;
   foodEatenPerHour: number;

@@ -45,13 +45,13 @@ describe("Offlinium exchange", () => {
     expect(user.exchangeOfflinium("metal", 11)).toBe(0);
 
     user.offlinium = 1_000_000;
-    colony.resources.metal = colony.economy.storageCapacity - 5;
+    colony.resources.metal = colony.economy.storageCapacity.metal - 5;
     const quote = user.getExchangeQuote("metal");
     expect(quote.freeCapacity).toBe(5);
     expect(Math.floor(quote.maxOfflinium * quote.rate)).toBeLessThanOrEqual(5);
     expect(user.exchangeOfflinium("metal", quote.maxOfflinium + 1)).toBe(0);
     expect(user.exchangeOfflinium("metal", quote.maxOfflinium)).toBeLessThanOrEqual(5);
-    expect(colony.resources.metal).toBeLessThanOrEqual(colony.economy.storageCapacity);
+    expect(colony.resources.metal).toBeLessThanOrEqual(colony.economy.storageCapacity.metal);
   });
 
   it("refuses amounts that are not whole, positive or worth anything", () => {

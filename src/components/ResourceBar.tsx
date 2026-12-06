@@ -30,9 +30,9 @@ export default function ResourceBar() {
         // Offlinium has its own chip, which comes alive offline.
         if (type === "offlinium") return <OffliniumChip key={type} />;
         // Metal and food stop at the depot's capacity.
-        const isFull = resources[type] >= economy.storageCapacity;
+        const isFull = resources[type] >= economy.storageCapacity[type];
         const amount = formatAmount(resources[type]);
-        const capacity = formatAmount(economy.storageCapacity);
+        const capacity = formatAmount(economy.storageCapacity[type]);
         return (
           <span
             key={type}

@@ -52,7 +52,8 @@ describe("specialties", () => {
     expect(boosted.metalPerHour).toBeCloseTo(base.metalPerHour * 1.1);
     expect(boosted.foodPerHour).toBeCloseTo(base.foodPerHour * 1.05);
     expect(boosted.energyProduced).toBeCloseTo(base.energyProduced * 1.05);
-    expect(boosted.storageCapacity).toBe(Math.floor(base.storageCapacity * 1.05));
+    expect(boosted.storageCapacity.metal).toBe(Math.floor(base.storageCapacity.metal * 1.05));
+    expect(boosted.storageCapacity.food).toBe(Math.floor(base.storageCapacity.food * 1.05));
     expect(boosted.growthFactor).toBeCloseTo(1.15);
     expect(describeSpecialtyBonus("geologist", 2)).toBe("+10 % de métal");
   });

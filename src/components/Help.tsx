@@ -7,6 +7,7 @@ import {
   describeRequirement,
   getRequirements,
   emptyLevels,
+  FOOD_STORAGE_RATIO,
   getRadarMessageLength,
   LABORATORY_BONUS_PER_LEVEL,
   SOLAR_ENERGY_PER_LEVEL,
@@ -372,8 +373,10 @@ export default function Help() {
         <HelpSection icon="📦" title="Stockage">
           <p className={text}>
             Le métal et l&apos;alimentation sont stockés dans le dépôt : sans
-            lui, chacun plafonne à {format(BASE_STORAGE_CAPACITY)}, et chaque
-            niveau multiplie la capacité par{" "}
+            lui, le métal plafonne à {format(BASE_STORAGE_CAPACITY)} et
+            l&apos;alimentation à{" "}
+            {format(BASE_STORAGE_CAPACITY * FOOD_STORAGE_RATIO)}, et chaque
+            niveau multiplie ces capacités par{" "}
             {STORAGE_CAPACITY_FACTOR.toLocaleString("fr-FR")}. Au-delà, ce qui est
             produit est perdu. L&apos;Offlinium n&apos;est jamais plafonné.
           </p>

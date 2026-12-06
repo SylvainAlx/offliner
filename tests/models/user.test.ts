@@ -328,17 +328,18 @@ describe("building sprites", () => {
 describe("depot and population trend", () => {
   it("caps metal and food at the depot's capacity, never Offlinium", async () => {
     const { getStorageCapacity } = await import("../../src/models/buildings");
-    expect(getStorageCapacity(0)).toBe(1000);
-    expect(getStorageCapacity(1)).toBe(1800);
+    // Food grows much more slowly: the depot holds half as much of it.
+    expect(getStorageCapacity(0)).toEqual({ metal: 1000, food: 500 });
+    expect(getStorageCapacity(1)).toEqual({ metal: 1800, food: 900 });
 
     const user = newUser();
-    setBalance(user, { metal: 990, food: 990, offlinium: 5000 });
+    setBalance(user, { metal: 990, food: 490, offlinium: 5000 });
     user.homeColony.planet.levels.farm = 5;
     user.homeColony.planet.levels.reactor = 5;
     user.homeColony.population = 10;
     advanceRealTime(user.homeColony, T0, T0 + 10 * HOUR);
     expect(user.homeColony.resources.metal).toBe(1000);
-    expect(user.homeColony.resources.food).toBe(1000);
+    expect(user.homeColony.resources.food).toBe(500);
 
     // A refund above the capacity is kept, but does not grow.
     user.homeColony.resources.metal = 1500;
