@@ -15,6 +15,16 @@ import type { ReleaseNote } from "../models/release";
  */
 export const RELEASE_NOTES: readonly ReleaseNote[] = [
   {
+    version: "1.3.0",
+    date: "2026-12-06",
+    title: "Le radar guide les explorations",
+    changes: [
+      "Le radar guide désormais les explorations qui partent de sa planète : chaque niveau rend les retours à vide plus rares (25 % sans radar, 11,1 % au niveau 5), au profit du métal, de l'Offlinium, des épaves et des rescapés.",
+      "Le panneau « Explorer l'inconnu » indique la chance de revenir à vide selon le radar de la planète de départ. Une exploration déjà en route garde ses chances d'origine.",
+      "Le dépôt stocke désormais deux fois moins d'alimentation que de métal, puisqu'elle s'accumule bien plus lentement : 500 sans dépôt, 900 au niveau 1. Une réserve déjà au-dessus de la nouvelle limite est conservée, mais ne grandit plus tant qu'elle la dépasse.",
+    ],
+  },
+  {
     version: "1.2.0",
     date: "2026-12-03",
     title: "Vue Empire, navigation par onglets et correctifs",

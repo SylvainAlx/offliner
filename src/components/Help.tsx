@@ -1,5 +1,10 @@
 import type { ReactNode } from "react";
-import { EXPLORATION_CHANCES } from "../models/exploration";
+import {
+  EXPLORATION_CHANCES,
+  RADAR_EMPTY_FACTOR,
+  getExplorationChances,
+} from "../models/exploration";
+import { formatChance } from "../utils/format";
 import {
   BASE_STORAGE_CAPACITY,
   BUILDINGS,
@@ -519,11 +524,17 @@ export default function Help() {
               pilotes). Une seule exploration à la fois.
             </li>
             <li className={bullet}>
-              Au retour : du vide ({EXPLORATION_CHANCES.nothing} %), du métal (
-              {EXPLORATION_CHANCES.metal} %), de l&apos;Offlinium (
+              Au retour, sans radar : du vide ({EXPLORATION_CHANCES.nothing} %), du
+              métal ({EXPLORATION_CHANCES.metal} %), de l&apos;Offlinium (
               {EXPLORATION_CHANCES.offlinium} %), une épave avec un peu des deux (
               {EXPLORATION_CHANCES.wreck} %) ou un rescapé (
               {EXPLORATION_CHANCES.survivor} %).
+            </li>
+            <li className={bullet}>
+              Le radar de la planète de départ guide le vaisseau : chaque niveau
+              réduit de {Math.round((1 - RADAR_EMPTY_FACTOR) * 100)} % les chances
+              de revenir à vide, au profit des autres découvertes. Au niveau 5,
+              elles tombent à {formatChance(getExplorationChances(5).nothing)}.
             </li>
             <li className={bullet}>
               Le métal trouvé grandit avec le spatioport de départ et peut dépasser
@@ -544,6 +555,11 @@ export default function Help() {
               la planète et écrivez votre message ({getRadarMessageLength(1)} caractères
               par niveau de radar). Seul son chef planétaire le signe : c&apos;est son
               rôle, lui qui n&apos;a pas de spécialité.
+            </li>
+            <li className={bullet}>
+              Le radar sert aussi au-delà des messages : il guide les explorations
+              qui partent de sa planète, qui reviennent moins souvent à vide à
+              chaque niveau (voir « Explorer l&apos;inconnu »).
             </li>
             <li className={bullet}>
               Le signal devient un code et un QR code. Transmettez-les comme vous

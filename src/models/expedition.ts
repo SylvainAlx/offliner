@@ -60,6 +60,8 @@ export interface Expedition {
     number: number;
     /** The departure spaceport's level. */
     spaceportLevel: number;
+    /** The departure planet's radar level (0 for explorations sent before it counted). */
+    radarLevel: number;
   };
 }
 
@@ -168,9 +170,14 @@ export function isExpeditionKind(value: unknown): value is ExpeditionKind {
 
 function loadExplorationData(value: unknown): Expedition["exploration"] {
   if (!isRecord(value)) return undefined;
-  const { number, spaceportLevel } = value;
+  const { number, spaceportLevel, radarLevel } = value;
   if (!isNonNegativeNumber(number) || !isNonNegativeNumber(spaceportLevel)) return undefined;
-  return { number: Math.floor(number), spaceportLevel: Math.floor(spaceportLevel) };
+  return {
+    number: Math.floor(number),
+    spaceportLevel: Math.floor(spaceportLevel),
+    // Explorations sent before the radar counted keep the draw they had.
+    radarLevel: isNonNegativeNumber(radarLevel) ? Math.floor(radarLevel) : 0,
+  };
 }
 
 export function loadExpeditions(value: unknown): Expedition[] {

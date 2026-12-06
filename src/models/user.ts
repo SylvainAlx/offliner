@@ -28,7 +28,9 @@ import {
 } from "./expedition";
 import {
   drawExploration,
+  getExplorationChances,
   isExplorationDiscovery,
+  type ExplorationChances,
   type ExplorationDiscovery,
 } from "./exploration";
 import type { Galaxy, GalaxySystem, StarSystem, SystemPlanet } from "./starSystem";
@@ -142,6 +144,10 @@ export interface ExplorationPlan {
   from: Colony;
   /** The departure planet's spaceport level. */
   level: number;
+  /** The departure planet's radar level: it makes empty returns rarer. */
+  radarLevel: number;
+  /** The chances of each discovery with that radar, in percent. */
+  chances: ExplorationChances;
   flightMs: number;
   /** The fuel, paid by the player. */
   cost: ResourceAmounts;
@@ -679,6 +685,7 @@ export class User {
     const from = this.getColony(fromColonyId);
     if (!from) return null;
     const level = from.planet.levels.spaceport;
+    const radarLevel = from.planet.levels.radar;
     const flightMs = Math.round(
       EXPLORATION_DURATION_MS / getSpecialtyFactor(from.specialists, "pilot"),
     );
@@ -689,7 +696,15 @@ export class User {
     else if (this.explorationInFlight) blocker = "busy";
     else if (!hasResources(this.getResources(from), cost)) blocker = "resources";
 
-    return { from, level, flightMs, cost, blocker };
+    return {
+      from,
+      level,
+      radarLevel,
+      chances: getExplorationChances(radarLevel),
+      flightMs,
+      cost,
+      blocker,
+    };
   }
 
   /** Pays for an exploration and sends it off. Call advance() first. */
@@ -707,7 +722,11 @@ export class User {
       arriveAt: now + plan.flightMs,
       cargo: { metal: 0, food: 0 },
       colonists: 0,
-      exploration: { number: this.stats.explorationsLaunched, spaceportLevel: plan.level },
+      exploration: {
+        number: this.stats.explorationsLaunched,
+        spaceportLevel: plan.level,
+        radarLevel: plan.radarLevel,
+      },
     });
     return true;
   }
@@ -717,9 +736,10 @@ export class User {
    * cargo's, may go over the depot's capacity.
    */
   private returnFromExploration(expedition: Expedition, at: number): void {
-    const { number, spaceportLevel } = expedition.exploration ?? {
+    const { number, spaceportLevel, radarLevel } = expedition.exploration ?? {
       number: 0,
       spaceportLevel: 0,
+      radarLevel: 0,
     };
     const origin = this.getColony(expedition.fromColonyId) ?? this.homeColony;
     const seed = this.homeColony.planet.seed;
@@ -727,6 +747,7 @@ export class User {
       `${seed}:exploration-${number}`,
       getCargoCapacity(spaceportLevel),
       this.rescuedNotables.length < MAX_RESCUED_INHABITANTS,
+      radarLevel,
     );
 
     origin.resources.metal += result.metal;

@@ -17,14 +17,37 @@ export const EXPLORATION_DISCOVERIES = [
 
 export type ExplorationDiscovery = (typeof EXPLORATION_DISCOVERIES)[number];
 
-/** Chances in percent; they add up to 100. */
-export const EXPLORATION_CHANCES: Record<ExplorationDiscovery, number> = {
+export type ExplorationChances = Record<ExplorationDiscovery, number>;
+
+/** Chances in percent without a radar; they add up to 100. */
+export const EXPLORATION_CHANCES: ExplorationChances = {
   nothing: 25,
   metal: 35,
   offlinium: 15,
   wreck: 18,
   survivor: 7,
 };
+
+/** Each radar level multiplies the chance of an empty return by this factor. */
+export const RADAR_EMPTY_FACTOR = 0.85;
+
+/**
+ * The chances of an exploration leaving a planet with a radar of `radarLevel`:
+ * the radar guides the ship, so it comes back empty less often. What the empty
+ * return loses goes to the other discoveries, in proportion to their chances.
+ */
+export function getExplorationChances(radarLevel: number): ExplorationChances {
+  const base = EXPLORATION_CHANCES;
+  const nothing = base.nothing * RADAR_EMPTY_FACTOR ** Math.max(0, Math.floor(radarLevel));
+  const scale = (100 - nothing) / (100 - base.nothing);
+  return {
+    nothing,
+    metal: base.metal * scale,
+    offlinium: base.offlinium * scale,
+    wreck: base.wreck * scale,
+    survivor: base.survivor * scale,
+  };
+}
 
 /** A gain drawn evenly between two bounds, both included. */
 interface Range {
@@ -51,10 +74,10 @@ export function isExplorationDiscovery(value: unknown): value is ExplorationDisc
 }
 
 /** The discovery a roll between 0 (included) and 100 (excluded) lands on. */
-function pickDiscovery(roll: number): ExplorationDiscovery {
+function pickDiscovery(roll: number, chances: ExplorationChances): ExplorationDiscovery {
   let threshold = 0;
   for (const discovery of EXPLORATION_DISCOVERIES) {
-    threshold += EXPLORATION_CHANCES[discovery];
+    threshold += chances[discovery];
     if (roll < threshold) return discovery;
   }
   return "nothing";
@@ -66,16 +89,17 @@ function between({ min, max }: Range, random: () => number): number {
 
 /**
  * What an exploration finds. `cargoCapacity` is the departure spaceport's base
- * capacity at launch. When no survivor can be welcomed any more, a wreck takes
- * their place.
+ * capacity at launch, `radarLevel` its planet's radar at launch. When no
+ * survivor can be welcomed any more, a wreck takes their place.
  */
 export function drawExploration(
   seed: string,
   cargoCapacity: number,
   canRescue: boolean,
+  radarLevel = 0,
 ): ExplorationResult {
   const random = createRandom(hashSeed(seed));
-  let discovery = pickDiscovery(random() * 100);
+  let discovery = pickDiscovery(random() * 100, getExplorationChances(radarLevel));
   if (discovery === "survivor" && !canRescue) discovery = "wreck";
 
   const metalShare = (share: Range) =>

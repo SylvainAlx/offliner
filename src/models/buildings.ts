@@ -130,7 +130,7 @@ export const BUILDINGS: Record<BuildingType, BuildingDefinition> = {
     label: "Radar",
     icon: "📡",
     description:
-      "Émet des signaux vers l'espace et capte ceux des autres planètes : chaque niveau permet un message plus long.",
+      "Émet des signaux vers l'espace et capte ceux des autres planètes : chaque niveau permet un message plus long. Il guide aussi les explorations qui partent d'ici : elles reviennent moins souvent à vide.",
     cost: { metal: 300, offlinium: 120, factor: 1.8 },
     production: () => ({}),
     energyProduced: () => 0,

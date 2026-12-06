@@ -3,7 +3,7 @@ import { useUser } from "../../stores/userStore";
 import type { ExplorationPlan, User } from "../../models/user";
 import { RESOURCE_ICONS, formatAmount, formatResources, missingResources } from "../../models/resources";
 import { EXPLORATION_FUEL, MAX_RESCUED_INHABITANTS } from "../../utils/constants";
-import { formatWait } from "../../utils/format";
+import { formatChance, formatWait } from "../../utils/format";
 
 function describeBlocker(plan: ExplorationPlan, user: User): string | null {
   switch (plan.blocker) {
@@ -45,6 +45,8 @@ export default function ExplorationPanel() {
       <p className="m-0 text-[0.76rem] leading-snug text-(--gray-700)">
         Un vaisseau part au-delà des cartes et rapporte ce qu&apos;il trouve : du métal, de
         l&apos;Offlinium, une épave, un rescapé… ou rien du tout. Une seule exploration à la fois.
+        Le radar de la planète de départ guide le vaisseau : chaque niveau rend les retours à
+        vide plus rares.
       </p>
 
       {ports.length > 1 && (
@@ -74,6 +76,13 @@ export default function ExplorationPanel() {
           className={`m-0 font-(--mono) ${plan.blocker === "resources" ? "text-(--red-dark)" : "text-(--gray-900)"}`}
         >
           {formatAmount(EXPLORATION_FUEL)} {RESOURCE_ICONS.offlinium}
+        </dd>
+        <dt className="text-(--gray-500)">Retour à vide</dt>
+        <dd className="m-0 font-(--mono) text-(--gray-900)">
+          {formatChance(plan.chances.nothing)}{" "}
+          <span className="font-(--sans) text-(--gray-500)">
+            {plan.radarLevel > 0 ? `(radar niv. ${plan.radarLevel})` : "(sans radar)"}
+          </span>
         </dd>
         <dt className="text-(--gray-500)">Rescapés</dt>
         <dd className="m-0 font-(--mono) text-(--gray-900)">

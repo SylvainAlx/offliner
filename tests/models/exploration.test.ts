@@ -2,7 +2,9 @@ import { describe, expect, it } from "vitest";
 import {
   EXPLORATION_CHANCES,
   EXPLORATION_DISCOVERIES,
+  RADAR_EMPTY_FACTOR,
   drawExploration,
+  getExplorationChances,
   type ExplorationDiscovery,
 } from "../../src/models/exploration";
 import { getAchievements } from "../../src/models/achievement";
@@ -96,6 +98,52 @@ describe("exploration draw", () => {
   it("replaces a survivor with a wreck when none can be welcomed", () => {
     const seed = `test-seed:exploration-${findNumber("survivor")}`;
     expect(drawExploration(seed, CAPACITY, false).discovery).toBe("wreck");
+  });
+});
+
+describe("radar and exploration chances", () => {
+  const total = (chances: Record<string, number>) =>
+    Object.values(chances).reduce((sum, chance) => sum + chance, 0);
+
+  it("keeps the base chances without a radar", () => {
+    expect(getExplorationChances(0)).toEqual(EXPLORATION_CHANCES);
+  });
+
+  it("makes empty returns rarer at each level, the chances still adding up to 100 %", () => {
+    let previous = getExplorationChances(0);
+    for (let level = 1; level <= 20; level += 1) {
+      const chances = getExplorationChances(level);
+      expect(total(chances)).toBeCloseTo(100, 9);
+      expect(chances.nothing).toBeLessThan(previous.nothing);
+      expect(chances.nothing).toBeGreaterThan(0);
+      for (const discovery of EXPLORATION_DISCOVERIES) {
+        if (discovery !== "nothing") expect(chances[discovery]).toBeGreaterThan(previous[discovery]);
+      }
+      previous = chances;
+    }
+    expect(getExplorationChances(5).nothing).toBeCloseTo(25 * RADAR_EMPTY_FACTOR ** 5, 9);
+  });
+
+  it("follows the radar's chances over consecutive explorations", () => {
+    const draws = 20_000;
+    const chances = getExplorationChances(5);
+    const counts = Object.fromEntries(EXPLORATION_DISCOVERIES.map((item) => [item, 0]));
+    for (let number = 1; number <= draws; number += 1) {
+      counts[drawExploration(`seed:exploration-${number}`, 10_000, true, 5).discovery] += 1;
+    }
+    for (const discovery of EXPLORATION_DISCOVERIES) {
+      expect(Math.abs((counts[discovery] / draws) * 100 - chances[discovery])).toBeLessThan(2);
+    }
+  });
+
+  it("only turns empty returns into finds: what was found stays found", () => {
+    for (let number = 1; number <= 2000; number += 1) {
+      const seed = `seed:exploration-${number}`;
+      const without = drawExploration(seed, CAPACITY, true, 0);
+      const withRadar = drawExploration(seed, CAPACITY, true, 8);
+      if (without.discovery === "nothing") continue;
+      expect(withRadar.discovery).not.toBe("nothing");
+    }
   });
 });
 
@@ -216,6 +264,47 @@ describe("exploration", () => {
     }
     expect(user.rescuedNotables).toHaveLength(MAX_RESCUED_INHABITANTS);
     expect(user.expeditionReports[0].discovery).toBe("wreck");
+  });
+
+  it("takes the departure planet's radar at launch, even if it changes during the flight", () => {
+    const user = newExplorer();
+    user.homeColony.planet.levels.radar = 4;
+    const plan = user.planExploration(user.homeColonyId);
+    expect(plan?.radarLevel).toBe(4);
+    expect(plan?.chances).toEqual(getExplorationChances(4));
+
+    // An exploration that comes back empty without a radar, but not with this one.
+    let number = 1;
+    for (; number < 1000; number += 1) {
+      const seed = `test-seed:exploration-${number}`;
+      if (
+        drawExploration(seed, CAPACITY, true, 0).discovery === "nothing" &&
+        drawExploration(seed, CAPACITY, true, 4).discovery !== "nothing"
+      ) {
+        break;
+      }
+    }
+    user.stats.explorationsLaunched = number - 1;
+    user.launchExploration(user.homeColonyId, T0);
+    expect(user.explorationInFlight?.exploration).toMatchObject({ radarLevel: 4 });
+    user.homeColony.planet.levels.radar = 0;
+    user.advance(T0 + EXPLORATION_DURATION_MS, 0);
+    expect(user.expeditionReports[0].discovery).not.toBe("nothing");
+  });
+
+  it("keeps the draw of an exploration sent before the radar counted", () => {
+    const user = newExplorer();
+    user.homeColony.planet.levels.radar = 6;
+    user.stats.explorationsLaunched = findNumber("nothing") - 1;
+    user.launchExploration(user.homeColonyId, T0);
+
+    const snapshot = JSON.parse(JSON.stringify(user));
+    delete snapshot.expeditions[0].exploration.radarLevel;
+    const loaded = new User();
+    loaded.loadFromSnapshot(snapshot);
+    expect(loaded.explorationInFlight?.exploration?.radarLevel).toBe(0);
+    loaded.advance(T0 + EXPLORATION_DURATION_MS, 0);
+    expect(loaded.expeditionReports[0].discovery).toBe("nothing");
   });
 
   it("loads a save made before explorations", () => {
