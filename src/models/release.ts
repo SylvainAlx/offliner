@@ -41,3 +41,16 @@ export function getUnseenNotes(
     )
     .sort((a, b) => compareReleases(b.version, a.version));
 }
+
+/**
+ * Every note published up to `current`, newest first: a note written ahead
+ * for a version not released yet stays hidden.
+ */
+export function getReleaseHistory(
+  notes: readonly ReleaseNote[],
+  current: string,
+): ReleaseNote[] {
+  return notes
+    .filter((note) => compareReleases(note.version, current) <= 0)
+    .sort((a, b) => compareReleases(b.version, a.version));
+}
