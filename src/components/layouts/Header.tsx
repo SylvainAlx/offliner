@@ -3,6 +3,7 @@ import ResourceBar from "../ResourceBar";
 import ColonySelector from "./ColonySelector";
 import { useOnlineStatus } from "../../stores/onlineStatusStore";
 import { formatAmount } from "../../models/resources";
+import LoadingLogo from "../ui/LoadingLogo";
 
 export default function Header({
   isMenuOpen,
@@ -16,6 +17,10 @@ export default function Header({
   const score = useUser((state) => state.user.score);
   const offlineCountdownMs = useOnlineStatus(
     (state) => state.offlineCountdownMs,
+  );
+  // Once the offline period is confirmed, as for the Offlinium chip.
+  const isEarningOffline = useOnlineStatus(
+    (state) => !state.isOnline && state.offlineCountdownMs === null,
   );
 
   // What is waiting behind the menu button, on small screens.
@@ -57,12 +62,17 @@ export default function Header({
           <h1 className="text-[2rem] max-md:text-[1.7rem] font-extrabold m-0">
             Offliner
           </h1>
-          <img
-            className="size-10 object-contain"
-            src="/icons/logo.svg"
-            alt=""
-            aria-hidden="true"
-          />
+          {/* Same drawing: offline, its bars light up while Offlinium arrives. */}
+          {isEarningOffline ? (
+            <LoadingLogo size={40} decorative />
+          ) : (
+            <img
+              className="size-10 object-contain"
+              src="/icons/logo.svg"
+              alt=""
+              aria-hidden="true"
+            />
+          )}
         </div>
       </div>
       {/* One line when there is room; the resources move below otherwise. */}

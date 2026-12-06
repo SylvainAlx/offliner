@@ -22,6 +22,7 @@ export const RELEASE_NOTES: readonly ReleaseNote[] = [
       "Le radar guide désormais les explorations qui partent de sa planète : chaque niveau rend les retours à vide plus rares (25 % sans radar, 11,1 % au niveau 5), au profit du métal, de l'Offlinium, des épaves et des rescapés.",
       "Le panneau « Explorer l'inconnu » indique la chance de revenir à vide selon le radar de la planète de départ. Une exploration déjà en route garde ses chances d'origine.",
       "Dans l'onglet Empire, chaque planète indique son chantier en cours et le temps restant, ou « Chantier libre » quand elle ne construit rien.",
+      "Une fois la période hors ligne confirmée, le logo du bandeau s'anime pour montrer que l'Offlinium arrive.",
       "Touchez le numéro de version en bas de page pour revoir l'historique des versions et leurs nouveautés.",
       "Le dépôt stocke désormais deux fois moins d'alimentation que de métal, puisqu'elle s'accumule bien plus lentement : 500 sans dépôt, 900 au niveau 1. Une réserve déjà au-dessus de la nouvelle limite est conservée, mais ne grandit plus tant qu'elle la dépasse.",
     ],
