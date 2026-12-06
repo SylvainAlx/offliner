@@ -1,4 +1,5 @@
 import { BUILDING_TYPES, getBuildingCost, type BuildingLevels } from "./buildings";
+import { getSlotsValue } from "./slots";
 import type { ResourceAmounts } from "./resources";
 import type { User } from "./user";
 import {
@@ -38,13 +39,16 @@ export function getBuildingsValue(levels: BuildingLevels): number {
 export const COLONY_VALUE = getResourceValue(COLONIZATION_COST);
 
 export function getEmpireValue(user: User): number {
-  return user.colonies.reduce(
+  const colonies = user.colonies.reduce(
     (value, colony) =>
       value +
       getBuildingsValue(colony.planet.levels) +
       (colony.id === user.homeColonyId ? 0 : COLONY_VALUE),
     0,
   );
+  // The food paid for the slots bought, survivors and weekly inhabitants.
+  const slots = getSlotsValue(user.rescueSlotsUnlocked) + getSlotsValue(user.weeklySlotsUnlocked);
+  return colonies + getResourceValue({ food: slots });
 }
 
 export function getScore(user: User): number {

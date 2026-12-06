@@ -5,6 +5,7 @@ import {
   getExplorationChances,
 } from "../models/exploration";
 import { formatChance } from "../utils/format";
+import { getSlotCost } from "../models/slots";
 import {
   BASE_STORAGE_CAPACITY,
   BUILDINGS,
@@ -31,7 +32,9 @@ import {
   COLONIZATION_FUEL_PER_LY,
   EXPLORATION_DURATION_MS,
   EXPLORATION_FUEL,
-  MAX_RESCUED_INHABITANTS,
+  BASE_RESCUE_SLOTS,
+  BASE_WEEKLY_SLOTS,
+  SLOT_COST_FACTOR,
   FLIGHT_MS_PER_LY,
   INTERSTELLAR_BASE_LEVEL,
   MIN_FLIGHT_MS,
@@ -433,6 +436,16 @@ export default function Help() {
               vivre sur une colonie : leur bonus les suit. Le panneau Population
               liste les spécialistes de chaque planète.
             </li>
+            <li className={bullet}>
+              {BASE_WEEKLY_SLOTS} emplacements d&apos;habitants de la semaine au
+              départ. Quand ils sont tous occupés, les semaines suivantes
+              attendent : débloquez un emplacement avec l&apos;alimentation de la
+              planète affichée ({format(getSlotCost(0))} pour le{" "}
+              {BASE_WEEKLY_SLOTS + 1}ᵉ, puis{" "}
+              {SLOT_COST_FACTOR.toLocaleString("fr-FR")} fois plus à chaque fois),
+              et l&apos;habitant qui attendait arrive aussitôt. Sans limite de
+              nombre.
+            </li>
           </ul>
         </HelpSection>
 
@@ -541,9 +554,18 @@ export default function Help() {
               la capacité du dépôt.
             </li>
             <li className={bullet}>
-              Au plus {MAX_RESCUED_INHABITANTS} rescapés par partie ; ensuite, une
-              épave les remplace. Ils ne comptent pas parmi les habitants de la
-              semaine.
+              {BASE_RESCUE_SLOTS} emplacements de rescapés au départ ; quand ils sont
+              tous occupés, une épave remplace le rescapé trouvé. Les rescapés ne
+              comptent pas parmi les habitants de la semaine.
+            </li>
+            <li className={bullet}>
+              Chaque emplacement de plus se débloque avec l&apos;alimentation de la
+              planète de départ : {format(getSlotCost(0))} pour le{" "}
+              {BASE_RESCUE_SLOTS + 1}ᵉ, puis{" "}
+              {SLOT_COST_FACTOR.toLocaleString("fr-FR")} fois plus à chaque
+              fois ({format(getSlotCost(1))}, {format(getSlotCost(2))}…).
+              Il faut donc agrandir le dépôt pour stocker assez d&apos;alimentation.
+              Sans limite de nombre.
             </li>
           </ul>
         </HelpSection>

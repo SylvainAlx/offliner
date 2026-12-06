@@ -18,6 +18,8 @@ const T0 = 1_800_000_000_000;
 /** A game a few weeks old, with its weekly inhabitants. */
 function userWithNotables(weeks: number): User {
   const user = new User("Joueur", T0);
+  // Enough bought slots for every week to be welcomed.
+  user.weeklySlotsUnlocked = weeks;
   user.welcomeNotables(T0 + weeks * NOTABLE_INTERVAL_MS);
   return user;
 }

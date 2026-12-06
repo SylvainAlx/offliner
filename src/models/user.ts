@@ -33,6 +33,7 @@ import {
   type ExplorationChances,
   type ExplorationDiscovery,
 } from "./exploration";
+import { getSlotCost } from "./slots";
 import type { Galaxy, GalaxySystem, StarSystem, SystemPlanet } from "./starSystem";
 import {
   getExchangeAmount,
@@ -75,7 +76,8 @@ import {
   COLONY_STARTING_RESOURCES,
   EXPLORATION_DURATION_MS,
   EXPLORATION_FUEL,
-  MAX_RESCUED_INHABITANTS,
+  BASE_RESCUE_SLOTS,
+  BASE_WEEKLY_SLOTS,
   NOTABLE_INTERVAL_MS,
   OFFLINIUM_DELIVERY_INTERVAL,
   SPEED_UP_MS_PER_OFFLINIUM,
@@ -152,6 +154,19 @@ export interface ExplorationPlan {
   /** The fuel, paid by the player. */
   cost: ResourceAmounts;
   blocker: ExplorationBlocker;
+}
+
+/** Why the next slot (survivors or weekly inhabitants) cannot be bought right now. */
+export type SlotBlocker = "unknownColony" | "food" | null;
+
+/** The next slot, survivors or weekly inhabitants, paid in food by a planet. */
+export interface SlotPlan {
+  /** The planet that pays. */
+  from: Colony | undefined;
+  /** The number the slot would bring the room to. */
+  slots: number;
+  cost: ResourceAmounts;
+  blocker: SlotBlocker;
 }
 
 /** What happened when an expedition reached its destination. */
@@ -238,6 +253,10 @@ export class User {
   realTimeSettledAt: number;
   /** Offline time already turned into Offlinium. */
   settledOfflineMs: number;
+  /** Survivor slots bought with food, beyond BASE_RESCUE_SLOTS. */
+  rescueSlotsUnlocked: number;
+  /** Weekly inhabitant slots bought with food, beyond BASE_WEEKLY_SLOTS. */
+  weeklySlotsUnlocked: number;
 
   constructor(name = "Joueur", now = Date.now()) {
     this.name = name;
@@ -269,6 +288,8 @@ export class User {
     this.receivedSignals = [];
     this.realTimeSettledAt = now;
     this.settledOfflineMs = 0;
+    this.rescueSlotsUnlocked = 0;
+    this.weeklySlotsUnlocked = 0;
   }
 
   // --- Colonies -----------------------------------------------------------
@@ -675,6 +696,40 @@ export class User {
 
   // --- Exploration ---------------------------------------------------------
 
+  /** How many survivors explorations can bring back in this game. */
+  get rescueSlots(): number {
+    return BASE_RESCUE_SLOTS + this.rescueSlotsUnlocked;
+  }
+
+  /** Works out the next survivor slot, paid in food by `colonyId`. */
+  planRescueSlot(colonyId: string): SlotPlan {
+    return this.planSlot(colonyId, this.rescueSlotsUnlocked, this.rescueSlots);
+  }
+
+  /** Buys one more survivor slot with the food of `colonyId`. Call advance() first. */
+  unlockRescueSlot(colonyId: string): boolean {
+    const plan = this.planRescueSlot(colonyId);
+    if (!this.paySlot(plan)) return false;
+    this.rescueSlotsUnlocked += 1;
+    return true;
+  }
+
+  /** The next slot of a kind with `unlocked` bought and `slots` in all. */
+  private planSlot(colonyId: string, unlocked: number, slots: number): SlotPlan {
+    const from = this.getColony(colonyId);
+    const cost: ResourceAmounts = { food: getSlotCost(unlocked) };
+    let blocker: SlotBlocker = null;
+    if (!from) blocker = "unknownColony";
+    else if (!hasResources(this.getResources(from), cost)) blocker = "food";
+    return { from, slots: slots + 1, cost, blocker };
+  }
+
+  private paySlot(plan: SlotPlan): boolean {
+    if (!plan.from || plan.blocker !== null) return false;
+    this.applyAmounts(plan.from, plan.cost, -1);
+    return true;
+  }
+
   /** The exploration in flight: only one at a time for the whole empire. */
   get explorationInFlight(): Expedition | undefined {
     return this.expeditions.find((item) => item.kind === "exploration");
@@ -746,7 +801,7 @@ export class User {
     const result = drawExploration(
       `${seed}:exploration-${number}`,
       getCargoCapacity(spaceportLevel),
-      this.rescuedNotables.length < MAX_RESCUED_INHABITANTS,
+      this.rescuedNotables.length < this.rescueSlots,
       radarLevel,
     );
 
@@ -970,12 +1025,41 @@ export class User {
     return this.getLeader();
   }
 
+  /** How many weekly inhabitants can be welcomed in this game. */
+  get weeklySlots(): number {
+    return BASE_WEEKLY_SLOTS + this.weeklySlotsUnlocked;
+  }
+
+  /** Whether a week went by while every weekly slot was taken. */
+  hasWaitingNotable(now: number): boolean {
+    const welcomed = this.weeklyNotables.length;
+    return welcomed >= this.weeklySlots && countWeeksSince(this.createdAt, now) > welcomed;
+  }
+
+  /** Works out the next weekly inhabitant slot, paid in food by `colonyId`. */
+  planWeeklySlot(colonyId: string): SlotPlan {
+    return this.planSlot(colonyId, this.weeklySlotsUnlocked, this.weeklySlots);
+  }
+
   /**
-   * Puts one more inhabitant in the spotlight for every week completed. They
-   * arrive on the starting planet; the player can then send them elsewhere.
+   * Buys one more weekly inhabitant slot with the food of `colonyId`. The
+   * inhabitant of a week already gone by arrives at once. Call advance() first.
+   */
+  unlockWeeklySlot(colonyId: string): boolean {
+    const plan = this.planWeeklySlot(colonyId);
+    if (!this.paySlot(plan)) return false;
+    this.weeklySlotsUnlocked += 1;
+    this.welcomeNotables(this.realTimeSettledAt);
+    return true;
+  }
+
+  /**
+   * Puts one more inhabitant in the spotlight for every week completed, as
+   * long as there is a free slot: the next weeks wait for one. They arrive on
+   * the starting planet; the player can then send them elsewhere.
    */
   welcomeNotables(now: number): void {
-    const weeks = countWeeksSince(this.createdAt, now);
+    const weeks = Math.min(countWeeksSince(this.createdAt, now), this.weeklySlots);
     const known = new Set(this.notables.map((notable) => notable.id));
     const home = this.homeColony;
     for (let week = 1; week <= weeks; week++) {
@@ -1067,6 +1151,8 @@ export class User {
     copy.receivedSignals = this.receivedSignals.map((signal) => ({ ...signal }));
     copy.realTimeSettledAt = this.realTimeSettledAt;
     copy.settledOfflineMs = this.settledOfflineMs;
+    copy.rescueSlotsUnlocked = this.rescueSlotsUnlocked;
+    copy.weeklySlotsUnlocked = this.weeklySlotsUnlocked;
     return copy;
   }
 
@@ -1130,6 +1216,19 @@ export class User {
     if (isNonNegativeNumber(parsed.settledOfflineMs)) {
       this.settledOfflineMs = parsed.settledOfflineMs;
     }
+    // A save from before the slots could be bought has none.
+    if (isNonNegativeNumber(parsed.rescueSlotsUnlocked)) {
+      this.rescueSlotsUnlocked = Math.floor(parsed.rescueSlotsUnlocked);
+    }
+    if (isNonNegativeNumber(parsed.weeklySlotsUnlocked)) {
+      this.weeklySlotsUnlocked = Math.floor(parsed.weeklySlotsUnlocked);
+    }
+    // Weekly inhabitants welcomed before the slots existed are all kept: their
+    // slots are given, so the next one costs the price of its rank.
+    this.weeklySlotsUnlocked = Math.max(
+      this.weeklySlotsUnlocked,
+      this.weeklyNotables.length - BASE_WEEKLY_SLOTS,
+    );
     // An inhabitant of a planet that no longer exists goes home.
     for (const notable of this.notables) {
       if (!this.getColony(notable.colonyId)) notable.colonyId = this.homeColonyId;

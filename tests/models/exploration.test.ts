@@ -8,12 +8,15 @@ import {
   type ExplorationDiscovery,
 } from "../../src/models/exploration";
 import { getAchievements } from "../../src/models/achievement";
+import { getEmpireValue } from "../../src/models/score";
+import { getSlotCost, getSlotsValue } from "../../src/models/slots";
 import { getCargoCapacity, UNKNOWN_TARGET_ID } from "../../src/models/expedition";
 import { User } from "../../src/models/user";
 import {
   EXPLORATION_DURATION_MS,
   EXPLORATION_FUEL,
-  MAX_RESCUED_INHABITANTS,
+  BASE_RESCUE_SLOTS,
+  SLOT_BASE_COST,
 } from "../../src/utils/constants";
 import { HOUR, MINUTE } from "../helpers/time";
 
@@ -254,15 +257,29 @@ describe("exploration", () => {
     expect(loaded.rescuedNotables).toEqual([survivor]);
   });
 
-  it(`welcomes at most ${MAX_RESCUED_INHABITANTS} survivors`, () => {
+  it(`welcomes at most ${BASE_RESCUE_SLOTS} survivors without more slots`, () => {
     const user = newExplorer();
     let time = T0;
     let number = 0;
-    for (let rank = 0; rank <= MAX_RESCUED_INHABITANTS; rank += 1) {
+    for (let rank = 0; rank <= BASE_RESCUE_SLOTS; rank += 1) {
       number = findNumber("survivor", number + 1);
       time = explore(user, number, time);
     }
-    expect(user.rescuedNotables).toHaveLength(MAX_RESCUED_INHABITANTS);
+    expect(user.rescueSlots).toBe(BASE_RESCUE_SLOTS);
+    expect(user.rescuedNotables).toHaveLength(BASE_RESCUE_SLOTS);
+    expect(user.expeditionReports[0].discovery).toBe("wreck");
+  });
+
+  it("welcomes one more survivor once a slot is bought", () => {
+    const user = newExplorer();
+    user.rescueSlotsUnlocked = 1;
+    let time = T0;
+    let number = 0;
+    for (let rank = 0; rank <= BASE_RESCUE_SLOTS + 1; rank += 1) {
+      number = findNumber("survivor", number + 1);
+      time = explore(user, number, time);
+    }
+    expect(user.rescuedNotables).toHaveLength(BASE_RESCUE_SLOTS + 1);
     expect(user.expeditionReports[0].discovery).toBe("wreck");
   });
 
@@ -314,5 +331,63 @@ describe("exploration", () => {
     loaded.loadFromSnapshot(snapshot);
     expect(loaded.stats.explorationsLaunched).toBe(0);
     expect(loaded.homeColony.planet.levels.spaceport).toBe(2);
+  });
+});
+
+describe("survivor slots", () => {
+  it("cost more and more food, with no limit", () => {
+    expect(getSlotCost(0)).toBe(SLOT_BASE_COST);
+    expect([1, 2, 3, 4].map(getSlotCost)).toEqual([720, 1296, 2333, 4199]);
+    for (let slot = 1; slot < 30; slot += 1) {
+      expect(getSlotCost(slot)).toBeGreaterThan(getSlotCost(slot - 1));
+    }
+    expect(getSlotsValue(0)).toBe(0);
+    expect(getSlotsValue(3)).toBe(400 + 720 + 1296);
+  });
+
+  it("are paid with the food of the chosen planet", () => {
+    const user = newExplorer();
+    const home = user.homeColony;
+    home.resources.food = 1000;
+    expect(user.planRescueSlot(home.id)).toMatchObject({
+      slots: BASE_RESCUE_SLOTS + 1,
+      cost: { food: 400 },
+      blocker: null,
+    });
+    expect(user.unlockRescueSlot(home.id)).toBe(true);
+    expect(home.resources.food).toBe(600);
+    expect(user.rescueSlots).toBe(BASE_RESCUE_SLOTS + 1);
+    expect(user.offlinium).toBe(10_000);
+
+    // The next one costs 720: not enough food left.
+    expect(user.planRescueSlot(home.id)).toMatchObject({ cost: { food: 720 }, blocker: "food" });
+    expect(user.unlockRescueSlot(home.id)).toBe(false);
+    expect(home.resources.food).toBe(600);
+    expect(user.rescueSlotsUnlocked).toBe(1);
+
+    expect(user.planRescueSlot("nowhere").blocker).toBe("unknownColony");
+    expect(user.unlockRescueSlot("nowhere")).toBe(false);
+  });
+
+  it("are kept in the save, and an older save has none", () => {
+    const user = newExplorer();
+    user.rescueSlotsUnlocked = 2;
+    const loaded = new User();
+    loaded.loadFromSnapshot(JSON.parse(JSON.stringify(user)));
+    expect(loaded.rescueSlots).toBe(BASE_RESCUE_SLOTS + 2);
+    expect(loaded.clone().rescueSlotsUnlocked).toBe(2);
+
+    const snapshot = JSON.parse(JSON.stringify(user));
+    delete snapshot.rescueSlotsUnlocked;
+    const older = new User();
+    older.loadFromSnapshot(snapshot);
+    expect(older.rescueSlots).toBe(BASE_RESCUE_SLOTS);
+  });
+
+  it("count in the score", () => {
+    const user = newExplorer();
+    const before = getEmpireValue(user);
+    user.rescueSlotsUnlocked = 2;
+    expect(getEmpireValue(user) - before).toBe(400 + 720);
   });
 });

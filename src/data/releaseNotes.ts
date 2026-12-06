@@ -21,6 +21,9 @@ export const RELEASE_NOTES: readonly ReleaseNote[] = [
     changes: [
       "Le radar guide désormais les explorations qui partent de sa planète : chaque niveau rend les retours à vide plus rares (25 % sans radar, 11,1 % au niveau 5), au profit du métal, de l'Offlinium, des épaves et des rescapés.",
       "Le panneau « Explorer l'inconnu » indique la chance de revenir à vide selon le radar de la planète de départ. Une exploration déjà en route garde ses chances d'origine.",
+      "Plus de place pour les rescapés : une fois les 3 emplacements occupés, débloquez-en d'autres avec l'alimentation de la planète de départ, de plus en plus chère (400, puis 720, 1 296…), sans limite de nombre.",
+      "Les habitants de la semaine fonctionnent de même : 4 emplacements gratuits, puis des emplacements à débloquer avec l'alimentation, aux mêmes prix. Quand tout est plein, les semaines suivantes attendent, et l'habitant arrive dès qu'un emplacement est libéré. Vos habitants déjà accueillis restent tous.",
+      "Le succès « Mémoire de la colonie » demande désormais 12 habitants de la semaine au lieu de 52.",
       "Dans l'onglet Empire, chaque planète indique son chantier en cours et le temps restant, ou « Chantier libre » quand elle ne construit rien.",
       "Une fois la période hors ligne confirmée, le logo du bandeau s'anime pour montrer que l'Offlinium arrive.",
       "Touchez le numéro de version en bas de page pour revoir l'historique des versions et leurs nouveautés.",

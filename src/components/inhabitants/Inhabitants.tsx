@@ -7,6 +7,7 @@ import { getNotableWeek, type Notable } from "../../models/notable";
 import { SPECIALTIES, describeSpecialtyBonus, getSpecialty } from "../../models/specialty";
 import { NOTABLE_INTERVAL_MS } from "../../utils/constants";
 import { formatWait } from "../../utils/format";
+import { formatResources, missingResources } from "../../models/resources";
 
 const spriteClass = "block [image-rendering:pixelated] [shape-rendering:crispEdges]";
 
@@ -69,6 +70,47 @@ function LeaderHero({ leader, onEdit }: { leader: Notable; onEdit: () => void })
 }
 
 /** How long until the next inhabitant is put in the spotlight. */
+/**
+ * Every weekly slot is taken: the next inhabitants wait. One more slot can be
+ * bought with the food of the planet shown.
+ */
+function WeeklySlotOffer({ isWaiting }: { isWaiting: boolean }) {
+  const user = useUser((state) => state.user);
+  const unlockWeeklySlot = useUser((state) => state.unlockWeeklySlot);
+  const slot = user.planWeeklySlot(user.activeColonyId);
+  const from = slot.from;
+  if (!from) return null;
+  const missing =
+    slot.blocker === "food"
+      ? formatResources(missingResources(user.getResources(from), slot.cost))
+      : null;
+
+  return (
+    <div className="flex w-full flex-col gap-2 rounded-2xl border border-dashed border-(--gray-200) bg-(--gray-50) p-3.5">
+      <strong className="text-[0.88rem] text-(--gray-900)">
+        {isWaiting ? "Un habitant attend une place" : "Tous les emplacements sont occupés"}
+      </strong>
+      <p className="m-0 text-[0.74rem] leading-snug text-(--gray-600)">
+        {isWaiting
+          ? "Une semaine est passée, mais il n'y a plus de place pour l'accueillir : il arrivera dès qu'un emplacement sera libéré."
+          : "Les prochains habitants de la semaine attendront qu'un emplacement soit libéré."}{" "}
+        Libérez-en un avec l&apos;alimentation de {from.planet.name}.
+      </p>
+      {missing && (
+        <p className="m-0 text-[0.74rem] leading-snug text-(--red-dark)">Il vous manque {missing}.</p>
+      )}
+      <button
+        type="button"
+        className="min-h-10 cursor-pointer rounded-[10px] border border-(--accent-border) bg-transparent px-3 text-[0.8rem] font-bold text-(--accent) disabled:cursor-not-allowed disabled:opacity-50"
+        disabled={slot.blocker !== null}
+        onClick={() => unlockWeeklySlot(from.id)}
+      >
+        Débloquer un {slot.slots}ᵉ emplacement · {formatResources(slot.cost)}
+      </button>
+    </div>
+  );
+}
+
 function NextNotable({ nextAt, now }: { nextAt: number; now: number }) {
   const remaining = Math.max(0, nextAt - now);
   const progress = 1 - remaining / NOTABLE_INTERVAL_MS;
@@ -212,12 +254,18 @@ export default function Inhabitants() {
 
       {leader && <LeaderHero leader={leader} onEdit={() => setEditingId(leader.id)} />}
 
-      <NextNotable nextAt={user.getNextNotableAt(now)} now={now} />
+      {weekly.length >= user.weeklySlots ? (
+        <WeeklySlotOffer isWaiting={user.hasWaitingNotable(now)} />
+      ) : (
+        <NextNotable nextAt={user.getNextNotableAt(now)} now={now} />
+      )}
 
       <section className="w-full" aria-label="Habitants de la semaine">
         <h3 className="m-0 mb-2.5 flex items-baseline justify-between text-[0.95rem] font-extrabold text-(--gray-900)">
           Habitants de la semaine
-          <span className="text-[0.75rem] font-bold text-(--gray-500)">{weekly.length}</span>
+          <span className="text-[0.75rem] font-bold text-(--gray-500)">
+            {weekly.length} / {user.weeklySlots}
+          </span>
         </h3>
         {weekly.length === 0 ? (
           <p className="m-0 rounded-2xl bg-(--gray-50) p-4 text-center text-[0.82rem] leading-normal text-(--gray-600)">
