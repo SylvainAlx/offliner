@@ -1,4 +1,13 @@
 import type { User } from "./user";
+import type { BuildingType, StorageCapacity } from "./buildings";
+
+/** What a planet is building, for the overview. */
+export interface EmpireConstruction {
+  type: BuildingType;
+  targetLevel: number;
+  /** Real time at which the level is reached. */
+  endsAt: number;
+}
 import { OFFLINIUM_PER_HOUR } from "../utils/constants";
 
 /** One planet of the empire: what it holds and what it produces per hour. */
@@ -8,8 +17,8 @@ export interface EmpirePlanet {
   isHome: boolean;
   metal: number;
   food: number;
-  /** Metal and food stop at this amount (depot). */
-  storageCapacity: number;
+  /** Metal and food each stop at their amount (depot). */
+  storageCapacity: StorageCapacity;
   metalPerHour: number;
   foodPerHour: number;
   foodEatenPerHour: number;
@@ -17,6 +26,8 @@ export interface EmpirePlanet {
   energyBalance: number;
   population: number;
   populationMax: number;
+  /** The construction in progress; null when the building site is free. */
+  construction: EmpireConstruction | null;
 }
 
 export interface EmpireTotals {
@@ -42,6 +53,7 @@ export interface EmpireOverview {
 export function getEmpireOverview(user: User): EmpireOverview {
   const planets = user.colonies.map((colony): EmpirePlanet => {
     const economy = colony.economy;
+    const construction = colony.planet.construction;
     return {
       id: colony.id,
       name: colony.planet.name,
@@ -55,6 +67,13 @@ export function getEmpireOverview(user: User): EmpireOverview {
       energyBalance: economy.energyProduced - economy.energyConsumed,
       population: colony.population,
       populationMax: economy.populationMax,
+      construction: construction
+        ? {
+            type: construction.type,
+            targetLevel: construction.targetLevel,
+            endsAt: construction.endsAt,
+          }
+        : null,
     };
   });
 

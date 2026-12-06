@@ -6,10 +6,13 @@
 export default function LoadingLogo({
   size = 72,
   delayed = false,
+  decorative = false,
 }: {
   size?: number;
   /** Fades in after a short pause, so that a quick load shows no flash. */
   delayed?: boolean;
+  /** Only an image (the header while offline): not announced as a loading. */
+  decorative?: boolean;
 }) {
   return (
     <svg
@@ -17,8 +20,9 @@ export default function LoadingLogo({
       viewBox="0 0 100 100"
       width={size}
       height={size}
-      role="status"
-      aria-label="Chargement"
+      {...(decorative
+        ? { "aria-hidden": true }
+        : { role: "status", "aria-label": "Chargement" })}
     >
       <rect width="100" height="100" rx="22" fill="#1A1033" />
       <g

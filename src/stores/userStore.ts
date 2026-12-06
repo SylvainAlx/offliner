@@ -37,6 +37,10 @@ export interface UserStore {
   ) => boolean;
   /** Sends an exploration of the unknown from a colony's spaceport. */
   launchExploration: (fromColonyId: string) => boolean;
+  /** Buys one more survivor slot with the food of a colony. */
+  unlockRescueSlot: (colonyId: string) => boolean;
+  /** Buys one more weekly inhabitant slot with the food of a colony. */
+  unlockWeeklySlot: (colonyId: string) => boolean;
   updateNotable: (id: string, changes: NotableChanges) => boolean;
   /** Claims the Offlinium of an unlocked achievement; returns what was received. */
   claimAchievement: (id: string) => number;
@@ -194,6 +198,10 @@ export const useUser = create<UserStore>((set, get) => {
 
     launchExploration: (fromColonyId) =>
       update((user, now) => user.launchExploration(fromColonyId, now)),
+
+    unlockRescueSlot: (colonyId) => update((user) => user.unlockRescueSlot(colonyId)),
+
+    unlockWeeklySlot: (colonyId) => update((user) => user.unlockWeeklySlot(colonyId)),
 
     updateNotable: (id, changes) => update((user) => user.updateNotable(id, changes)),
     assignNotable: (id, colonyId) => update((user) => user.assignNotable(id, colonyId)),

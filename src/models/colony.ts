@@ -1,6 +1,11 @@
 import { Planet } from "./planet";
 import { computeEconomy, type Economy } from "./economy";
-import { getBuildingCost, getConstructionMs, type BuildingType } from "./buildings";
+import {
+  getBuildingCost,
+  getConstructionMs,
+  type BuildingType,
+  type StorageCapacity,
+} from "./buildings";
 import {
   emptySpecialists,
   getSpecialtyFactor,
@@ -28,8 +33,8 @@ export interface DemolitionPreview {
   shortage: "energy" | "staff" | null;
   /** Whether more food would be eaten than produced, while it was not before. */
   startsFoodDeficit: boolean;
-  /** The depot's new capacity, when a stock would be above it. */
-  storageCapacityExceeded: number | null;
+  /** The depot's new capacities, when a stock would be above its own. */
+  storageCapacityExceeded: StorageCapacity | null;
 }
 
 export interface ColonyOptions {
@@ -100,8 +105,9 @@ export class Colony {
     const after = computeEconomy(levels, population, this.specialists);
     const slowsDown = after.productionFactor < before.productionFactor - 1e-9;
     const exceeded =
-      Math.max(this.resources.metal, this.resources.food) > after.storageCapacity &&
-      after.storageCapacity < before.storageCapacity;
+      after.storageCapacity.metal < before.storageCapacity.metal &&
+      (this.resources.metal > after.storageCapacity.metal ||
+        this.resources.food > after.storageCapacity.food);
     return {
       level: levels[type],
       inhabitantsLeaving: Math.floor(this.population) - Math.floor(population),

@@ -7,6 +7,7 @@ import {
   getPopulationMax,
   getStorageCapacity,
   type BuildingLevels,
+  type StorageCapacity,
   type BuildingType,
 } from "./buildings";
 import type { Planet } from "./planet";
@@ -37,8 +38,8 @@ export interface Economy {
   foodPerHour: number;
   foodEatenPerHour: number;
   populationMax: number;
-  /** Metal and food each stop accumulating at this amount (depot). */
-  storageCapacity: number;
+  /** Metal and food each stop accumulating at their amount (depot). */
+  storageCapacity: StorageCapacity;
   /**
    * 1 + this planet's laboratory bonus. The player's Offlinium rate adds up
    * the bonuses of all their planets (User.offliniumMultiplier).
@@ -98,8 +99,9 @@ export function computeEconomy(
       (BASE_FOOD_PER_HOUR + food * productionFactor) * getSpecialtyFactor(specialists, "agronomist"),
     foodEatenPerHour: population * FOOD_PER_INHABITANT_PER_HOUR,
     populationMax: getPopulationMax(levels.habitat),
-    storageCapacity: Math.floor(
-      getStorageCapacity(levels.depot) * getSpecialtyFactor(specialists, "logistician"),
+    storageCapacity: getStorageCapacity(
+      levels.depot,
+      getSpecialtyFactor(specialists, "logistician"),
     ),
     offliniumMultiplier:
       1 + LABORATORY_BONUS_PER_LEVEL * levels.laboratory * productionFactor,
@@ -275,12 +277,16 @@ function applyStep(state: RealTimeState, hours: number): void {
   const economy = computeEconomy(state.planet.levels, state.population, state.specialists);
   const capacity = economy.storageCapacity;
 
-  state.resources.metal = store(state.resources.metal, economy.metalPerHour * hours, capacity);
+  state.resources.metal = store(
+    state.resources.metal,
+    economy.metalPerHour * hours,
+    capacity.metal,
+  );
 
   const food = store(
     state.resources.food,
     (economy.foodPerHour - economy.foodEatenPerHour) * hours,
-    capacity,
+    capacity.food,
   );
   const starving = food <= 0 && economy.foodPerHour < economy.foodEatenPerHour;
   state.resources.food = Math.max(0, food);

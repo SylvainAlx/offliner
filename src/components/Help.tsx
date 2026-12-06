@@ -1,5 +1,11 @@
 import type { ReactNode } from "react";
-import { EXPLORATION_CHANCES } from "../models/exploration";
+import {
+  EXPLORATION_CHANCES,
+  RADAR_EMPTY_FACTOR,
+  getExplorationChances,
+} from "../models/exploration";
+import { formatChance } from "../utils/format";
+import { getSlotCost } from "../models/slots";
 import {
   BASE_STORAGE_CAPACITY,
   BUILDINGS,
@@ -7,6 +13,7 @@ import {
   describeRequirement,
   getRequirements,
   emptyLevels,
+  FOOD_STORAGE_RATIO,
   getRadarMessageLength,
   LABORATORY_BONUS_PER_LEVEL,
   SOLAR_ENERGY_PER_LEVEL,
@@ -25,7 +32,9 @@ import {
   COLONIZATION_FUEL_PER_LY,
   EXPLORATION_DURATION_MS,
   EXPLORATION_FUEL,
-  MAX_RESCUED_INHABITANTS,
+  BASE_RESCUE_SLOTS,
+  BASE_WEEKLY_SLOTS,
+  SLOT_COST_FACTOR,
   FLIGHT_MS_PER_LY,
   INTERSTELLAR_BASE_LEVEL,
   MIN_FLIGHT_MS,
@@ -372,8 +381,10 @@ export default function Help() {
         <HelpSection icon="📦" title="Stockage">
           <p className={text}>
             Le métal et l&apos;alimentation sont stockés dans le dépôt : sans
-            lui, chacun plafonne à {format(BASE_STORAGE_CAPACITY)}, et chaque
-            niveau multiplie la capacité par{" "}
+            lui, le métal plafonne à {format(BASE_STORAGE_CAPACITY)} et
+            l&apos;alimentation à{" "}
+            {format(BASE_STORAGE_CAPACITY * FOOD_STORAGE_RATIO)}, et chaque
+            niveau multiplie ces capacités par{" "}
             {STORAGE_CAPACITY_FACTOR.toLocaleString("fr-FR")}. Au-delà, ce qui est
             produit est perdu. L&apos;Offlinium n&apos;est jamais plafonné.
           </p>
@@ -424,6 +435,16 @@ export default function Help() {
               Ils arrivent sur la planète mère. Depuis leur fiche, envoyez-les
               vivre sur une colonie : leur bonus les suit. Le panneau Population
               liste les spécialistes de chaque planète.
+            </li>
+            <li className={bullet}>
+              {BASE_WEEKLY_SLOTS} emplacements d&apos;habitants de la semaine au
+              départ. Quand ils sont tous occupés, les semaines suivantes
+              attendent : débloquez un emplacement avec l&apos;alimentation de la
+              planète affichée ({format(getSlotCost(0))} pour le{" "}
+              {BASE_WEEKLY_SLOTS + 1}ᵉ, puis{" "}
+              {SLOT_COST_FACTOR.toLocaleString("fr-FR")} fois plus à chaque fois),
+              et l&apos;habitant qui attendait arrive aussitôt. Sans limite de
+              nombre.
             </li>
           </ul>
         </HelpSection>
@@ -516,20 +537,35 @@ export default function Help() {
               pilotes). Une seule exploration à la fois.
             </li>
             <li className={bullet}>
-              Au retour : du vide ({EXPLORATION_CHANCES.nothing} %), du métal (
-              {EXPLORATION_CHANCES.metal} %), de l&apos;Offlinium (
+              Au retour, sans radar : du vide ({EXPLORATION_CHANCES.nothing} %), du
+              métal ({EXPLORATION_CHANCES.metal} %), de l&apos;Offlinium (
               {EXPLORATION_CHANCES.offlinium} %), une épave avec un peu des deux (
               {EXPLORATION_CHANCES.wreck} %) ou un rescapé (
               {EXPLORATION_CHANCES.survivor} %).
+            </li>
+            <li className={bullet}>
+              Le radar de la planète de départ guide le vaisseau : chaque niveau
+              réduit de {Math.round((1 - RADAR_EMPTY_FACTOR) * 100)} % les chances
+              de revenir à vide, au profit des autres découvertes. Au niveau 5,
+              elles tombent à {formatChance(getExplorationChances(5).nothing)}.
             </li>
             <li className={bullet}>
               Le métal trouvé grandit avec le spatioport de départ et peut dépasser
               la capacité du dépôt.
             </li>
             <li className={bullet}>
-              Au plus {MAX_RESCUED_INHABITANTS} rescapés par partie ; ensuite, une
-              épave les remplace. Ils ne comptent pas parmi les habitants de la
-              semaine.
+              {BASE_RESCUE_SLOTS} emplacements de rescapés au départ ; quand ils sont
+              tous occupés, une épave remplace le rescapé trouvé. Les rescapés ne
+              comptent pas parmi les habitants de la semaine.
+            </li>
+            <li className={bullet}>
+              Chaque emplacement de plus se débloque avec l&apos;alimentation de la
+              planète de départ : {format(getSlotCost(0))} pour le{" "}
+              {BASE_RESCUE_SLOTS + 1}ᵉ, puis{" "}
+              {SLOT_COST_FACTOR.toLocaleString("fr-FR")} fois plus à chaque
+              fois ({format(getSlotCost(1))}, {format(getSlotCost(2))}…).
+              Il faut donc agrandir le dépôt pour stocker assez d&apos;alimentation.
+              Sans limite de nombre.
             </li>
           </ul>
         </HelpSection>
@@ -541,6 +577,11 @@ export default function Help() {
               la planète et écrivez votre message ({getRadarMessageLength(1)} caractères
               par niveau de radar). Seul son chef planétaire le signe : c&apos;est son
               rôle, lui qui n&apos;a pas de spécialité.
+            </li>
+            <li className={bullet}>
+              Le radar sert aussi au-delà des messages : il guide les explorations
+              qui partent de sa planète, qui reviennent moins souvent à vide à
+              chaque niveau (voir « Explorer l&apos;inconnu »).
             </li>
             <li className={bullet}>
               Le signal devient un code et un QR code. Transmettez-les comme vous

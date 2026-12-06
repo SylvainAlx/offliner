@@ -44,7 +44,7 @@ export default function DemolishBuilding({ type }: { type: BuildingType }) {
   }
   if (preview.storageCapacityExceeded !== null) {
     consequences.push(
-      `📦 Les stocks au-delà de ${formatAmount(preview.storageCapacityExceeded)} sont gardés, mais ne grandiront plus.`,
+      `📦 Les stocks au-delà de ${formatResources(preview.storageCapacityExceeded)} sont gardés, mais ne grandiront plus.`,
     );
   }
   if (type === "radar" && preview.level === 0) {

@@ -18,6 +18,8 @@ const T0 = 1_800_000_000_000;
 /** A game a few weeks old, with its weekly inhabitants. */
 function userWithNotables(weeks: number): User {
   const user = new User("Joueur", T0);
+  // Enough bought slots for every week to be welcomed.
+  user.weeklySlotsUnlocked = weeks;
   user.welcomeNotables(T0 + weeks * NOTABLE_INTERVAL_MS);
   return user;
 }
@@ -52,7 +54,8 @@ describe("specialties", () => {
     expect(boosted.metalPerHour).toBeCloseTo(base.metalPerHour * 1.1);
     expect(boosted.foodPerHour).toBeCloseTo(base.foodPerHour * 1.05);
     expect(boosted.energyProduced).toBeCloseTo(base.energyProduced * 1.05);
-    expect(boosted.storageCapacity).toBe(Math.floor(base.storageCapacity * 1.05));
+    expect(boosted.storageCapacity.metal).toBe(Math.floor(base.storageCapacity.metal * 1.05));
+    expect(boosted.storageCapacity.food).toBe(Math.floor(base.storageCapacity.food * 1.05));
     expect(boosted.growthFactor).toBeCloseTo(1.15);
     expect(describeSpecialtyBonus("geologist", 2)).toBe("+10 % de métal");
   });

@@ -1,4 +1,5 @@
 import Modal from "./ui/Modal";
+import ReleaseNoteList from "./release/ReleaseNoteList";
 import { useRelease } from "../stores/releaseStore";
 import { useUser } from "../stores/userStore";
 import { OFFLINER_VERSION } from "../utils/constants";
@@ -19,24 +20,7 @@ export default function WhatsNewModal() {
       message={`Offliner a été mis à jour en version ${OFFLINER_VERSION}.`}
       onClose={markSeen}
     >
-      {notes.map((note) => (
-        <section key={note.version} className="mt-4">
-          <h3 className="m-0 text-[0.9rem] font-bold text-(--gray-700)">
-            {note.title}
-          </h3>
-          <p className="m-0 text-[0.74rem] text-(--gray-600)">
-            Version {note.version} ·{" "}
-            <time dateTime={note.date}>
-              {new Date(note.date).toLocaleDateString("fr-FR", { dateStyle: "long" })}
-            </time>
-          </p>
-          <ul className="m-0 mt-2 grid list-disc gap-1.5 pl-5 text-[0.84rem] leading-normal text-(--gray-600)">
-            {note.changes.map((change) => (
-              <li key={change}>{change}</li>
-            ))}
-          </ul>
-        </section>
-      ))}
+      <ReleaseNoteList notes={notes} />
       <div className="mt-5 grid">
         <button
           type="button"

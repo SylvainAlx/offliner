@@ -95,8 +95,17 @@ export const COLONISTS_PER_SHIP = 10;
  */
 export const EXPLORATION_FUEL = 100;
 export const EXPLORATION_DURATION_MS = 4 * 60 * 60 * 1000;
-/** Survivors explorations can bring back in one game. */
-export const MAX_RESCUED_INHABITANTS = 3;
+/** Survivors explorations can bring back without unlocking more room. */
+export const BASE_RESCUE_SLOTS = 3;
+/** Weekly inhabitants welcomed without unlocking more room. */
+export const BASE_WEEKLY_SLOTS = 4;
+/**
+ * Each further slot, for survivors or weekly inhabitants, costs food: the
+ * first one this much, each next one SLOT_COST_FACTOR times more. The factor
+ * is the depot's: every slot asks for about one more depot level.
+ */
+export const SLOT_BASE_COST = 400;
+export const SLOT_COST_FACTOR = 1.8;
 
 /** A new inhabitant is put in the spotlight every week of the planet's life. */
 export const NOTABLE_INTERVAL_MS = 7 * 24 * 60 * 60 * 1000;

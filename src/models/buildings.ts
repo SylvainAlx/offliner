@@ -130,7 +130,7 @@ export const BUILDINGS: Record<BuildingType, BuildingDefinition> = {
     label: "Radar",
     icon: "📡",
     description:
-      "Émet des signaux vers l'espace et capte ceux des autres planètes : chaque niveau permet un message plus long.",
+      "Émet des signaux vers l'espace et capte ceux des autres planètes : chaque niveau permet un message plus long. Il guide aussi les explorations qui partent d'ici : elles reviennent moins souvent à vide.",
     cost: { metal: 300, offlinium: 120, factor: 1.8 },
     production: () => ({}),
     energyProduced: () => 0,
@@ -238,14 +238,24 @@ export function getConstructionMs(type: BuildingType, level: number): number {
 
 // --- Depot ---------------------------------------------------------------
 
-/** Metal and food each fit up to this amount without a depot. */
+/** Metal fits up to this amount without a depot (food, see FOOD_STORAGE_RATIO). */
 export const BASE_STORAGE_CAPACITY = 1000;
 /** Each depot level multiplies the capacity by this factor. */
 export const STORAGE_CAPACITY_FACTOR = 1.8;
+/** Food grows much more slowly than metal: the depot holds half as much. */
+export const FOOD_STORAGE_RATIO = 0.5;
+
+/** The resources the depot holds. */
+export type StoredResource = "metal" | "food";
+export type StorageCapacity = Record<StoredResource, number>;
 
 /** How much metal, and how much food, the planet can hold. */
-export function getStorageCapacity(depotLevel: number): number {
-  return Math.floor(BASE_STORAGE_CAPACITY * STORAGE_CAPACITY_FACTOR ** Math.max(0, depotLevel));
+export function getStorageCapacity(depotLevel: number, factor = 1): StorageCapacity {
+  const metal = BASE_STORAGE_CAPACITY * STORAGE_CAPACITY_FACTOR ** Math.max(0, depotLevel) * factor;
+  return {
+    metal: Math.floor(metal),
+    food: Math.floor(metal * FOOD_STORAGE_RATIO),
+  };
 }
 
 // --- Habitat ---------------------------------------------------------------

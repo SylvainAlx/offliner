@@ -30,7 +30,7 @@ export function getExchangeQuote(
   const offliniumPerHour = OFFLINIUM_PER_HOUR * offliniumMultiplier;
   const resourcePerHour = resource === "metal" ? economy.metalPerHour : economy.foodPerHour;
   const rate = offliniumPerHour > 0 ? resourcePerHour / offliniumPerHour : 0;
-  const freeCapacity = Math.max(0, Math.floor(economy.storageCapacity - colony.resources[resource]));
+  const freeCapacity = Math.max(0, Math.floor(economy.storageCapacity[resource] - colony.resources[resource]));
   const maxByDepot = rate > 0 ? Math.floor(freeCapacity / rate) : 0;
   return {
     offliniumPerHour,

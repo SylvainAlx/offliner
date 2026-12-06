@@ -478,10 +478,10 @@ export const ACHIEVEMENT_DEFINITIONS: AchievementDefinition[] = [
     id: "colony-memory",
     tier: "legendary",
     title: "Mémoire de la colonie",
-    description: "Accueillez 52 habitants de la semaine : une année entière.",
+    description: "Accueillez 12 habitants de la semaine.",
     category: "Habitants",
     icon: "🏛️",
-    target: 52,
+    target: 12,
     getProgress: (user) => user.weeklyNotables.length,
   },
 

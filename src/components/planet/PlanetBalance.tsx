@@ -124,7 +124,7 @@ export default function PlanetBalance() {
   const population = Math.floor(colony.population);
   const foodBalance = economy.foodPerHour - economy.foodEatenPerHour;
   const isFull = (type: "metal" | "food") =>
-    colony.resources[type] >= economy.storageCapacity;
+    colony.resources[type] >= economy.storageCapacity[type];
   const warnings: string[] = [];
   if (economy.energyFactor < 1) {
     warnings.push(
@@ -218,7 +218,7 @@ export default function PlanetBalance() {
               icon={RESOURCE_ICONS[type]}
               label={`Dépôt : ${RESOURCE_LABELS[type].toLowerCase()}`}
               value={colony.resources[type]}
-              max={economy.storageCapacity}
+              max={economy.storageCapacity[type]}
               isAlert={isFull(type)}
             />
           ))}

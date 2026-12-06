@@ -9,8 +9,12 @@ import {
   getConstructionMs,
   getPopulationMax,
 } from "../../src/models/buildings";
+import { getEmpireValue } from "../../src/models/score";
+import { getSlotCost } from "../../src/models/slots";
 import {
   BASE_FOOD_PER_HOUR,
+  BASE_WEEKLY_SLOTS,
+  SLOT_BASE_COST,
   BASE_METAL_PER_HOUR,
   OFFLINIUM_DELIVERY_INTERVAL as INTERVAL,
   PLANET_FIELDS,
@@ -328,17 +332,18 @@ describe("building sprites", () => {
 describe("depot and population trend", () => {
   it("caps metal and food at the depot's capacity, never Offlinium", async () => {
     const { getStorageCapacity } = await import("../../src/models/buildings");
-    expect(getStorageCapacity(0)).toBe(1000);
-    expect(getStorageCapacity(1)).toBe(1800);
+    // Food grows much more slowly: the depot holds half as much of it.
+    expect(getStorageCapacity(0)).toEqual({ metal: 1000, food: 500 });
+    expect(getStorageCapacity(1)).toEqual({ metal: 1800, food: 900 });
 
     const user = newUser();
-    setBalance(user, { metal: 990, food: 990, offlinium: 5000 });
+    setBalance(user, { metal: 990, food: 490, offlinium: 5000 });
     user.homeColony.planet.levels.farm = 5;
     user.homeColony.planet.levels.reactor = 5;
     user.homeColony.population = 10;
     advanceRealTime(user.homeColony, T0, T0 + 10 * HOUR);
     expect(user.homeColony.resources.metal).toBe(1000);
-    expect(user.homeColony.resources.food).toBe(1000);
+    expect(user.homeColony.resources.food).toBe(500);
 
     // A refund above the capacity is kept, but does not grow.
     user.homeColony.resources.metal = 1500;
@@ -482,6 +487,82 @@ describe("weekly notables", () => {
     const restored = new User();
     restored.loadFromSnapshot(JSON.parse(JSON.stringify(user)));
     expect(restored.notables).toEqual(user.notables);
+  });
+});
+
+describe("weekly inhabitant slots", () => {
+  const WEEK = 7 * 24 * HOUR;
+
+  it("welcome 4 inhabitants for free, the next weeks wait for a slot", () => {
+    const user = newUser();
+    user.advance(T0 + 6 * WEEK + HOUR, 0);
+    expect(user.weeklySlots).toBe(BASE_WEEKLY_SLOTS);
+    expect(user.weeklyNotables).toHaveLength(BASE_WEEKLY_SLOTS);
+    expect(user.weeklyNotables.map((notable) => notable.featuredAt)).toContain(T0 + 4 * WEEK);
+    expect(user.hasWaitingNotable(T0 + 6 * WEEK + HOUR)).toBe(true);
+  });
+
+  it("nobody waits while a slot is free, or before the next week", () => {
+    const user = newUser();
+    user.advance(T0 + 2 * WEEK + HOUR, 0);
+    expect(user.hasWaitingNotable(T0 + 2 * WEEK + HOUR)).toBe(false);
+    user.advance(T0 + 4 * WEEK + HOUR, 0);
+    expect(user.hasWaitingNotable(T0 + 4 * WEEK + HOUR)).toBe(false);
+  });
+
+  it("are paid with the food of the chosen planet, and the waiting inhabitant arrives at once", () => {
+    const user = newUser();
+    const home = user.homeColony;
+    user.advance(T0 + 5 * WEEK + HOUR, 0);
+    home.resources.food = 1000;
+    expect(user.planWeeklySlot(home.id)).toMatchObject({
+      slots: BASE_WEEKLY_SLOTS + 1,
+      cost: { food: SLOT_BASE_COST },
+      blocker: null,
+    });
+    expect(user.unlockWeeklySlot(home.id)).toBe(true);
+    expect(home.resources.food).toBe(1000 - SLOT_BASE_COST);
+    expect(user.weeklyNotables).toHaveLength(5);
+    expect(user.hasWaitingNotable(T0 + 5 * WEEK + HOUR)).toBe(false);
+
+    // The next one costs 720: not enough food left. Nobody waits yet anyway.
+    expect(user.planWeeklySlot(home.id)).toMatchObject({ cost: { food: 720 }, blocker: "food" });
+    expect(user.unlockWeeklySlot(home.id)).toBe(false);
+    expect(user.weeklySlotsUnlocked).toBe(1);
+    expect(user.planWeeklySlot("nowhere").blocker).toBe("unknownColony");
+
+    // The slot bought ahead stays free for a coming week.
+    user.advance(T0 + 6 * WEEK + HOUR, 0);
+    expect(user.weeklyNotables).toHaveLength(5);
+    expect(user.hasWaitingNotable(T0 + 6 * WEEK + HOUR)).toBe(true);
+  });
+
+  it("are kept in the save, and an older save keeps all its inhabitants", () => {
+    const user = newUser();
+    user.weeklySlotsUnlocked = 2;
+    const loaded = new User();
+    loaded.loadFromSnapshot(JSON.parse(JSON.stringify(user)));
+    expect(loaded.weeklySlots).toBe(BASE_WEEKLY_SLOTS + 2);
+    expect(loaded.clone().weeklySlotsUnlocked).toBe(2);
+
+    // A save from before the slots, with 7 inhabitants already welcomed.
+    const older = newUser();
+    older.weeklySlotsUnlocked = 10;
+    older.advance(T0 + 7 * WEEK + HOUR, 0);
+    const snapshot = JSON.parse(JSON.stringify(older));
+    delete snapshot.weeklySlotsUnlocked;
+    const restored = new User();
+    restored.loadFromSnapshot(snapshot);
+    expect(restored.weeklyNotables).toHaveLength(7);
+    expect(restored.weeklySlotsUnlocked).toBe(3);
+    expect(restored.planWeeklySlot(restored.homeColonyId).cost).toEqual({ food: getSlotCost(3) });
+  });
+
+  it("count in the score", () => {
+    const user = newUser();
+    const before = getEmpireValue(user);
+    user.weeklySlotsUnlocked = 2;
+    expect(getEmpireValue(user) - before).toBe(400 + 720);
   });
 });
 

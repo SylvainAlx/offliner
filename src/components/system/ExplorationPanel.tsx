@@ -2,8 +2,8 @@ import { useState } from "react";
 import { useUser } from "../../stores/userStore";
 import type { ExplorationPlan, User } from "../../models/user";
 import { RESOURCE_ICONS, formatAmount, formatResources, missingResources } from "../../models/resources";
-import { EXPLORATION_FUEL, MAX_RESCUED_INHABITANTS } from "../../utils/constants";
-import { formatWait } from "../../utils/format";
+import { EXPLORATION_FUEL } from "../../utils/constants";
+import { formatChance, formatWait } from "../../utils/format";
 
 function describeBlocker(plan: ExplorationPlan, user: User): string | null {
   switch (plan.blocker) {
@@ -16,6 +16,41 @@ function describeBlocker(plan: ExplorationPlan, user: User): string | null {
     case "resources":
       return `Il vous manque ${formatResources(missingResources(user.getResources(plan.from), plan.cost))}.`;
   }
+}
+
+/**
+ * Once every survivor slot is taken, one more can be bought with the food of
+ * the departure planet; otherwise a survivor found becomes a wreck.
+ */
+function RescueSlotOffer({ fromId }: { fromId: string }) {
+  const user = useUser((state) => state.user);
+  const unlockRescueSlot = useUser((state) => state.unlockRescueSlot);
+  const slot = user.planRescueSlot(fromId);
+  if (!slot.from) return null;
+  const missing =
+    slot.blocker === "food"
+      ? formatResources(missingResources(user.getResources(slot.from), slot.cost))
+      : null;
+
+  return (
+    <div className="flex flex-col gap-2 rounded-xl border border-(--gray-200) bg-(--surface) p-2.5">
+      <p className="m-0 text-[0.74rem] leading-snug text-(--gray-700)">
+        Tous les emplacements de rescapés sont occupés : un rescapé trouvé deviendrait une
+        épave. Libérez-en un de plus avec l&apos;alimentation de {slot.from.planet.name}.
+      </p>
+      {missing && (
+        <p className="m-0 text-[0.74rem] leading-snug text-(--red-dark)">Il vous manque {missing}.</p>
+      )}
+      <button
+        type="button"
+        className="min-h-10 cursor-pointer rounded-[10px] border border-(--accent-border) bg-transparent px-3 text-[0.8rem] font-bold text-(--accent) disabled:cursor-not-allowed disabled:opacity-50"
+        disabled={slot.blocker !== null}
+        onClick={() => unlockRescueSlot(fromId)}
+      >
+        Débloquer un {slot.slots}ᵉ emplacement · {formatResources(slot.cost)}
+      </button>
+    </div>
+  );
 }
 
 /** Sends a ship into the unknown from one of the player's spaceports. */
@@ -45,6 +80,8 @@ export default function ExplorationPanel() {
       <p className="m-0 text-[0.76rem] leading-snug text-(--gray-700)">
         Un vaisseau part au-delà des cartes et rapporte ce qu&apos;il trouve : du métal, de
         l&apos;Offlinium, une épave, un rescapé… ou rien du tout. Une seule exploration à la fois.
+        Le radar de la planète de départ guide le vaisseau : chaque niveau rend les retours à
+        vide plus rares.
       </p>
 
       {ports.length > 1 && (
@@ -75,11 +112,20 @@ export default function ExplorationPanel() {
         >
           {formatAmount(EXPLORATION_FUEL)} {RESOURCE_ICONS.offlinium}
         </dd>
+        <dt className="text-(--gray-500)">Retour à vide</dt>
+        <dd className="m-0 font-(--mono) text-(--gray-900)">
+          {formatChance(plan.chances.nothing)}{" "}
+          <span className="font-(--sans) text-(--gray-500)">
+            {plan.radarLevel > 0 ? `(radar niv. ${plan.radarLevel})` : "(sans radar)"}
+          </span>
+        </dd>
         <dt className="text-(--gray-500)">Rescapés</dt>
         <dd className="m-0 font-(--mono) text-(--gray-900)">
-          {rescued} / {MAX_RESCUED_INHABITANTS}
+          {rescued} / {user.rescueSlots}
         </dd>
       </dl>
+
+      {rescued >= user.rescueSlots && <RescueSlotOffer fromId={plan.from.id} />}
 
       {blocker && <p className="m-0 text-[0.74rem] leading-snug text-(--gray-700)">{blocker}</p>}
       <button

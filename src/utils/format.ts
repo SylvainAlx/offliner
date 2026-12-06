@@ -68,7 +68,12 @@ export function formatSigned(value: number): string {
   return `${value > 0 ? "+" : "−"}${units.toLocaleString("fr-FR")}`;
 }
 
-export const formatCountdown = (milliseconds: number): string => {
+/** A chance in percent with at most one decimal: "11,1 %". */
+export function formatChance(percent: number): string {
+  return `${percent.toLocaleString("fr-FR", { maximumFractionDigits: 1 })} %`;
+}
+
+export const formatCountdown =(milliseconds: number): string => {
   const totalSeconds = Math.max(0, Math.ceil(milliseconds / 1000));
   const hours = Math.floor(totalSeconds / 3600);
   const minutes = Math.floor((totalSeconds % 3600) / 60);

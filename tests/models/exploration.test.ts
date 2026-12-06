@@ -2,16 +2,21 @@ import { describe, expect, it } from "vitest";
 import {
   EXPLORATION_CHANCES,
   EXPLORATION_DISCOVERIES,
+  RADAR_EMPTY_FACTOR,
   drawExploration,
+  getExplorationChances,
   type ExplorationDiscovery,
 } from "../../src/models/exploration";
 import { getAchievements } from "../../src/models/achievement";
+import { getEmpireValue } from "../../src/models/score";
+import { getSlotCost, getSlotsValue } from "../../src/models/slots";
 import { getCargoCapacity, UNKNOWN_TARGET_ID } from "../../src/models/expedition";
 import { User } from "../../src/models/user";
 import {
   EXPLORATION_DURATION_MS,
   EXPLORATION_FUEL,
-  MAX_RESCUED_INHABITANTS,
+  BASE_RESCUE_SLOTS,
+  SLOT_BASE_COST,
 } from "../../src/utils/constants";
 import { HOUR, MINUTE } from "../helpers/time";
 
@@ -96,6 +101,52 @@ describe("exploration draw", () => {
   it("replaces a survivor with a wreck when none can be welcomed", () => {
     const seed = `test-seed:exploration-${findNumber("survivor")}`;
     expect(drawExploration(seed, CAPACITY, false).discovery).toBe("wreck");
+  });
+});
+
+describe("radar and exploration chances", () => {
+  const total = (chances: Record<string, number>) =>
+    Object.values(chances).reduce((sum, chance) => sum + chance, 0);
+
+  it("keeps the base chances without a radar", () => {
+    expect(getExplorationChances(0)).toEqual(EXPLORATION_CHANCES);
+  });
+
+  it("makes empty returns rarer at each level, the chances still adding up to 100 %", () => {
+    let previous = getExplorationChances(0);
+    for (let level = 1; level <= 20; level += 1) {
+      const chances = getExplorationChances(level);
+      expect(total(chances)).toBeCloseTo(100, 9);
+      expect(chances.nothing).toBeLessThan(previous.nothing);
+      expect(chances.nothing).toBeGreaterThan(0);
+      for (const discovery of EXPLORATION_DISCOVERIES) {
+        if (discovery !== "nothing") expect(chances[discovery]).toBeGreaterThan(previous[discovery]);
+      }
+      previous = chances;
+    }
+    expect(getExplorationChances(5).nothing).toBeCloseTo(25 * RADAR_EMPTY_FACTOR ** 5, 9);
+  });
+
+  it("follows the radar's chances over consecutive explorations", () => {
+    const draws = 20_000;
+    const chances = getExplorationChances(5);
+    const counts = Object.fromEntries(EXPLORATION_DISCOVERIES.map((item) => [item, 0]));
+    for (let number = 1; number <= draws; number += 1) {
+      counts[drawExploration(`seed:exploration-${number}`, 10_000, true, 5).discovery] += 1;
+    }
+    for (const discovery of EXPLORATION_DISCOVERIES) {
+      expect(Math.abs((counts[discovery] / draws) * 100 - chances[discovery])).toBeLessThan(2);
+    }
+  });
+
+  it("only turns empty returns into finds: what was found stays found", () => {
+    for (let number = 1; number <= 2000; number += 1) {
+      const seed = `seed:exploration-${number}`;
+      const without = drawExploration(seed, CAPACITY, true, 0);
+      const withRadar = drawExploration(seed, CAPACITY, true, 8);
+      if (without.discovery === "nothing") continue;
+      expect(withRadar.discovery).not.toBe("nothing");
+    }
   });
 });
 
@@ -206,16 +257,71 @@ describe("exploration", () => {
     expect(loaded.rescuedNotables).toEqual([survivor]);
   });
 
-  it(`welcomes at most ${MAX_RESCUED_INHABITANTS} survivors`, () => {
+  it(`welcomes at most ${BASE_RESCUE_SLOTS} survivors without more slots`, () => {
     const user = newExplorer();
     let time = T0;
     let number = 0;
-    for (let rank = 0; rank <= MAX_RESCUED_INHABITANTS; rank += 1) {
+    for (let rank = 0; rank <= BASE_RESCUE_SLOTS; rank += 1) {
       number = findNumber("survivor", number + 1);
       time = explore(user, number, time);
     }
-    expect(user.rescuedNotables).toHaveLength(MAX_RESCUED_INHABITANTS);
+    expect(user.rescueSlots).toBe(BASE_RESCUE_SLOTS);
+    expect(user.rescuedNotables).toHaveLength(BASE_RESCUE_SLOTS);
     expect(user.expeditionReports[0].discovery).toBe("wreck");
+  });
+
+  it("welcomes one more survivor once a slot is bought", () => {
+    const user = newExplorer();
+    user.rescueSlotsUnlocked = 1;
+    let time = T0;
+    let number = 0;
+    for (let rank = 0; rank <= BASE_RESCUE_SLOTS + 1; rank += 1) {
+      number = findNumber("survivor", number + 1);
+      time = explore(user, number, time);
+    }
+    expect(user.rescuedNotables).toHaveLength(BASE_RESCUE_SLOTS + 1);
+    expect(user.expeditionReports[0].discovery).toBe("wreck");
+  });
+
+  it("takes the departure planet's radar at launch, even if it changes during the flight", () => {
+    const user = newExplorer();
+    user.homeColony.planet.levels.radar = 4;
+    const plan = user.planExploration(user.homeColonyId);
+    expect(plan?.radarLevel).toBe(4);
+    expect(plan?.chances).toEqual(getExplorationChances(4));
+
+    // An exploration that comes back empty without a radar, but not with this one.
+    let number = 1;
+    for (; number < 1000; number += 1) {
+      const seed = `test-seed:exploration-${number}`;
+      if (
+        drawExploration(seed, CAPACITY, true, 0).discovery === "nothing" &&
+        drawExploration(seed, CAPACITY, true, 4).discovery !== "nothing"
+      ) {
+        break;
+      }
+    }
+    user.stats.explorationsLaunched = number - 1;
+    user.launchExploration(user.homeColonyId, T0);
+    expect(user.explorationInFlight?.exploration).toMatchObject({ radarLevel: 4 });
+    user.homeColony.planet.levels.radar = 0;
+    user.advance(T0 + EXPLORATION_DURATION_MS, 0);
+    expect(user.expeditionReports[0].discovery).not.toBe("nothing");
+  });
+
+  it("keeps the draw of an exploration sent before the radar counted", () => {
+    const user = newExplorer();
+    user.homeColony.planet.levels.radar = 6;
+    user.stats.explorationsLaunched = findNumber("nothing") - 1;
+    user.launchExploration(user.homeColonyId, T0);
+
+    const snapshot = JSON.parse(JSON.stringify(user));
+    delete snapshot.expeditions[0].exploration.radarLevel;
+    const loaded = new User();
+    loaded.loadFromSnapshot(snapshot);
+    expect(loaded.explorationInFlight?.exploration?.radarLevel).toBe(0);
+    loaded.advance(T0 + EXPLORATION_DURATION_MS, 0);
+    expect(loaded.expeditionReports[0].discovery).toBe("nothing");
   });
 
   it("loads a save made before explorations", () => {
@@ -225,5 +331,63 @@ describe("exploration", () => {
     loaded.loadFromSnapshot(snapshot);
     expect(loaded.stats.explorationsLaunched).toBe(0);
     expect(loaded.homeColony.planet.levels.spaceport).toBe(2);
+  });
+});
+
+describe("survivor slots", () => {
+  it("cost more and more food, with no limit", () => {
+    expect(getSlotCost(0)).toBe(SLOT_BASE_COST);
+    expect([1, 2, 3, 4].map(getSlotCost)).toEqual([720, 1296, 2333, 4199]);
+    for (let slot = 1; slot < 30; slot += 1) {
+      expect(getSlotCost(slot)).toBeGreaterThan(getSlotCost(slot - 1));
+    }
+    expect(getSlotsValue(0)).toBe(0);
+    expect(getSlotsValue(3)).toBe(400 + 720 + 1296);
+  });
+
+  it("are paid with the food of the chosen planet", () => {
+    const user = newExplorer();
+    const home = user.homeColony;
+    home.resources.food = 1000;
+    expect(user.planRescueSlot(home.id)).toMatchObject({
+      slots: BASE_RESCUE_SLOTS + 1,
+      cost: { food: 400 },
+      blocker: null,
+    });
+    expect(user.unlockRescueSlot(home.id)).toBe(true);
+    expect(home.resources.food).toBe(600);
+    expect(user.rescueSlots).toBe(BASE_RESCUE_SLOTS + 1);
+    expect(user.offlinium).toBe(10_000);
+
+    // The next one costs 720: not enough food left.
+    expect(user.planRescueSlot(home.id)).toMatchObject({ cost: { food: 720 }, blocker: "food" });
+    expect(user.unlockRescueSlot(home.id)).toBe(false);
+    expect(home.resources.food).toBe(600);
+    expect(user.rescueSlotsUnlocked).toBe(1);
+
+    expect(user.planRescueSlot("nowhere").blocker).toBe("unknownColony");
+    expect(user.unlockRescueSlot("nowhere")).toBe(false);
+  });
+
+  it("are kept in the save, and an older save has none", () => {
+    const user = newExplorer();
+    user.rescueSlotsUnlocked = 2;
+    const loaded = new User();
+    loaded.loadFromSnapshot(JSON.parse(JSON.stringify(user)));
+    expect(loaded.rescueSlots).toBe(BASE_RESCUE_SLOTS + 2);
+    expect(loaded.clone().rescueSlotsUnlocked).toBe(2);
+
+    const snapshot = JSON.parse(JSON.stringify(user));
+    delete snapshot.rescueSlotsUnlocked;
+    const older = new User();
+    older.loadFromSnapshot(snapshot);
+    expect(older.rescueSlots).toBe(BASE_RESCUE_SLOTS);
+  });
+
+  it("count in the score", () => {
+    const user = newExplorer();
+    const before = getEmpireValue(user);
+    user.rescueSlotsUnlocked = 2;
+    expect(getEmpireValue(user) - before).toBe(400 + 720);
   });
 });

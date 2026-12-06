@@ -1,4 +1,6 @@
-import { getEmpireOverview } from "../models/empire";
+import { BUILDINGS } from "../models/buildings";
+import { getEmpireOverview, type EmpireConstruction } from "../models/empire";
+import { formatCountdown } from "../utils/format";
 import {
   ENERGY_ICON,
   POPULATION_ICON,
@@ -44,6 +46,35 @@ function Stat({
       <span className="font-(--mono) text-[0.95rem] font-bold">{value}</span>
       {detail && <span className="text-[0.72rem] opacity-80">{detail}</span>}
     </div>
+  );
+}
+
+/** What the planet is building and when it ends, or that its site is free. */
+function ConstructionStatus({
+  construction,
+  now,
+}: {
+  construction: EmpireConstruction | null;
+  now: number;
+}) {
+  if (!construction) {
+    return (
+      <p className="m-0 text-[0.78rem] text-(--gray-500)">
+        <span aria-hidden="true">💤</span> Chantier libre
+      </p>
+    );
+  }
+  const building = BUILDINGS[construction.type];
+  return (
+    <p className="m-0 text-[0.78rem] font-bold text-(--gray-700)">
+      <span aria-hidden="true">🏗️</span> {building.icon} {building.label} niv.{" "}
+      {construction.targetLevel}
+      <span className="font-normal text-(--gray-600)">
+        {" "}
+        · fin dans{" "}
+        <span className="font-(--mono)">{formatCountdown(construction.endsAt - now)}</span>
+      </span>
+    </p>
   );
 }
 
@@ -107,8 +138,8 @@ export default function Empire({
       {planets.map((planet) => {
         const energyDeficit = planet.energyBalance < 0;
         const net = planet.foodPerHour - planet.foodEatenPerHour;
-        const metalFull = planet.metal >= planet.storageCapacity;
-        const foodFull = planet.food >= planet.storageCapacity;
+        const metalFull = planet.metal >= planet.storageCapacity.metal;
+        const foodFull = planet.food >= planet.storageCapacity.food;
         return (
           <section
             key={planet.id}
@@ -129,18 +160,19 @@ export default function Empire({
               </h3>
               <Button onClick={() => onOpenPlanet(planet.id)}>Ouvrir la planète</Button>
             </div>
+            <ConstructionStatus construction={planet.construction} now={user.realTimeSettledAt} />
             <div className={grid}>
               <Stat
                 icon={RESOURCE_ICONS.metal}
                 label={RESOURCE_LABELS.metal}
-                value={`${formatAmount(planet.metal)} / ${formatAmount(planet.storageCapacity)}`}
+                value={`${formatAmount(planet.metal)} / ${formatAmount(planet.storageCapacity.metal)}`}
                 detail={`${formatRate(planet.metalPerHour)}${metalFull ? " · dépôt plein" : ""}`}
                 isAlert={metalFull}
               />
               <Stat
                 icon={RESOURCE_ICONS.food}
                 label={RESOURCE_LABELS.food}
-                value={`${formatAmount(planet.food)} / ${formatAmount(planet.storageCapacity)}`}
+                value={`${formatAmount(planet.food)} / ${formatAmount(planet.storageCapacity.food)}`}
                 detail={`${formatRate(net)}${foodFull ? " · dépôt plein" : ""}`}
                 isAlert={foodFull || net < 0}
               />

@@ -61,6 +61,25 @@ describe("getEmpireOverview", () => {
     expect(totals.offliniumPerHour).toBe(OFFLINIUM_PER_HOUR * user.offliniumMultiplier);
   });
 
+  it("tells what each planet is building, or that its site is free", () => {
+    const user = userWithTwoPlanets();
+    user.colonies[1].planet.construction = {
+      type: "metalMine",
+      targetLevel: 3,
+      startedAt: T0,
+      endsAt: T0 + 3_600_000,
+      cost: { metal: 100 },
+    };
+    const { planets } = getEmpireOverview(user);
+
+    expect(planets[0].construction).toBeNull();
+    expect(planets[1].construction).toEqual({
+      type: "metalMine",
+      targetLevel: 3,
+      endsAt: T0 + 3_600_000,
+    });
+  });
+
   it("works for a player with a single planet", () => {
     const user = new User("Joueur", T0);
     const { planets, totals } = getEmpireOverview(user);

@@ -3,6 +3,7 @@ import { RELEASE_NOTES } from "../../src/data/releaseNotes";
 import {
   compareReleases,
   FIRST_VERSION,
+  getReleaseHistory,
   getUnseenNotes,
   isVersion,
   type ReleaseNote,
@@ -41,6 +42,28 @@ describe("getUnseenNotes", () => {
 
   it("compares numbers, not text", () => {
     expect(compareReleases("1.10.0", "1.9.0")).toBeGreaterThan(0);
+  });
+});
+
+describe("getReleaseHistory", () => {
+  const history = (current: string) =>
+    getReleaseHistory(NOTES, current).map((item) => item.version);
+
+  it("gives every published note, newest first", () => {
+    expect(history("2.0.0")).toEqual(["2.0.0", "1.2.0", "1.1.0"]);
+    expect(history("2.0.3")).toEqual(["2.0.0", "1.2.0", "1.1.0"]);
+  });
+
+  it("hides the notes written ahead for a version not released yet", () => {
+    expect(history("1.2.4")).toEqual(["1.2.0", "1.1.0"]);
+    expect(history("1.0.0")).toEqual([]);
+  });
+
+  it("shows the current version's notes in the app", () => {
+    expect(getReleaseHistory(RELEASE_NOTES, OFFLINER_VERSION)[0]?.version).toBe(
+      RELEASE_NOTES.find((item) => compareReleases(item.version, OFFLINER_VERSION) === 0)
+        ?.version,
+    );
   });
 });
 
