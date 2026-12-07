@@ -7,7 +7,7 @@ import { formatDaysAgo } from "../utils/format";
 const CHECK_INTERVAL_MS = 60 * 60 * 1000;
 
 /** Suggests a backup when the last one is a week old (or was never made). */
-export default function BackupReminder({ onOpenAccount }: { onOpenAccount: () => void }) {
+export default function BackupReminder({ onOpenAccount }: { onOpenAccount?: () => void }) {
   const lastBackupAt = useBackup((state) => state.lastBackupAt);
   const snoozedUntil = useBackup((state) => state.snoozedUntil);
   const snoozeReminder = useBackup((state) => state.snoozeReminder);
@@ -35,14 +35,17 @@ export default function BackupReminder({ onOpenAccount }: { onOpenAccount: () =>
         {lastBackupAt === null
           ? "Aucune sauvegarde de votre partie : une copie la met à l'abri si le navigateur efface ses données."
           : `Dernière sauvegarde ${formatDaysAgo(lastBackupAt, now)} : pensez à mettre votre partie à l'abri.`}
+        {!onOpenAccount && " Utilisez « Exporter mes données » plus bas."}
       </p>
-      <button
-        type="button"
-        className="min-h-11 shrink-0 cursor-pointer rounded-[10px] border-0 bg-(--accent-solid) px-3.5 text-[0.82rem] font-bold text-(--on-color)"
-        onClick={onOpenAccount}
-      >
-        Sauvegarder
-      </button>
+      {onOpenAccount && (
+        <button
+          type="button"
+          className="min-h-11 shrink-0 cursor-pointer rounded-[10px] border-0 bg-(--accent-solid) px-3.5 text-[0.82rem] font-bold text-(--on-color)"
+          onClick={onOpenAccount}
+        >
+          Aller à l'export
+        </button>
+      )}
       <button
         type="button"
         className="grid size-11 shrink-0 cursor-pointer place-items-center rounded-[10px] border-0 bg-transparent text-[1.3rem] text-amber-900 hover:bg-amber-200/40"
