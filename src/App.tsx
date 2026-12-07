@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { useOnlineStatus } from "./stores/onlineStatusStore";
 import HomePage from "./components/HomePage";
 import LoadingLogo from "./components/ui/LoadingLogo";
@@ -54,6 +54,16 @@ function AppContent() {
   );
 
   useEffect(() => useOnlineStatus.getState().initialize(), []);
+
+  // The backup reminder leads to the export block, low on the account tab.
+  const dataBackupRef = useRef<HTMLDivElement>(null);
+  const isBackupRequested = useRef(false);
+  useEffect(() => {
+    if (activeSection !== "account" || !isBackupRequested.current) return;
+    isBackupRequested.current = false;
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    dataBackupRef.current?.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth" });
+  }, [activeSection]);
 
   // Anonymous audience measurement: which tab is opened, nothing else.
   useEffect(() => trackSection(activeSection), [activeSection]);
@@ -125,7 +135,9 @@ function AppContent() {
             <ThemeSettings />
             <Status />
             <Tracking />
-            <DataBackup />
+            <div ref={dataBackupRef}>
+              <DataBackup />
+            </div>
             <AnalyticsSettings />
           </>
         );
@@ -144,7 +156,16 @@ function AppContent() {
     >
       <Header isMenuOpen={isMenuOpen} onMenuOpen={() => setIsMenuOpen(true)} />
       <InstallBanner />
-      <BackupReminder onOpenAccount={() => setActiveSection("account")} />
+      <BackupReminder
+        onOpenAccount={
+          activeSection === "account"
+            ? undefined
+            : () => {
+                isBackupRequested.current = true;
+                setActiveSection("account");
+              }
+        }
+      />
       <div className="flex items-start gap-5 w-[min(calc(100%-32px),1080px)] mx-auto flex-1 max-md:block max-md:w-full">
         <Sidebar
           activeSection={activeSection}
