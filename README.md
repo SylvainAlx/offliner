@@ -28,8 +28,9 @@ une apparence générés au hasard, 10 colons et quelques ressources.
   temps hors ligne, lui, ne produit que de l’Offlinium.
 - **Ressources.** Le métal et l’alimentation sont produits en temps réel et
   plafonnés par le dépôt. L’Offlinium (360 par heure hors ligne au rythme de
-  base) n’est jamais plafonné. L’énergie est un bilan : produite moins
-  consommée.
+  base) n’est jamais plafonné par le dépôt, mais la nuit, entre minuit et 7 h,
+  3 h hors ligne au maximum sont comptées. L’énergie est un bilan : produite
+  moins consommée.
 - **Bâtiments.** Mine de métal, ferme, réacteur, dépôt, laboratoire, habitat,
   spatioport et radar. Seuls la mine, la ferme et le réacteur sont ouverts au
   départ : les autres se débloquent planète par planète (habitat, puis dépôt
@@ -46,7 +47,10 @@ une apparence générés au hasard, 10 colons et quelques ressources.
   l’alimentation, et diminue en cas de famine.
 - **Habitants célèbres.** Un chef planétaire guide la colonie dès le premier
   jour, puis un nouvel habitant se distingue chaque semaine. Le joueur leur
-  donne un nom, un titre et une histoire.
+  donne un nom, un titre et une histoire. Hormis le chef, chacun a une
+  spécialité qui donne un bonus. Les places sont limitées (4 pour les habitants
+  de la semaine, 3 pour les rescapés) et s’agrandissent en payant de
+  l’alimentation.
 
 Les règles chiffrées sont regroupées dans `src/models/buildings.ts` et
 `src/utils/constants.ts`.
@@ -60,7 +64,8 @@ Les règles chiffrées sont regroupées dans `src/models/buildings.ts` et
 - huit bâtiments à niveaux, débloqués progressivement, avec tableau détaillé
   des prochains niveaux ;
 - accélération et annulation (remboursement complet) de la construction en
-  cours ;
+  cours, et démolition d’un niveau avec remboursement ;
+- comptoir d’échange : de l’Offlinium contre du métal ou de l’alimentation ;
 - bilan de la planète et explications sur la population, avec alertes en clair
   (énergie, personnel, famine, dépôt plein) ;
 - planète et bâtiments en pixel art générés en code : la planète dépend d’une
@@ -69,12 +74,17 @@ Les règles chiffrées sont regroupées dans `src/models/buildings.ts` et
 - habitants qui marchent sur la surface, de un à six selon la population ; on
   touche le chef ou un habitant célèbre pour savoir qui c’est ;
 - bâtiments animés, au ralenti quand l’énergie ou le personnel manquent, et
-  fusée absente du spatioport pendant une expédition ;
-- sphère de Dyson : un chantier d’empire payé en métal, en dix paliers, qui
-  ajoute 10 % d’énergie par palier aux planètes du système d’origine et se voit
-  autour de leur étoile ;
-- expéditions de colonisation et de cargo depuis le spatioport, avec portée,
-  temps de vol en temps réel et sélecteur de planète ;
+  fusée absente du spatioport tant qu’un vaisseau parti de la planète est en
+  vol ;
+- sphère de Dyson : un chantier d’empire payé en métal, ouvert par un
+  spatioport de niveau 5, en dix paliers qui ajoutent chacun 10 % d’énergie aux
+  planètes du système d’origine et se voient autour de leur étoile ;
+- expéditions de colonisation et de cargo depuis le spatioport, vers les
+  planètes du système puis les systèmes voisins, avec portée, temps de vol en
+  temps réel et sélecteur de planète ;
+- onglet Empire : les stocks, la production et les alertes de toutes les
+  planètes sur un seul écran ;
+- score calculé sur ce que possède l’empire ;
 - explorations de l’inconnu : un vaisseau à la fois, qui rapporte du métal, de
   l’Offlinium, une épave, un rescapé ou rien du tout ;
 - section Habitants : le chef planétaire et la galerie des habitants mis en
@@ -88,7 +98,9 @@ Les règles chiffrées sont regroupées dans `src/models/buildings.ts` et
   palier ;
 - historique des périodes hors ligne ;
 - thème clair, sombre ou automatique (suit le réglage de l’appareil) ;
-- sauvegarde, export et import des données au format JSON ;
+- sauvegarde, export et import des données au format JSON, avec un rappel
+  après 7 jours sans export ;
+- une adresse par onglet (`/#/empire`), compatible avec le bouton « précédent » ;
 - section « Contact et soutien » : retours par e-mail, lien vers le code sur GitHub et dons facultatifs par
   PayPal, sans contrepartie dans le jeu (adresse et lien dans
   `src/utils/constants.ts`) ;
@@ -101,18 +113,19 @@ La progression est enregistrée dans une base IndexedDB locale, gérée par
 `profiles/current`.
 
 La partie est organisée pour accueillir plusieurs planètes : le joueur
-(`User`) possède l’Offlinium, les habitants célèbres et une liste de
-colonies (`Colony`). Chaque colonie a sa planète, son chantier, son métal,
+(`User`) possède l’Offlinium, les habitants célèbres, le métal versé à la
+sphère de Dyson et une liste de colonies (`Colony`). Chaque colonie a sa planète, son chantier, son métal,
 son alimentation et sa population, et toutes avancent sur la même horloge
 temps réel. Les sauvegardes portent un numéro de version (`SAVE_VERSION`) :
 une sauvegarde d’une autre version n’est pas chargée, et la partie repart de
 zéro.
 
 Depuis l’onglet Système, le spatioport lance des expéditions : colonisation
-d’une planète libre (3 colonies au maximum) ou cargo de métal et
+d’une planète libre (sans limite de nombre) ou cargo de métal et
 d’alimentation vers une de vos planètes. Chaque niveau de spatioport porte
-0,5 UA plus loin et ajoute 2 000 unités de capacité au cargo ; le carburant
-se paie en Offlinium. Les vaisseaux sont sous-entendus : on ne les construit
+0,5 UA plus loin et ajoute 2 000 unités de capacité au cargo ; au-delà du
+niveau 6, chaque niveau ouvre un système voisin de plus. Le carburant se paie
+en Offlinium. Les vaisseaux sont sous-entendus : on ne les construit
 pas, leur prix fait partie de celui de l’expédition.
 
 Le radar échange des signaux entre joueurs sans serveur. Seul le chef de la
@@ -141,8 +154,7 @@ compagnons à faire évoluer.
 
 La version actuelle (v1 du jeu de planète) repart de cette base technique,
 notamment le suivi du temps hors ligne, et la transforme en jeu de gestion à
-la manière d’OGame. Le document de conception décrit les règles et les
-étapes de développement.
+la manière d’OGame.
 
 ## Prérequis
 
@@ -185,13 +197,18 @@ Tous les tests sont rassemblés dans `tests/`, qui reprend l’organisation de
 - `tests/models/` : logique de jeu. Périodes hors ligne et plafond du temps non
   observé, bâtiments et leurs courbes, économie (énergie, personnel,
   alimentation, dépôt, population), constructions et accélération, Offlinium,
-  dessins de la planète et des bâtiments, succès, validation des sauvegardes ;
+  expéditions et explorations, spécialités, sphère de Dyson, score, signaux
+  radar, dessins de la planète et des bâtiments, succès, validation des
+  sauvegardes ;
+- `tests/utils/` : fonctions utilitaires (formats, adresses des onglets,
+  contact) et vie de la surface (habitants qui marchent, animations) ;
 - `tests/stores/` : store utilisateur (mise à jour chaque seconde,
-  enregistrements, ordre des écritures, import, réinitialisation) ;
+  enregistrements, ordre des écritures, import, réinitialisation), invite
+  d’installation et notes de version ;
 - `tests/pwa/` : service worker (`public/sw.js`) exécuté dans un environnement
   simulé, et plugin de build `vite-plugins/offlinerServiceWorker.ts` ;
-- `tests/services/` et `tests/stores/installStore.test.ts` : détection de
-  l’appareil et gestion de l’invite d’installation ;
+- `tests/services/` : détection de l’appareil, protection du stockage et mesure
+  d’audience ;
 - `tests/deployment/` : configuration Vercel (`vercel.json`) ;
 - `tests/seo/` : métadonnées, données structurées, `robots.txt` et plan du
   site ;
@@ -274,18 +291,25 @@ un test le vérifie.
 ```text
 src/
 ├── components/   Composants React et mise en page
-│   ├── home/     Illustration de la page d’accueil
+│   ├── home/     Page d’accueil : illustration et guide
 │   ├── inhabitants/ Habitants célèbres
-│   ├── planet/   Écran de la planète : bâtiments, construction, population, bilan
-│   └── system/   Système planétaire
+│   ├── install/  Installation de l’application
+│   ├── layouts/  En-tête, menu, pied de page, sélecteur de planète
+│   ├── legal/    Mentions légales
+│   ├── planet/   Écran de la planète : surface, bâtiments, population, sphère de Dyson
+│   ├── radar/    Signaux entre joueurs
+│   ├── release/  Notes de version
+│   ├── system/   Système planétaire, carte stellaire, expéditions
+│   └── ui/       Composants génériques : cartes, boutons, fenêtres
 ├── data/         Contenus rédigés : notes de version
 ├── hooks/        Logique réutilisable des écrans et interactions
 ├── models/       Logique de jeu : joueur, colonies, planète, bâtiments, économie, périodes hors ligne, succès
-├── services/     Persistance locale
-├── stores/       État global Zustand (partie, connexion, installation, thème)
+├── services/     Persistance locale, installation, service worker, mesure d’audience
+├── stores/       État global Zustand (partie, connexion, installation, thème…)
 ├── styles/       Feuille de style et variables de thème
 └── utils/        Constantes, dessins pixel art, thème et fonctions utilitaires
 public/           Service worker, manifeste et ressources statiques
+vite-plugins/     Plugin de build du service worker
 tests/            Tests Vitest, organisés comme src/
 ```
 
