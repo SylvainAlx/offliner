@@ -15,6 +15,7 @@ import {
 import { STAR_SPRITE_SIZE, generateStarSprite } from "../../utils/starSprite";
 import { DYSON_SPRITE_SIZE, DYSON_STAR_SIZE } from "../../utils/dysonSprite";
 import DysonSphere from "../DysonSphere";
+import DysonPanel from "./DysonPanel";
 import { createRandom, hashSeed } from "../../utils/planetSprite";
 
 const MAP_SIZE = 400;
@@ -544,6 +545,10 @@ export default function StarSystemView({
       ) : (
         <LockedSystem system={selected} levelToReach={markers[selected.id].levelToReach} />
       )}
+
+      {/* Whatever system is shown: any planet can give its metal. The form
+          starts again from the planet shown in the header. */}
+      <DysonPanel key={user.activeColonyId} />
 
       <ExplorationPanel />
 

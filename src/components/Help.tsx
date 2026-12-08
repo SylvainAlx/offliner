@@ -536,14 +536,14 @@ export default function Help() {
           <ul className={list}>
             <li className={bullet}>
               Un chantier pour tout l&apos;empire, autour de l&apos;étoile de votre
-              planète d&apos;origine. Son bloc apparaît sur la page Planète dès que
-              vous avez un spatioport, et s&apos;ouvre quand l&apos;un d&apos;eux
-              atteint le niveau {DYSON_SPACEPORT_LEVEL}.
+              planète d&apos;origine. Son bloc est dans l&apos;onglet Système, sous
+              la fiche de la planète choisie, et le chantier s&apos;ouvre quand un
+              spatioport atteint le niveau {DYSON_SPACEPORT_LEVEL}.
             </li>
             <li className={bullet}>
               Il ne demande que du métal : de quoi employer celui qu&apos;un dépôt
-              plein laisse perdre. Vous versez celui de la planète affichée, quelle
-              qu&apos;elle soit, et le versement est définitif.
+              plein laisse perdre. Vous versez celui de la planète affichée en haut
+              de l&apos;écran, quelle qu&apos;elle soit, et le versement est définitif.
             </li>
             <li className={bullet}>
               {DYSON_STAGES} paliers : le premier coûte{" "}

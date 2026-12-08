@@ -76,9 +76,10 @@ Les règles chiffrées sont regroupées dans `src/models/buildings.ts` et
 - bâtiments animés, au ralenti quand l’énergie ou le personnel manquent, et
   fusée absente du spatioport tant qu’un vaisseau parti de la planète est en
   vol ;
-- sphère de Dyson : un chantier d’empire payé en métal, ouvert par un
-  spatioport de niveau 5, en dix paliers qui ajoutent chacun 10 % d’énergie aux
-  planètes du système d’origine et se voient autour de leur étoile ;
+- sphère de Dyson : un chantier d’empire de l’onglet Système, payé en métal et
+  ouvert par un spatioport de niveau 5, en dix paliers qui ajoutent chacun 10 %
+  d’énergie aux planètes du système d’origine et se voient autour de leur
+  étoile ;
 - expéditions de colonisation et de cargo depuis le spatioport, vers les
   planètes du système puis les systèmes voisins, avec portée, temps de vol en
   temps réel et sélecteur de planète ;
@@ -296,10 +297,10 @@ src/
 │   ├── install/  Installation de l’application
 │   ├── layouts/  En-tête, menu, pied de page, sélecteur de planète
 │   ├── legal/    Mentions légales
-│   ├── planet/   Écran de la planète : surface, bâtiments, population, sphère de Dyson
+│   ├── planet/   Écran de la planète : surface, bâtiments, population, bilan
 │   ├── radar/    Signaux entre joueurs
 │   ├── release/  Notes de version
-│   ├── system/   Système planétaire, carte stellaire, expéditions
+│   ├── system/   Système planétaire, carte stellaire, expéditions, sphère de Dyson
 │   └── ui/       Composants génériques : cartes, boutons, fenêtres
 ├── data/         Contenus rédigés : notes de version
 ├── hooks/        Logique réutilisable des écrans et interactions

@@ -10,9 +10,8 @@ import {
 import { DYSON_SPRITE_SIZE, DYSON_STAR_SIZE } from "../../utils/dysonSprite";
 import { STAR_SPRITE_SIZE, generateStarSprite } from "../../utils/starSprite";
 import DysonSphere from "../DysonSphere";
-import PlanetSection from "../PlanetSection";
 import ConfirmModal from "../ui/ConfirmModal";
-import PixelRuns from "./PixelRuns";
+import PixelRuns from "../planet/PixelRuns";
 
 const percent = (stages: number) => Math.round(DYSON_ENERGY_PER_STAGE * 100 * stages);
 
@@ -56,10 +55,17 @@ export default function DysonPanel() {
   }
 
   return (
-    <PlanetSection
-      title="Sphère de Dyson"
-      subtitle={`Autour ${elidedOf(star.name)}, l'étoile de votre planète d'origine. Chaque palier ajoute ${percent(1)} % d'énergie aux planètes de ce système.`}
+    <section
+      className="flex w-full flex-col gap-2.5 rounded-2xl border border-(--gray-200) bg-(--surface) p-3"
+      aria-label="Sphère de Dyson"
     >
+      <h3 className="m-0 text-[0.95rem] font-extrabold text-(--gray-900)">
+        <span aria-hidden="true">🔆</span> Sphère de Dyson
+      </h3>
+      <p className="m-0 text-[0.76rem] leading-snug text-(--gray-700)">
+        Autour {elidedOf(star.name)}, l&apos;étoile de votre planète d&apos;origine. Chaque palier
+        ajoute {percent(1)} % d&apos;énergie aux planètes de ce système.
+      </p>
       {!user.isDysonOpen ? (
         <p className="m-0 rounded-xl border border-dashed border-(--accent-border) bg-(--accent-bg) p-3 text-center text-[0.8rem] text-(--gray-600)">
           <span aria-hidden="true">🔒</span> Montez un spatioport au niveau {DYSON_SPACEPORT_LEVEL}{" "}
@@ -171,6 +177,6 @@ export default function DysonPanel() {
         onConfirm={confirm}
         onCancel={() => setIsConfirming(false)}
       />
-    </PlanetSection>
+    </section>
   );
 }
