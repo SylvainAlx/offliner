@@ -1,38 +1,32 @@
-import { useCallback, useMemo, useState, type KeyboardEvent } from "react";
+import { useCallback, useMemo, useState, type CSSProperties, type KeyboardEvent } from "react";
+import { useShipPad, type ShipPad } from "../../hooks/useShipPad";
 import { usePlanet, type BuildingTileData } from "../../hooks/usePlanet";
 import { describeRequirement, type BuildingType } from "../../models/buildings";
 import { generateBuildingSprite } from "../../utils/buildingSprite";
 import { formatCountdown } from "../../utils/format";
 import type { PlanetKind } from "../../utils/planetSprite";
 import { generateStarSprite, STAR_SPRITE_SIZE } from "../../utils/starSprite";
+import { DYSON_SPRITE_SIZE, DYSON_STAR_SIZE } from "../../utils/dysonSprite";
 import {
   BUILDING_HEIGHT,
   BUILDING_WIDTH,
-  SCENE_HEIGHT,
   SCENE_WIDTH,
+  SURFACE_SCENE_HEIGHT,
   generateSkyStars,
   generateSurfaceGround,
   getBuildingAnchor,
 } from "../../utils/surfaceScene";
+import { getBuildingPace, type BuildingPace } from "../../utils/surfaceEffects";
+import { getSurfaceWalkers } from "../../utils/surfaceWalkers";
 import { useUser } from "../../stores/userStore";
 import BuildingDetailModal from "./BuildingDetailModal";
+import BuildingParts from "./BuildingParts";
+import PixelRuns from "./PixelRuns";
+import SurfaceWalkers from "./SurfaceWalkers";
+import DysonSphere from "../DysonSphere";
 
-function Runs({ runs }: { runs: Array<{ x: number; y: number; width: number; color: string }> }) {
-  return (
-    <>
-      {runs.map((run) => (
-        <rect
-          key={`${run.x}-${run.y}`}
-          x={run.x}
-          y={run.y}
-          width={run.width}
-          height="1"
-          fill={run.color}
-        />
-      ))}
-    </>
-  );
-}
+/** Middle of the star in the sky of the scene. */
+const SKY_STAR = { x: 118, y: 13 };
 
 function describeTile(tile: BuildingTileData): string {
   const name = tile.definition.label;
@@ -48,18 +42,25 @@ function SurfaceBuilding({
   tile,
   kind,
   remainingMs,
+  pace,
+  pad,
   onOpen,
 }: {
   tile: BuildingTileData;
   kind: PlanetKind;
   remainingMs: number | null;
+  pace: BuildingPace;
+  pad: ShipPad;
   onOpen: () => void;
 }) {
   // A building not built yet shows what its first level will look like.
   const shownLevel = Math.max(1, tile.level);
+  const isSpaceport = tile.type === "spaceport";
+  // Only a standing building moves; a ship can leave even when nobody works.
+  const animated = tile.level > 0 && (isSpaceport || pace !== "stopped");
   const sprite = useMemo(
-    () => generateBuildingSprite(tile.type, shownLevel, kind, { withGround: false }),
-    [tile.type, shownLevel, kind],
+    () => generateBuildingSprite(tile.type, shownLevel, kind, { withGround: false, animated }),
+    [tile.type, shownLevel, kind, animated],
   );
   const anchor = getBuildingAnchor(tile.type);
   const left = anchor.x - BUILDING_WIDTH / 2;
@@ -79,7 +80,7 @@ function SurfaceBuilding({
     <g
       role="button"
       tabIndex={0}
-      aria-label={describeTile(tile)}
+      aria-label={`${describeTile(tile)}${isSpaceport && animated && pad.isAway ? ", vaisseau en vol" : ""}`}
       className="group cursor-pointer outline-none"
       onClick={onOpen}
       onKeyDown={handleKeyDown}
@@ -103,7 +104,13 @@ function SurfaceBuilding({
         filter={isPreview ? "url(#surface-unbuilt)" : undefined}
         opacity={isLocked ? 0.25 : isPreview ? 0.45 : tile.isUnderConstruction ? 0.8 : 1}
       >
-        <Runs runs={sprite.runs} />
+        <PixelRuns runs={sprite.runs} />
+        {sprite.parts && (
+          // A planet short of energy or staff runs slower.
+          <g style={{ "--fx-slowness": pace === "slow" ? 2.5 : 1 } as CSSProperties}>
+            <BuildingParts parts={sprite.parts} pad={pad} />
+          </g>
+        )}
       </g>
 
       {tile.isUnderConstruction && (
@@ -160,14 +167,32 @@ export default function PlanetSurface() {
   const now = useUser((state) => state.user.realTimeSettledAt);
   const [detail, setDetail] = useState<BuildingType | null>(null);
   const closeDetail = useCallback(() => setDetail(null), []);
+  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const toggleSelected = useCallback(
+    (id: string) => setSelectedId((current) => (current === id ? null : id)),
+    [],
+  );
 
   const { seed, name } = planet;
-  const ground = useMemo(() => generateSurfaceGround(planetKind, seed), [planetKind, seed]);
+  const ground = useMemo(
+    () => generateSurfaceGround(planetKind, seed, SURFACE_SCENE_HEIGHT),
+    [planetKind, seed],
+  );
   const stars = useMemo(() => generateSkyStars(seed), [seed]);
   // The star of the system the planet belongs to (the map is kept between ticks).
   const star = useUser((state) => state.user.getColonySystem(state.user.activeColony).star);
   const starRuns = useMemo(() => generateStarSprite(star), [star]);
   const construction = planet.construction;
+  const user = useUser((state) => state.user);
+  const colony = user.activeColony;
+  const pad = useShipPad(colony.id);
+  const economy = colony.economy;
+  const walkers = getSurfaceWalkers(
+    { id: colony.id, population: colony.population, planetSeed: seed },
+    user.notables,
+  );
+  // Nobody is shown once they left the scene (another colony, for instance).
+  const selected = walkers.find((walker) => walker.id === selectedId)?.notable;
 
   // The back row is drawn first, so that the front row stands in front of it.
   const ordered = [...buildings].sort(
@@ -176,10 +201,10 @@ export default function PlanetSurface() {
 
   return (
     <>
-      <div className="w-full overflow-hidden rounded-2xl bg-[linear-gradient(180deg,#070b16_0%,#1b2a48_100%)] shadow-inner">
+      <div className="relative w-full overflow-hidden rounded-2xl bg-[linear-gradient(180deg,#070b16_0%,#1b2a48_100%)] shadow-inner">
         <svg
           className="mx-auto block max-h-[420px] w-full overflow-visible [image-rendering:pixelated]"
-          viewBox={`0 0 ${SCENE_WIDTH} ${SCENE_HEIGHT}`}
+          viewBox={`0 0 ${SCENE_WIDTH} ${SURFACE_SCENE_HEIGHT}`}
           preserveAspectRatio="xMidYMax meet"
           shapeRendering="crispEdges"
           role="group"
@@ -197,19 +222,27 @@ export default function PlanetSurface() {
           {stars.map((dot, index) => (
             <rect key={index} x={dot.x} y={dot.y} width={0.8} height={0.8} fill="#ffffff" opacity={dot.opacity} />
           ))}
-          <circle cx={118} cy={13} r={12} fill="url(#surface-star-glow)" />
+          <circle cx={SKY_STAR.x} cy={SKY_STAR.y} r={14} fill="url(#surface-star-glow)" />
           <svg
-            x={112}
-            y={7}
-            width={12}
-            height={12}
+            x={SKY_STAR.x - DYSON_STAR_SIZE / 2}
+            y={SKY_STAR.y - DYSON_STAR_SIZE / 2}
+            width={DYSON_STAR_SIZE}
+            height={DYSON_STAR_SIZE}
             viewBox={`0 0 ${STAR_SPRITE_SIZE} ${STAR_SPRITE_SIZE}`}
             aria-hidden="true"
           >
-            <Runs runs={starRuns} />
+            <PixelRuns runs={starRuns} />
           </svg>
+          {user.dysonMetal > 0 && user.isInHomeSystem(colony) && (
+            <DysonSphere
+              stage={user.dyson.stage}
+              x={SKY_STAR.x - DYSON_SPRITE_SIZE / 2}
+              y={SKY_STAR.y - DYSON_SPRITE_SIZE / 2}
+              size={DYSON_SPRITE_SIZE}
+            />
+          )}
           <g aria-hidden="true">
-            <Runs runs={ground} />
+            <PixelRuns runs={ground} />
           </g>
           {ordered.map((tile) => (
             <SurfaceBuilding
@@ -219,13 +252,29 @@ export default function PlanetSurface() {
               remainingMs={
                 construction?.type === tile.type ? Math.max(0, construction.endsAt - now) : null
               }
+              pace={getBuildingPace(tile.type, economy)}
+              pad={pad}
               onOpen={() => setDetail(tile.type)}
             />
           ))}
+          <SurfaceWalkers walkers={walkers} selectedId={selectedId} onSelect={toggleSelected} />
         </svg>
+        {/* In HTML over the sky: readable and never cut by the edges. */}
+        <div className="pointer-events-none absolute inset-x-2 top-2 flex justify-center" aria-live="polite">
+          {selected && (
+            <button
+              type="button"
+              className="pointer-events-auto max-w-full cursor-pointer rounded-full border border-white/20 bg-black/70 px-3 py-1 text-[0.75rem] wrap-anywhere text-[#ffffff]"
+              onClick={() => setSelectedId(null)}
+              title="Fermer"
+            >
+              <strong>{selected.name}</strong> · {selected.title}
+            </button>
+          )}
+        </div>
       </div>
       <p className="m-0 text-center text-[0.72rem] text-(--gray-500)">
-        Touchez un bâtiment pour le construire ou l&apos;améliorer.{" "}
+        Touchez un bâtiment pour le construire ou l&apos;améliorer, un habitant célèbre pour savoir qui c&apos;est.{" "}
         <span aria-hidden="true">⬆</span> = amélioration possible ·{" "}
         <span aria-hidden="true">🔒</span>
         <span className="sr-only">cadenas</span> = prérequis manquants.

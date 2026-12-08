@@ -122,6 +122,38 @@ export const ACHIEVEMENT_DEFINITIONS: AchievementDefinition[] = [
     getProgress: (user) => user.score,
   },
 
+  // --- Dyson sphere ------------------------------------------------------------
+  {
+    id: "dyson-first",
+    tier: "silver",
+    title: "Premiers panneaux",
+    description: "Terminez le premier palier de la sphère de Dyson.",
+    category: "Exploration spatiale",
+    icon: "🛰️",
+    target: 1,
+    getProgress: (user) => user.dyson.stage,
+  },
+  {
+    id: "dyson-half",
+    tier: "gold",
+    title: "Étoile à demi voilée",
+    description: "Atteignez le palier 5 de la sphère de Dyson.",
+    category: "Exploration spatiale",
+    icon: "🌗",
+    target: 5,
+    getProgress: (user) => user.dyson.stage,
+  },
+  {
+    id: "dyson-complete",
+    tier: "legendary",
+    title: "Maîtres de l'étoile",
+    description: "Achevez la sphère de Dyson.",
+    category: "Exploration spatiale",
+    icon: "☀️",
+    target: 10,
+    getProgress: (user) => user.dyson.stage,
+  },
+
   // --- Planète ---------------------------------------------------------------
   {
     id: "first-building",

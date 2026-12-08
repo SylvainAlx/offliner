@@ -16,6 +16,8 @@ import {
 
 export const SCENE_WIDTH = 136;
 export const SCENE_HEIGHT = 98;
+/** The planet screen is taller: the inhabitants walk below the buildings. */
+export const SURFACE_SCENE_HEIGHT = 106;
 /** Highest point of the horizon. */
 const HORIZON_TOP = 30;
 const HORIZON_RADIUS = 200;
@@ -73,19 +75,23 @@ export function getBuildingAnchor(type: BuildingType): { x: number; y: number } 
 }
 
 /** The ground of the planet, in the colors of its kind (as under the tiles). */
-export function generateSurfaceGround(kind: PlanetKind, seed: string): SceneRun[] {
+export function generateSurfaceGround(
+  kind: PlanetKind,
+  seed: string,
+  sceneHeight = SCENE_HEIGHT,
+): SceneRun[] {
   const ground = PLANET_GROUNDS[kind];
   const random = createRandom(hashSeed(`${seed}:surface`));
   const coarse = createNoise(random, 5);
   const fine = createNoise(random, 14);
   const middle = mix(ground.top, ground.body, 0.5);
   const rim = mix(ground.top, "#ffffff", 0.45);
-  const pixels: Array<Array<string | null>> = Array.from({ length: SCENE_HEIGHT }, () =>
+  const pixels: Array<Array<string | null>> = Array.from({ length: sceneHeight }, () =>
     Array.from({ length: SCENE_WIDTH + 2 * SCENE_SIDE_MARGIN }, () => null),
   );
 
   const fullWidth = SCENE_WIDTH + 2 * SCENE_SIDE_MARGIN;
-  for (let y = HORIZON_TOP; y < SCENE_HEIGHT; y += 1) {
+  for (let y = HORIZON_TOP; y < sceneHeight; y += 1) {
     for (let column = 0; column < fullWidth; column += 1) {
       const x = column - SCENE_SIDE_MARGIN;
       const dx = x + 0.5 - CENTER_X;
@@ -98,7 +104,7 @@ export function generateSurfaceGround(kind: PlanetKind, seed: string): SceneRun[
         continue;
       }
       const u = column / fullWidth;
-      const v = (y - HORIZON_TOP) / (SCENE_HEIGHT - HORIZON_TOP);
+      const v = (y - HORIZON_TOP) / (sceneHeight - HORIZON_TOP);
       // Darker towards the bottom, for some depth.
       const height = coarse(u, v) * 0.65 + fine(u, v) * 0.35 + v * 0.25;
       let color = height < 0.55 ? ground.top : height < 0.78 ? middle : ground.body;
@@ -109,7 +115,7 @@ export function generateSurfaceGround(kind: PlanetKind, seed: string): SceneRun[
 
   const runs: SceneRun[] = [];
   const fullRow = SCENE_WIDTH + 2 * SCENE_SIDE_MARGIN;
-  for (let y = 0; y < SCENE_HEIGHT; y += 1) {
+  for (let y = 0; y < sceneHeight; y += 1) {
     let column = 0;
     while (column < fullRow) {
       const color = pixels[y][column];

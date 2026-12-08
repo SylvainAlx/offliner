@@ -4,17 +4,24 @@ import CompanionSprite from "../CompanionSprite";
 import NotableEditModal from "./NotableEditModal";
 import { useUser } from "../../stores/userStore";
 import { getNotableWeek, type Notable } from "../../models/notable";
-import { SPECIALTIES, describeSpecialtyBonus, getSpecialty } from "../../models/specialty";
+import {
+  SPECIALTIES,
+  describeSpecialtyBonus,
+  getSpecialty,
+} from "../../models/specialty";
 import { NOTABLE_INTERVAL_MS } from "../../utils/constants";
 import { formatWait } from "../../utils/format";
 import { formatResources, missingResources } from "../../models/resources";
 
-const spriteClass = "block [image-rendering:pixelated] [shape-rendering:crispEdges]";
+const spriteClass =
+  "block [image-rendering:pixelated] [shape-rendering:crispEdges]";
 
 function formatFeaturedDay(ts: number): string {
-  return new Intl.DateTimeFormat("fr-FR", { day: "numeric", month: "long", year: "numeric" }).format(
-    new Date(ts),
-  );
+  return new Intl.DateTimeFormat("fr-FR", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+  }).format(new Date(ts));
 }
 
 function NewBadge() {
@@ -26,7 +33,13 @@ function NewBadge() {
 }
 
 /** The planetary leader, in the spotlight since the first day. */
-function LeaderHero({ leader, onEdit }: { leader: Notable; onEdit: () => void }) {
+function LeaderHero({
+  leader,
+  onEdit,
+}: {
+  leader: Notable;
+  onEdit: () => void;
+}) {
   return (
     <section
       className="flex w-full items-center gap-4 rounded-2xl border border-(--accent-border) bg-[linear-gradient(135deg,var(--accent-bg)_0%,var(--surface)_100%)] p-4 max-sm:flex-col max-sm:text-center"
@@ -36,7 +49,10 @@ function LeaderHero({ leader, onEdit }: { leader: Notable; onEdit: () => void })
         <span className="absolute -top-3 text-[1.4rem]" aria-hidden="true">
           👑
         </span>
-        <CompanionSprite id={leader.seed} className={`${spriteClass} size-24`} />
+        <CompanionSprite
+          id={leader.seed}
+          className={`${spriteClass} size-24`}
+        />
       </div>
       <div className="min-w-0 flex-1">
         <div className="flex flex-wrap items-center gap-1.5 max-sm:justify-center">
@@ -52,7 +68,8 @@ function LeaderHero({ leader, onEdit }: { leader: Notable; onEdit: () => void })
           {leader.description || "Son histoire reste à écrire."}
         </p>
         <span className="mt-1.5 block text-[0.7rem] text-(--gray-500)">
-          À la tête de la colonie depuis le {formatFeaturedDay(leader.featuredAt)}
+          À la tête de la colonie depuis le{" "}
+          {formatFeaturedDay(leader.featuredAt)}
         </span>
         <span className="mt-1.5 inline-block rounded-full bg-(--accent-bg) px-2 py-0.5 text-[0.68rem] font-bold text-(--gray-800)">
           📡 Signe les signaux de sa planète
@@ -88,7 +105,9 @@ function WeeklySlotOffer({ isWaiting }: { isWaiting: boolean }) {
   return (
     <div className="flex w-full flex-col gap-2 rounded-2xl border border-dashed border-(--gray-200) bg-(--gray-50) p-3.5">
       <strong className="text-[0.88rem] text-(--gray-900)">
-        {isWaiting ? "Un habitant attend une place" : "Tous les emplacements sont occupés"}
+        {isWaiting
+          ? "Un habitant attend une place"
+          : "Tous les emplacements sont occupés"}
       </strong>
       <p className="m-0 text-[0.74rem] leading-snug text-(--gray-600)">
         {isWaiting
@@ -97,7 +116,9 @@ function WeeklySlotOffer({ isWaiting }: { isWaiting: boolean }) {
         Libérez-en un avec l&apos;alimentation de {from.planet.name}.
       </p>
       {missing && (
-        <p className="m-0 text-[0.74rem] leading-snug text-(--red-dark)">Il vous manque {missing}.</p>
+        <p className="m-0 text-[0.74rem] leading-snug text-(--red-dark)">
+          Il vous manque {missing}.
+        </p>
       )}
       <button
         type="button"
@@ -142,7 +163,7 @@ function NextNotable({ nextAt, now }: { nextAt: number; now: number }) {
         aria-valuenow={Math.round(progress * 100)}
       >
         <div
-          className="h-full rounded-full bg-(--accent-solid) transition-[width] duration-500"
+          className="h-full rounded-full bg-(--green-solid) transition-[width] duration-500"
           style={{ width: `${Math.round(progress * 1000) / 10}%` }}
         />
       </div>
@@ -171,7 +192,9 @@ function NotableTile({
         className={[
           "flex h-full w-full cursor-pointer flex-col items-center gap-1.5 rounded-2xl border bg-(--surface) p-3 text-center font-[inherit]",
           "transition-[transform,border-color] duration-150 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-(--accent)",
-          notable.isCustomized ? "border-(--gray-200)" : "border-(--accent-border) shadow-(--shadow-sm)",
+          notable.isCustomized
+            ? "border-(--gray-200)"
+            : "border-(--accent-border) shadow-(--shadow-sm)",
         ].join(" ")}
         onClick={onEdit}
         aria-label={`${notable.name}, ${notable.title}, ${label}${notable.role === "leader" ? ", signe les signaux de sa planète" : ""}${specialty ? `, ${SPECIALTIES[specialty].label}` : ""}${notable.isCustomized ? "" : ", à personnaliser"}`}
@@ -183,7 +206,10 @@ function NotableTile({
           {!notable.isCustomized && <NewBadge />}
         </div>
         <div className="grid size-18 place-items-center rounded-xl bg-(--gray-50)">
-          <CompanionSprite id={notable.seed} className={`${spriteClass} size-15`} />
+          <CompanionSprite
+            id={notable.seed}
+            className={`${spriteClass} size-15`}
+          />
         </div>
         <strong className="text-[0.85rem] leading-tight text-(--gray-900) [overflow-wrap:anywhere]">
           {notable.name}
@@ -210,7 +236,8 @@ function NotableTile({
           </span>
         )}
         <p className="m-0 line-clamp-3 text-[0.72rem] leading-snug text-(--gray-600) [overflow-wrap:anywhere]">
-          {notable.description || (notable.isCustomized ? "" : "Touchez pour raconter son histoire.")}
+          {notable.description ||
+            (notable.isCustomized ? "" : "Touchez pour raconter son histoire.")}
         </p>
       </button>
     </li>
@@ -231,8 +258,11 @@ export default function Inhabitants() {
   // Every planet has its leader: those of the other planets stay reachable
   // here, or a leader waiting for a story could never be found.
   const otherLeaders = user.colonies.flatMap((other) => {
-    const otherLeader = other.id === colony.id ? undefined : user.getLeader(other.id);
-    return otherLeader ? [{ leader: otherLeader, planetName: other.planet.name }] : [];
+    const otherLeader =
+      other.id === colony.id ? undefined : user.getLeader(other.id);
+    return otherLeader
+      ? [{ leader: otherLeader, planetName: other.planet.name }]
+      : [];
   });
 
   return (
@@ -244,15 +274,17 @@ export default function Inhabitants() {
       {user.notablesToCustomize > 0 && (
         <p className="m-0 w-full rounded-xl bg-(--green-bg) px-3.5 py-2.5 text-[0.8rem] leading-snug text-(--green-dark)">
           <strong>
-            {user.notablesToCustomize} habitant{user.notablesToCustomize > 1 ? "s" : ""} à
-            personnaliser
+            {user.notablesToCustomize} habitant
+            {user.notablesToCustomize > 1 ? "s" : ""} à personnaliser
           </strong>{" "}
-          : touchez ceux marqués « Nouveau », puis « Enregistrer » (même sans rien changer)
-          pour retirer la pastille.
+          : touchez ceux marqués « Nouveau », puis « Enregistrer » (même sans
+          rien changer) pour retirer la pastille.
         </p>
       )}
 
-      {leader && <LeaderHero leader={leader} onEdit={() => setEditingId(leader.id)} />}
+      {leader && (
+        <LeaderHero leader={leader} onEdit={() => setEditingId(leader.id)} />
+      )}
 
       {weekly.length >= user.weeklySlots ? (
         <WeeklySlotOffer isWaiting={user.hasWaitingNotable(now)} />
@@ -269,8 +301,9 @@ export default function Inhabitants() {
         </h3>
         {weekly.length === 0 ? (
           <p className="m-0 rounded-2xl bg-(--gray-50) p-4 text-center text-[0.82rem] leading-normal text-(--gray-600)">
-            Aucun pour l&apos;instant. Au bout de votre première semaine sur la planète, un
-            habitant se distinguera : vous pourrez lui donner un nom, un titre et une histoire.
+            Aucun pour l&apos;instant. Au bout de votre première semaine sur la
+            planète, un habitant se distinguera : vous pourrez lui donner un
+            nom, un titre et une histoire.
           </p>
         ) : (
           <ul className="m-0 grid list-none grid-cols-2 gap-2.5 p-0 sm:grid-cols-3">
@@ -295,7 +328,9 @@ export default function Inhabitants() {
         <section className="w-full" aria-label="Rescapés des explorations">
           <h3 className="m-0 mb-2.5 flex items-baseline justify-between text-[0.95rem] font-extrabold text-(--gray-900)">
             Rescapés des explorations
-            <span className="text-[0.75rem] font-bold text-(--gray-500)">{rescued.length}</span>
+            <span className="text-[0.75rem] font-bold text-(--gray-500)">
+              {rescued.length}
+            </span>
           </h3>
           <ul className="m-0 grid list-none grid-cols-2 gap-2.5 p-0 sm:grid-cols-3">
             {rescued.map((notable) => (
@@ -319,7 +354,9 @@ export default function Inhabitants() {
         <section className="w-full" aria-label="Chefs de vos autres planètes">
           <h3 className="m-0 mb-2.5 flex items-baseline justify-between text-[0.95rem] font-extrabold text-(--gray-900)">
             Chefs de vos autres planètes
-            <span className="text-[0.75rem] font-bold text-(--gray-500)">{otherLeaders.length}</span>
+            <span className="text-[0.75rem] font-bold text-(--gray-500)">
+              {otherLeaders.length}
+            </span>
           </h3>
           <ul className="m-0 grid list-none grid-cols-2 gap-2.5 p-0 sm:grid-cols-3">
             {otherLeaders.map(({ leader: other, planetName }) => (
@@ -334,7 +371,12 @@ export default function Inhabitants() {
         </section>
       )}
 
-      {editing && <NotableEditModal notable={editing} onClose={() => setEditingId(null)} />}
+      {editing && (
+        <NotableEditModal
+          notable={editing}
+          onClose={() => setEditingId(null)}
+        />
+      )}
     </Card>
   );
 }

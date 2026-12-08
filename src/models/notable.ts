@@ -53,7 +53,7 @@ export function generateInhabitantName(random: () => number = Math.random): stri
 }
 
 /** "de Velora", but "d'Arays" before a vowel. */
-function elidedOf(name: string): string {
+export function elidedOf(name: string): string {
   return /^[aeiouyàâäéèêëîïôöùûüh]/i.test(name) ? `d'${name}` : `de ${name}`;
 }
 

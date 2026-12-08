@@ -52,11 +52,13 @@ export interface Economy {
 /**
  * The economy of a planet: its buildings, its inhabitants and the specialists
  * living there (geologists, agronomists, physicists, logisticians, medics).
+ * `energyBoost` multiplies the energy produced (the Dyson sphere).
  */
 export function computeEconomy(
   levels: BuildingLevels,
   population: number,
   specialists?: SpecialistCounts,
+  energyBoost = 1,
 ): Economy {
   let energyProduced = 0;
   let energyConsumed = 0;
@@ -78,7 +80,7 @@ export function computeEconomy(
     food += production.food ?? 0;
   }
   energyProduced += SOLAR_ENERGY_PER_LEVEL * totalLevels;
-  energyProduced *= getSpecialtyFactor(specialists, "physicist");
+  energyProduced *= getSpecialtyFactor(specialists, "physicist") * energyBoost;
 
   const energyFactor =
     energyConsumed <= 0 ? 1 : Math.min(1, energyProduced / energyConsumed);
@@ -116,6 +118,12 @@ export interface RealTimeState {
   population: number;
   /** The specialists living there; none when left out. */
   specialists?: SpecialistCounts;
+  /** What the Dyson sphere multiplies the energy by; 1 when left out. */
+  energyBoost?: number;
+}
+
+function computeStateEconomy(state: RealTimeState): Economy {
+  return computeEconomy(state.planet.levels, state.population, state.specialists, state.energyBoost);
 }
 
 export interface CompletedConstruction {
@@ -243,7 +251,7 @@ const FOOD_FORECAST_HORIZON_MS = 48 * HOUR_MS;
  * the pace of the clock instead of assuming today's deficit lasts.
  */
 export function predictFoodRunOutMs(state: RealTimeState, now: number): number | null {
-  const start = computeEconomy(state.planet.levels, state.population, state.specialists);
+  const start = computeStateEconomy(state);
   if (state.resources.food <= 0 || start.foodEatenPerHour <= start.foodPerHour) return null;
 
   const future: RealTimeState = {
@@ -251,10 +259,11 @@ export function predictFoodRunOutMs(state: RealTimeState, now: number): number |
     resources: { ...state.resources },
     population: state.population,
     specialists: state.specialists,
+    energyBoost: state.energyBoost,
   };
   let elapsed = 0;
   while (elapsed < FOOD_FORECAST_HORIZON_MS) {
-    const economy = computeEconomy(future.planet.levels, future.population, future.specialists);
+    const economy = computeStateEconomy(future);
     const deficit = economy.foodEatenPerHour - economy.foodPerHour;
     const food = future.resources.food;
     const stepHours = SIMULATION_STEP_MS / HOUR_MS;
@@ -267,14 +276,14 @@ export function predictFoodRunOutMs(state: RealTimeState, now: number): number |
     elapsed += SIMULATION_STEP_MS;
   }
   // Still some food after the horizon: the remaining time at the last pace.
-  const economy = computeEconomy(future.planet.levels, future.population, future.specialists);
+  const economy = computeStateEconomy(future);
   const deficit = economy.foodEatenPerHour - economy.foodPerHour;
   return deficit > 0 ? elapsed + (future.resources.food / deficit) * HOUR_MS : null;
 }
 
 function applyStep(state: RealTimeState, hours: number): void {
   if (hours <= 0) return;
-  const economy = computeEconomy(state.planet.levels, state.population, state.specialists);
+  const economy = computeStateEconomy(state);
   const capacity = economy.storageCapacity;
 
   state.resources.metal = store(

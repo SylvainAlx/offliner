@@ -83,6 +83,7 @@ import {
   SPEED_UP_MS_PER_OFFLINIUM,
   STARTING_POPULATION,
   STARTING_RESOURCES,
+  DYSON_SPACEPORT_LEVEL,
 } from "../utils/constants";
 import {
   isFiniteNumber,
@@ -92,6 +93,12 @@ import {
   sanitizeName,
 } from "../utils/sanitize";
 
+import {
+  DYSON_TOTAL_COST,
+  getDysonEnergyFactor,
+  getDysonProgress,
+  type DysonProgress,
+} from "./dyson";
 /** Why a building level cannot be started right now. */
 export type ConstructionBlocker = "locked" | "busy" | "noField" | "resources" | null;
 
@@ -257,6 +264,8 @@ export class User {
   rescueSlotsUnlocked: number;
   /** Weekly inhabitant slots bought with food, beyond BASE_WEEKLY_SLOTS. */
   weeklySlotsUnlocked: number;
+  /** Metal given to the Dyson sphere (models/dyson). */
+  dysonMetal: number;
 
   constructor(name = "Joueur", now = Date.now()) {
     this.name = name;
@@ -290,6 +299,7 @@ export class User {
     this.settledOfflineMs = 0;
     this.rescueSlotsUnlocked = 0;
     this.weeklySlotsUnlocked = 0;
+    this.dysonMetal = 0;
   }
 
   // --- Colonies -----------------------------------------------------------
@@ -311,7 +321,7 @@ export class User {
     if (this.getColony(colony.id)) return;
     this.colonies.push(colony);
     this.notables.push(createLeader(colony.planet.name, colony.foundedAt, colony.id));
-    this.syncSpecialists();
+    this.syncColonyBonuses();
   }
 
   setActiveColony(id: string): boolean {
@@ -596,6 +606,13 @@ export class User {
     return this.colonies.find((colony) => colony.systemPlanetId === targetId);
   }
 
+  /** Whether a colony can be sent a cargo: another one has a spaceport. */
+  canReceiveCargo(colonyId: string): boolean {
+    return this.colonies.some(
+      (colony) => colony.id !== colonyId && colony.planet.levels.spaceport > 0,
+    );
+  }
+
   /** Colonies besides the starting planet, those on their way included. */
   get colonyCount(): number {
     const onTheWay = this.expeditions.filter((item) => item.kind === "colonization").length;
@@ -811,7 +828,7 @@ export class User {
     if (result.discovery === "survivor") {
       const survivor = createRescuedNotable(seed, number, at, origin.id);
       this.notables.push(survivor);
-      this.syncSpecialists();
+      this.syncColonyBonuses();
       survivorName = survivor.name;
     }
 
@@ -913,6 +930,40 @@ export class User {
     this.offlinium -= offlinium;
     colony.resources[resource] += received;
     return received;
+  }
+
+  // --- Dyson sphere ----------------------------------------------------------
+
+  get dyson(): DysonProgress {
+    return getDysonProgress(this.dysonMetal);
+  }
+
+  /** Open with a large enough spaceport; a site once started stays open. */
+  get isDysonOpen(): boolean {
+    return (
+      this.dysonMetal > 0 ||
+      this.maxOverColonies((colony) => colony.planet.levels.spaceport) >= DYSON_SPACEPORT_LEVEL
+    );
+  }
+
+  /** Only the planets of the starting system see the sphere and get its energy. */
+  isInHomeSystem(colony: Colony): boolean {
+    return this.getColonySystem(colony).isHome;
+  }
+
+  /**
+   * Gives a planet's metal to the sphere, for good. Refused before the site is
+   * open, beyond the planet's stock or beyond what the sphere still needs.
+   * Returns the metal given, or 0. Call advance() first.
+   */
+  contributeToDyson(metal: number, colonyId = this.activeColonyId): number {
+    const colony = this.getColony(colonyId);
+    if (!colony || !this.isDysonOpen || !Number.isInteger(metal) || metal <= 0) return 0;
+    if (metal > Math.floor(colony.resources.metal) || metal > this.dyson.remaining) return 0;
+    colony.resources.metal -= metal;
+    this.dysonMetal += metal;
+    this.syncColonyBonuses();
+    return metal;
   }
 
   // --- Radar ---------------------------------------------------------------
@@ -1066,13 +1117,15 @@ export class User {
       const notable = createWeeklyNotable(home.planet.seed, this.createdAt, week, home.id);
       if (!known.has(notable.id)) this.notables.push(notable);
     }
-    this.syncSpecialists();
+    this.syncColonyBonuses();
   }
 
-  /** Tells every planet which specialists live there. */
-  syncSpecialists(): void {
+  /** Tells every planet which specialists live there, and what the sphere gives it. */
+  syncColonyBonuses(): void {
+    const boost = getDysonEnergyFactor(this.dyson.stage);
     for (const colony of this.colonies) {
       colony.specialists = countSpecialists(this.notables, colony.id);
+      colony.energyBoost = this.isInHomeSystem(colony) ? boost : 1;
     }
   }
 
@@ -1085,7 +1138,7 @@ export class User {
     if (!notable || notable.role !== "notable" || !this.getColony(colonyId)) return false;
     if (notable.colonyId === colonyId) return false;
     notable.colonyId = colonyId;
-    this.syncSpecialists();
+    this.syncColonyBonuses();
     return true;
   }
 
@@ -1153,6 +1206,7 @@ export class User {
     copy.settledOfflineMs = this.settledOfflineMs;
     copy.rescueSlotsUnlocked = this.rescueSlotsUnlocked;
     copy.weeklySlotsUnlocked = this.weeklySlotsUnlocked;
+    copy.dysonMetal = this.dysonMetal;
     return copy;
   }
 
@@ -1181,6 +1235,11 @@ export class User {
     const activeId = sanitizeId(parsed.activeColonyId);
     this.activeColonyId = activeId && this.getColony(activeId) ? activeId : this.homeColonyId;
     this.notables = loadNotables(parsed.notables);
+
+    // A save from before the sphere has none.
+    if (isNonNegativeNumber(parsed.dysonMetal)) {
+      this.dysonMetal = Math.min(DYSON_TOTAL_COST, Math.floor(parsed.dysonMetal));
+    }
 
     // Expeditions only from known colonies, towards planets of the system or,
     // for explorations, the unknown.
@@ -1233,7 +1292,7 @@ export class User {
     for (const notable of this.notables) {
       if (!this.getColony(notable.colonyId)) notable.colonyId = this.homeColonyId;
     }
-    this.syncSpecialists();
+    this.syncColonyBonuses();
   }
 }
 

@@ -21,6 +21,9 @@ import {
 } from "../models/buildings";
 import {
   CARGO_CAPACITY_PER_LEVEL,
+  DYSON_ENERGY_PER_STAGE,
+  DYSON_SPACEPORT_LEVEL,
+  DYSON_STAGES,
   CARGO_FUEL_PER_AU,
   COLONISTS_PER_SHIP,
   COLONIZATION_COST,
@@ -55,6 +58,8 @@ import {
   ACHIEVEMENT_TIER_LABELS,
   type AchievementTier,
 } from "../models/achievement";
+import { DYSON_TOTAL_COST, getDysonStageCost } from "../models/dyson";
+import { INHABITANTS_PER_WALKER, MAX_WALKERS } from "../utils/surfaceWalkers";
 import Card from "./ui/Card";
 
 const text = "m-0 text-[0.86rem] leading-normal text-(--gray-600)";
@@ -309,8 +314,8 @@ export default function Help() {
           <ul className={list}>
             <li className={bullet}>
               1 point pour 1000 ressources investies dans votre empire :
-              chaque niveau de bâtiment construit, sur toutes vos planètes, et
-              chaque colonie fondée.
+              chaque niveau de bâtiment construit, sur toutes vos planètes,
+              chaque colonie fondée et le métal versé à la sphère de Dyson.
             </li>
             <li className={bullet}>
               L&apos;Offlinium, plus rare, compte double : 1000 ⬡ valent 2
@@ -355,12 +360,41 @@ export default function Help() {
           </ul>
         </HelpSection>
 
+        <HelpSection icon="🏞️" title="La vie en surface">
+          <ul className={list}>
+            <li className={bullet}>
+              Vos habitants marchent devant les bâtiments : un pour{" "}
+              {INHABITANTS_PER_WALKER} habitants, au moins un et {MAX_WALKERS} au
+              plus. Touchez le chef ou un habitant célèbre pour savoir qui
+              c&apos;est.
+            </li>
+            <li className={bullet}>
+              Les bâtiments s&apos;animent. Ils ralentissent quand l&apos;énergie ou
+              le personnel manquent, et s&apos;arrêtent quand il n&apos;y en a plus
+              du tout. Le réacteur, qui produit l&apos;énergie, ne dépend que du
+              personnel.
+            </li>
+            <li className={bullet}>
+              La fusée quitte le spatioport tant qu&apos;un vaisseau parti de cette
+              planète est en vol : colonisation, cargo ou exploration.
+            </li>
+            <li className={bullet}>
+              Ces animations sont coupées si votre appareil demande moins de
+              mouvement.
+            </li>
+          </ul>
+        </HelpSection>
+
         <HelpSection icon="⚡" title="Énergie et personnel">
           <ul className={list}>
             <li className={bullet}>
               Les bâtiments consomment de l&apos;énergie. Le réacteur la
               produit, et chaque niveau construit ajoute{" "}
               {SOLAR_ENERGY_PER_LEVEL} d&apos;énergie solaire.
+            </li>
+            <li className={bullet}>
+              Les physicien·nes et la sphère de Dyson augmentent l&apos;énergie
+              produite.
             </li>
             <li className={bullet}>
               Ils ont aussi besoin d&apos;habitants pour tourner (sauf
@@ -451,9 +485,23 @@ export default function Help() {
 
         <HelpSection icon="☀️" title="Système planétaire">
           <p className={text}>
-            Le spatioport ouvre l&apos;onglet Système, qui présente les planètes
-            voisines : distance, température et cases disponibles.
+            Le spatioport ouvre l&apos;onglet Système, rangé en trois volets :
           </p>
+          <ul className={list}>
+            <li className={bullet}>
+              <strong>Carte</strong> : les systèmes et leurs planètes, avec leur
+              distance, leur température et leurs cases. C&apos;est depuis la fiche
+              d&apos;une planète libre que partent les colons.
+            </li>
+            <li className={bullet}>
+              <strong>Vols</strong> : les vaisseaux en route (leur nombre
+              s&apos;affiche sur le volet), les derniers rapports, l&apos;envoi d&apos;un
+              cargo et l&apos;exploration de l&apos;inconnu.
+            </li>
+            <li className={bullet}>
+              <strong>Dyson</strong> : le chantier de la sphère.
+            </li>
+          </ul>
         </HelpSection>
 
         <HelpSection icon="🚀" title="Expéditions et colonies">
@@ -484,7 +532,8 @@ export default function Help() {
               <strong>Cargo</strong> : transporte du métal et de
               l&apos;alimentation vers une de vos planètes, jusqu&apos;à{" "}
               {format(CARGO_CAPACITY_PER_LEVEL)} unités par niveau de spatioport,
-              pour {CARGO_FUEL_PER_AU} ⬡ par UA.
+              pour {CARGO_FUEL_PER_AU} ⬡ par UA. Il se prépare dans le volet Vols,
+              ou avec « Envoyer un cargo ici » sur la fiche de la destination.
             </li>
             <li className={bullet}>
               Le vol dure {FLIGHT_MS_PER_AU / 3600000} h par UA (
@@ -494,6 +543,38 @@ export default function Help() {
               Chaque planète a ses propres réserves, sa population et son
               chantier ; l&apos;Offlinium est commun. Passez de l&apos;une à
               l&apos;autre avec le sélecteur au-dessus des ressources.
+            </li>
+          </ul>
+        </HelpSection>
+
+        <HelpSection icon="🔆" title="Sphère de Dyson">
+          <ul className={list}>
+            <li className={bullet}>
+              Un chantier pour tout l&apos;empire, autour de l&apos;étoile de votre
+              planète d&apos;origine. Il se trouve dans l&apos;onglet Système, volet
+              Dyson, et s&apos;ouvre quand un spatioport atteint le niveau{" "}
+              {DYSON_SPACEPORT_LEVEL}.
+            </li>
+            <li className={bullet}>
+              Il ne demande que du métal : de quoi employer celui qu&apos;un dépôt
+              plein laisse perdre. Vous versez celui de la planète affichée en haut
+              de l&apos;écran, quelle qu&apos;elle soit, et le versement est définitif.
+            </li>
+            <li className={bullet}>
+              {DYSON_STAGES} paliers : le premier coûte{" "}
+              {format(getDysonStageCost(1))} métal, chaque suivant de plus en
+              plus, {format(DYSON_TOTAL_COST)} en tout.
+            </li>
+            <li className={bullet}>
+              Chaque palier ajoute {Math.round(DYSON_ENERGY_PER_STAGE * 100)} %
+              à l&apos;énergie produite par les planètes de ce système. Celles des
+              systèmes voisins ont une autre étoile : elles n&apos;en reçoivent
+              pas.
+            </li>
+            <li className={bullet}>
+              La sphère se construit à vue autour de l&apos;étoile, dans le ciel de
+              la vue Surface et sur la carte du système. Trois succès marquent son
+              avancée.
             </li>
           </ul>
         </HelpSection>
@@ -508,7 +589,8 @@ export default function Help() {
               <strong>Total de l&apos;empire</strong> : métal, alimentation,
               énergie et population de toutes vos planètes additionnés, avec la
               production à l&apos;heure. L&apos;Offlinium, commun à tout
-              l&apos;empire, est compté une seule fois.
+              l&apos;empire, est compté une seule fois. Le palier de la sphère de
+              Dyson s&apos;y affiche dès le premier versement.
             </li>
             <li className={bullet}>
               <strong>Chaque planète</strong> : ses stocks sur la capacité de son
@@ -531,7 +613,8 @@ export default function Help() {
         <HelpSection icon="🌌" title="Explorer l'inconnu">
           <ul className={list}>
             <li className={bullet}>
-              Depuis l&apos;onglet Système, envoyez un vaisseau au-delà des cartes :{" "}
+              Depuis le volet Vols de l&apos;onglet Système, envoyez un vaisseau
+              au-delà des cartes :{" "}
               {EXPLORATION_FUEL} ⬡ de carburant, retour en{" "}
               {EXPLORATION_DURATION_MS / 3600000} h en temps réel (moins avec des
               pilotes). Une seule exploration à la fois.

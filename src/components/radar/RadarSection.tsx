@@ -1,5 +1,6 @@
 import { useRef, useState } from "react";
 import Card from "../ui/Card";
+import Tabs from "../ui/Tabs";
 import CompanionSprite from "../CompanionSprite";
 import SignalCard from "./SignalCard";
 import SignalShare from "./SignalShare";
@@ -326,26 +327,13 @@ export default function RadarSection() {
       title="Communications"
       subtitle="Échangez des signaux avec les planètes d'autres joueurs, sans serveur."
     >
-      <div className="grid w-full grid-cols-3 gap-1 rounded-xl bg-(--gray-50) p-1" role="tablist">
-        {TABS.map((item) => (
-          <button
-            key={item.id}
-            type="button"
-            role="tab"
-            aria-selected={tab === item.id}
-            className={[
-              "min-h-10 cursor-pointer rounded-[9px] border-0 px-2 text-[0.8rem] font-bold",
-              tab === item.id
-                ? "bg-(--surface) text-(--gray-900) shadow-(--shadow-sm)"
-                : "bg-transparent text-(--gray-600)",
-            ].join(" ")}
-            onClick={() => setTab(item.id)}
-          >
-            {item.label}
-            {item.id === "journal" && receivedCount > 0 ? ` (${receivedCount})` : ""}
-          </button>
-        ))}
-      </div>
+      <Tabs
+        items={TABS.map((item) =>
+          item.id === "journal" ? { ...item, count: receivedCount } : item,
+        )}
+        active={tab}
+        onChange={setTab}
+      />
       <div className="w-full" role="tabpanel">
         {tab === "emit" && <EmitPanel />}
         {tab === "receive" && <ReceivePanel />}

@@ -10,7 +10,8 @@ import {
 
 /**
  * The score, as in OGame: 1 point per 1000 resources the player's empire is
- * worth. It is worked out from what the player has (building levels, colonies)
+ * worth. It is worked out from what the player has (building levels, colonies,
+ * the Dyson sphere)
  * and not from a history of spending, so every game gets its score at once,
  * and a demolished level, refunded, takes its points away.
  */
@@ -48,7 +49,7 @@ export function getEmpireValue(user: User): number {
   );
   // The food paid for the slots bought, survivors and weekly inhabitants.
   const slots = getSlotsValue(user.rescueSlotsUnlocked) + getSlotsValue(user.weeklySlotsUnlocked);
-  return colonies + getResourceValue({ food: slots });
+  return colonies + getResourceValue({ food: slots, metal: user.dysonMetal });
 }
 
 export function getScore(user: User): number {

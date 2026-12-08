@@ -15,6 +15,16 @@ import type { ReleaseNote } from "../models/release";
  */
 export const RELEASE_NOTES: readonly ReleaseNote[] = [
   {
+    version: "1.4.0",
+    date: "2026-12-08",
+    title: "L'étoile se couvre, la planète prend vie",
+    changes: [
+      "Sphère de Dyson : investissez votre métal en surplus autour de votre étoile pour donner plus d'énergie aux planètes de son système.",
+      "Page Système en trois volets : carte, vols et sphère de Dyson. Les cargos partent désormais du volet Vols.",
+      "Surface animée : vos habitants marchent, les bâtiments bougent et la fusée quitte le spatioport pendant ses vols.",
+    ],
+  },
+  {
     version: "1.3.0",
     date: "2026-12-06",
     title: "Le radar guide les explorations",

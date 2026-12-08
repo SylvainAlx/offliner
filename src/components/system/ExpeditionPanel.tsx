@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { useUser } from "../../stores/userStore";
 import type { User, ExpeditionPlan } from "../../models/user";
 import type { SystemPlanet } from "../../models/starSystem";
@@ -99,13 +99,25 @@ function CargoInputs({
   );
 }
 
-/** Sends a colony ship or a cargo from one of the player's spaceports. */
-export default function ExpeditionPanel({ target }: { target: SystemPlanet }) {
+/**
+ * Sends a ship from one of the player's spaceports to `target`: colonists to a
+ * free planet (star map), a cargo to one of their own (flights).
+ */
+export default function ExpeditionPanel({
+  target,
+  departure,
+}: {
+  target: SystemPlanet;
+  /** Set when the caller picks the departure, with its own fields for it. */
+  departure?: { colonyId: string; fields: ReactNode };
+}) {
   const user = useUser((state) => state.user);
   const launchExpedition = useUser((state) => state.launchExpedition);
   const [cargo, setCargo] = useState<ExpeditionCargo>({ metal: 0, food: 0 });
   const [chosenFromId, setChosenFromId] = useState<string | null>(null);
-  const [launched, setLaunched] = useState<string | null>(null);
+  // The confirmation stays with its destination.
+  const [sent, setSent] = useState<{ targetId: string; message: string } | null>(null);
+  const launched = sent?.targetId === target.id ? sent.message : null;
 
   const destination = user.getColonyAt(target.id);
   const kind: TravelKind = destination ? "cargo" : "colonization";
@@ -114,6 +126,7 @@ export default function ExpeditionPanel({ target }: { target: SystemPlanet }) {
     (colony) => colony.planet.levels.spaceport > 0 && colony.systemPlanetId !== target.id,
   );
   const fromId =
+    departure?.colonyId ??
     ports.find((colony) => colony.id === chosenFromId)?.id ??
     ports.find((colony) => colony.id === user.activeColonyId)?.id ??
     ports[0]?.id ??
@@ -141,11 +154,13 @@ export default function ExpeditionPanel({ target }: { target: SystemPlanet }) {
   function launch() {
     if (!plan) return;
     if (launchExpedition(kind, plan.from.id, target.id, cargo)) {
-      setLaunched(
-        kind === "colonization"
-          ? `Le vaisseau colonial est parti : arrivée dans ${formatWait(plan.travel.flightMs)}.`
-          : `Le cargo est parti : livraison dans ${formatWait(plan.travel.flightMs)}.`,
-      );
+      setSent({
+        targetId: target.id,
+        message:
+          kind === "colonization"
+            ? `Le vaisseau colonial est parti : arrivée dans ${formatWait(plan.travel.flightMs)}.`
+            : `Le cargo est parti : livraison dans ${formatWait(plan.travel.flightMs)}.`,
+      });
       setCargo({ metal: 0, food: 0 });
     }
   }
@@ -154,7 +169,9 @@ export default function ExpeditionPanel({ target }: { target: SystemPlanet }) {
     <div className="flex flex-col gap-2.5 rounded-xl border border-(--accent-border) bg-(--accent-bg) p-3">
       <strong className="text-[0.88rem] text-(--gray-900)">{title}</strong>
 
-      {ports.length > 1 && (
+      {departure?.fields}
+
+      {!departure && ports.length > 1 && (
         <label className="flex flex-col gap-1 text-[0.72rem] font-bold text-(--gray-700)">
           Départ
           <select
@@ -178,14 +195,18 @@ export default function ExpeditionPanel({ target }: { target: SystemPlanet }) {
           capacity={plan.capacity}
           onChange={(next) => {
             setCargo(next);
-            setLaunched(null);
+            setSent(null);
           }}
         />
       )}
 
       <dl className="m-0 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-[0.76rem]">
-        <dt className="text-(--gray-500)">Départ</dt>
-        <dd className="m-0 text-(--gray-900)">{plan.from.planet.name}</dd>
+        {!departure && (
+          <>
+            <dt className="text-(--gray-500)">Départ</dt>
+            <dd className="m-0 text-(--gray-900)">{plan.from.planet.name}</dd>
+          </>
+        )}
         <dt className="text-(--gray-500)">Distance</dt>
         <dd className="m-0 font-(--mono) text-(--gray-900)">
           {formatDistance(plan.travel)}

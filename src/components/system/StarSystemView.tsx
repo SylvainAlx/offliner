@@ -1,10 +1,13 @@
-import { useMemo, useState, type KeyboardEvent } from "react";
+import { useMemo, useRef, useState, type KeyboardEvent } from "react";
+import { flushSync } from "react-dom";
 import Card from "../ui/Card";
+import Tabs from "../ui/Tabs";
 import PlanetSprite from "../PlanetSprite";
 import { useUser } from "../../stores/userStore";
 import type { GalaxySystem, StarSystem, SystemPlanet } from "../../models/starSystem";
 import type { User } from "../../models/user";
 import ExpeditionPanel from "./ExpeditionPanel";
+import CargoPanel from "./CargoPanel";
 import ExpeditionsOverview from "./ExpeditionsOverview";
 import ExplorationPanel from "./ExplorationPanel";
 import StellarMap, { type SystemMarker } from "./StellarMap";
@@ -13,6 +16,9 @@ import {
   generatePlanetSprite,
 } from "../../utils/planetSprite";
 import { STAR_SPRITE_SIZE, generateStarSprite } from "../../utils/starSprite";
+import { DYSON_SPRITE_SIZE, DYSON_STAR_SIZE } from "../../utils/dysonSprite";
+import DysonSphere from "../DysonSphere";
+import DysonPanel from "./DysonPanel";
 import { createRandom, hashSeed } from "../../utils/planetSprite";
 
 const MAP_SIZE = 400;
@@ -20,6 +26,7 @@ const CENTER = MAP_SIZE / 2;
 const INNER_ORBIT = 70;
 const OUTER_ORBIT = 166;
 const STAR_SIZE = 72;
+const SPHERE_SIZE = (STAR_SIZE * DYSON_SPRITE_SIZE) / DYSON_STAR_SIZE;
 
 function orbitRadius(orbit: number, count: number): number {
   if (count <= 1) return INNER_ORBIT;
@@ -204,11 +211,14 @@ function SystemMap({
   system,
   seed,
   statuses,
+  sphereStage,
   selectedId,
   onSelect,
 }: {
   system: StarSystem;
   seed: string;
+  /** Stages of the Dyson sphere around this star; null when it has none. */
+  sphereStage: number | null;
   statuses: Record<string, PlanetStatus>;
   selectedId: string;
   onSelect: (id: string) => void;
@@ -274,6 +284,14 @@ function SystemMap({
           />
         ))}
       </svg>
+      {sphereStage !== null && (
+        <DysonSphere
+          stage={sphereStage}
+          x={CENTER - SPHERE_SIZE / 2}
+          y={CENTER - SPHERE_SIZE / 2}
+          size={SPHERE_SIZE}
+        />
+      )}
       {system.planets.map((planet) => (
         <MapPlanet
           key={planet.id}
@@ -293,11 +311,14 @@ function PlanetDetails({
   status,
   system,
   onOpenPlanet,
+  onSendCargo,
 }: {
   planet: SystemPlanet;
   status: PlanetStatus;
   system: GalaxySystem;
   onOpenPlanet: () => void;
+  /** Left out when no other planet can send this one a cargo. */
+  onSendCargo?: () => void;
 }) {
   const starName = system.star.name;
   const rows: Array<[string, React.ReactNode]> = [
@@ -379,7 +400,17 @@ function PlanetDetails({
           🪐 Gérer cette planète
         </button>
       )}
-      <ExpeditionPanel key={planet.id} target={planet} />
+      {onSendCargo && (
+        <button
+          type="button"
+          className="min-h-10 cursor-pointer rounded-[10px] border border-(--accent-border) bg-transparent px-3 text-[0.8rem] font-bold text-(--accent)"
+          onClick={onSendCargo}
+        >
+          📦 Envoyer un cargo ici
+        </button>
+      )}
+      {/* Colonizing is picking a planet: it is done from the map. */}
+      {!status.owner && <ExpeditionPanel key={planet.id} target={planet} />}
     </section>
   );
 }
@@ -389,9 +420,11 @@ function PlanetDetails({
 function SystemPanel({
   system,
   onOpenPlanet,
+  onSendCargo,
 }: {
   system: GalaxySystem;
   onOpenPlanet: (colonyId: string) => void;
+  onSendCargo: (planetId: string) => void;
 }) {
   const user = useUser((state) => state.user);
   const seed = `${user.homeColony.planet.seed}:${system.id}`;
@@ -407,6 +440,7 @@ function SystemPanel({
   );
   const selected =
     system.planets.find((item) => item.id === selectedId) ?? system.planets[0];
+  const colonyThere = user.getColonyAt(selected.id);
 
   return (
     <section className="flex w-full flex-col gap-3" aria-label={`Système ${system.star.name}`}>
@@ -421,6 +455,7 @@ function SystemPanel({
         system={system}
         seed={seed}
         statuses={statuses}
+        sphereStage={system.isHome && user.dysonMetal > 0 ? user.dyson.stage : null}
         selectedId={selected.id}
         onSelect={setSelectedId}
       />
@@ -457,9 +492,13 @@ function SystemPanel({
         status={statuses[selected.id]}
         system={system}
         onOpenPlanet={() => {
-          const colony = user.getColonyAt(selected.id);
-          if (colony) onOpenPlanet(colony.id);
+          if (colonyThere) onOpenPlanet(colonyThere.id);
         }}
+        onSendCargo={
+          colonyThere && user.canReceiveCargo(colonyThere.id)
+            ? () => onSendCargo(selected.id)
+            : undefined
+        }
       />
     </section>
   );
@@ -485,12 +524,17 @@ function LockedSystem({ system, levelToReach }: { system: GalaxySystem; levelToR
   );
 }
 
+type SystemTab = "map" | "flights" | "dyson";
+
 export default function StarSystemView({
   onOpenPlanet,
 }: {
   onOpenPlanet: (colonyId: string) => void;
 }) {
   const user = useUser((state) => state.user);
+  const [tab, setTab] = useState<SystemTab>("map");
+  const [cargoTargetId, setCargoTargetId] = useState<string | null>(null);
+  const cargoRef = useRef<HTMLDivElement>(null);
   const { systems } = user.galaxy;
   const markers: Record<string, SystemMarker> = Object.fromEntries(
     systems.map((system) => [
@@ -508,31 +552,75 @@ export default function StarSystemView({
   const selected = systems.find((system) => system.id === systemId) ?? systems[0];
   const openNeighbors = systems.filter((system) => !system.isHome && markers[system.id].isOpen).length;
 
+  /** From a planet's sheet: the cargo form, already aimed at it. */
+  function sendCargoTo(planetId: string) {
+    // Rendered at once, so that the form is there to scroll to.
+    flushSync(() => {
+      setCargoTargetId(planetId);
+      setTab("flights");
+    });
+    cargoRef.current?.scrollIntoView({ block: "center" });
+  }
+
   return (
     <Card
-      ariaLabel="Carte stellaire"
-      title="Carte stellaire"
+      ariaLabel="Système"
+      title="Système"
       subtitle={`Votre système et ses ${systems.length - 1} voisins${
         openNeighbors > 0 ? ` (${openNeighbors} à portée)` : ""
-      }. Touchez un système, puis une planète pour la coloniser ou y envoyer un cargo.`}
+      }.`}
     >
-      <StellarMap
-        systems={systems}
-        markers={markers}
-        seed={user.homeColony.planet.seed}
-        selectedId={selected.id}
-        onSelect={setSystemId}
+      <Tabs<SystemTab>
+        items={[
+          { id: "map", label: "🗺️ Carte" },
+          { id: "flights", label: "🚀 Vols", count: user.expeditions.length },
+          { id: "dyson", label: "🔆 Dyson" },
+        ]}
+        active={tab}
+        onChange={setTab}
       />
 
-      {markers[selected.id].isOpen ? (
-        <SystemPanel key={selected.id} system={selected} onOpenPlanet={onOpenPlanet} />
-      ) : (
-        <LockedSystem system={selected} levelToReach={markers[selected.id].levelToReach} />
+      {/* The map and the flights are hidden rather than removed: they keep the
+          planet picked and the cargo being prepared. */}
+      <div className="flex w-full flex-col gap-6" role="tabpanel" hidden={tab !== "map"}>
+        <p className="m-0 text-center text-[0.78rem] leading-snug text-(--gray-600)">
+          Touchez un système, puis une planète pour la coloniser.
+        </p>
+
+        <StellarMap
+          systems={systems}
+          markers={markers}
+          seed={user.homeColony.planet.seed}
+          selectedId={selected.id}
+          onSelect={setSystemId}
+        />
+
+        {markers[selected.id].isOpen ? (
+          <SystemPanel
+            key={selected.id}
+            system={selected}
+            onOpenPlanet={onOpenPlanet}
+            onSendCargo={sendCargoTo}
+          />
+        ) : (
+          <LockedSystem system={selected} levelToReach={markers[selected.id].levelToReach} />
+        )}
+      </div>
+
+      <div className="flex w-full flex-col gap-6" role="tabpanel" hidden={tab !== "flights"}>
+        <ExpeditionsOverview />
+        <div ref={cargoRef}>
+          <CargoPanel targetId={cargoTargetId} onTargetChange={setCargoTargetId} />
+        </div>
+        <ExplorationPanel />
+      </div>
+
+      {tab === "dyson" && (
+        <div className="w-full" role="tabpanel">
+          {/* The form starts again from the planet shown in the header. */}
+          <DysonPanel key={user.activeColonyId} />
+        </div>
       )}
-
-      <ExplorationPanel />
-
-      <ExpeditionsOverview />
     </Card>
   );
 }
