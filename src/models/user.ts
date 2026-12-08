@@ -606,6 +606,13 @@ export class User {
     return this.colonies.find((colony) => colony.systemPlanetId === targetId);
   }
 
+  /** Whether a colony can be sent a cargo: another one has a spaceport. */
+  canReceiveCargo(colonyId: string): boolean {
+    return this.colonies.some(
+      (colony) => colony.id !== colonyId && colony.planet.levels.spaceport > 0,
+    );
+  }
+
   /** Colonies besides the starting planet, those on their way included. */
   get colonyCount(): number {
     const onTheWay = this.expeditions.filter((item) => item.kind === "colonization").length;

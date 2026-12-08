@@ -491,12 +491,12 @@ export default function Help() {
             <li className={bullet}>
               <strong>Carte</strong> : les systèmes et leurs planètes, avec leur
               distance, leur température et leurs cases. C&apos;est depuis la fiche
-              d&apos;une planète que partent colons et cargos.
+              d&apos;une planète libre que partent les colons.
             </li>
             <li className={bullet}>
-              <strong>Vols</strong> : l&apos;exploration de l&apos;inconnu, les
-              vaisseaux en route (leur nombre s&apos;affiche sur le volet) et les
-              derniers rapports.
+              <strong>Vols</strong> : les vaisseaux en route (leur nombre
+              s&apos;affiche sur le volet), les derniers rapports, l&apos;envoi d&apos;un
+              cargo et l&apos;exploration de l&apos;inconnu.
             </li>
             <li className={bullet}>
               <strong>Dyson</strong> : le chantier de la sphère.
@@ -532,7 +532,8 @@ export default function Help() {
               <strong>Cargo</strong> : transporte du métal et de
               l&apos;alimentation vers une de vos planètes, jusqu&apos;à{" "}
               {format(CARGO_CAPACITY_PER_LEVEL)} unités par niveau de spatioport,
-              pour {CARGO_FUEL_PER_AU} ⬡ par UA.
+              pour {CARGO_FUEL_PER_AU} ⬡ par UA. Il se prépare dans le volet Vols,
+              ou avec « Envoyer un cargo ici » sur la fiche de la destination.
             </li>
             <li className={bullet}>
               Le vol dure {FLIGHT_MS_PER_AU / 3600000} h par UA (

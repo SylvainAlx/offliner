@@ -924,12 +924,17 @@ describe("expeditions", () => {
     const home = user.homeColony;
     home.planet.levels.spaceport = 1;
     expect(user.planExpedition("cargo", home.id, near.id, { metal: 100, food: 0 })!.blocker).toBe("notOwned");
+    // Alone, the starting planet has nobody to receive a cargo from.
+    expect(user.canReceiveCargo(home.id)).toBe(false);
 
     user.launchExpedition("colonization", home.id, near.id, T0);
     user.realTimeSettledAt = T0;
     user.advance(T0 + 10 * HOUR, 0);
     const colony = user.getColonyAt(near.id)!;
     const now = T0 + 10 * HOUR;
+    // Only the starting planet has a spaceport: it sends, the colony receives.
+    expect(user.canReceiveCargo(colony.id)).toBe(true);
+    expect(user.canReceiveCargo(home.id)).toBe(false);
 
     expect(user.planExpedition("cargo", home.id, near.id)!.blocker).toBe("emptyCargo");
     expect(user.planExpedition("cargo", home.id, near.id, { metal: 1500, food: 501 })!.blocker).toBe("capacity");
