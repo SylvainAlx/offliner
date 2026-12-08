@@ -68,6 +68,8 @@ Les règles chiffrées sont regroupées dans `src/models/buildings.ts` et
   le type de planète ;
 - habitants qui marchent sur la surface, de un à six selon la population ; on
   touche le chef ou un habitant célèbre pour savoir qui c’est ;
+- bâtiments animés, au ralenti quand l’énergie ou le personnel manquent, et
+  fusée absente du spatioport pendant une expédition ;
 - expéditions de colonisation et de cargo depuis le spatioport, avec portée,
   temps de vol en temps réel et sélecteur de planète ;
 - explorations de l’inconnu : un vaisseau à la fois, qui rapporte du métal, de

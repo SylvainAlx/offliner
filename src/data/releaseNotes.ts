@@ -15,6 +15,17 @@ import type { ReleaseNote } from "../models/release";
  */
 export const RELEASE_NOTES: readonly ReleaseNote[] = [
   {
+    version: "1.4.0",
+    date: "2026-12-08",
+    title: "La planète prend vie",
+    changes: [
+      "Vos habitants marchent désormais sur la surface, de un à six selon la population. Touchez le chef ou un habitant célèbre pour savoir qui c'est.",
+      "Les bâtiments s'animent : lampe et wagonnet à la mine, cœur et fumée du réacteur, voyants du laboratoire et du radar. Tout ralentit quand la planète manque d'énergie ou de personnel.",
+      "La fusée du spatioport quitte son pas de tir tant qu'une expédition partie de la planète est en cours, puis revient s'y poser.",
+      "Ces animations sont coupées si votre appareil demande moins de mouvement.",
+    ],
+  },
+  {
     version: "1.3.0",
     date: "2026-12-06",
     title: "Le radar guide les explorations",

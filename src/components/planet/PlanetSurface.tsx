@@ -1,4 +1,5 @@
-import { useCallback, useMemo, useState, type KeyboardEvent } from "react";
+import { useCallback, useMemo, useState, type CSSProperties, type KeyboardEvent } from "react";
+import { useShipPad, type ShipPad } from "../../hooks/useShipPad";
 import { usePlanet, type BuildingTileData } from "../../hooks/usePlanet";
 import { describeRequirement, type BuildingType } from "../../models/buildings";
 import { generateBuildingSprite } from "../../utils/buildingSprite";
@@ -14,9 +15,11 @@ import {
   generateSurfaceGround,
   getBuildingAnchor,
 } from "../../utils/surfaceScene";
+import { getBuildingPace, type BuildingPace } from "../../utils/surfaceEffects";
 import { getSurfaceWalkers } from "../../utils/surfaceWalkers";
 import { useUser } from "../../stores/userStore";
 import BuildingDetailModal from "./BuildingDetailModal";
+import BuildingParts from "./BuildingParts";
 import PixelRuns from "./PixelRuns";
 import SurfaceWalkers from "./SurfaceWalkers";
 
@@ -34,18 +37,25 @@ function SurfaceBuilding({
   tile,
   kind,
   remainingMs,
+  pace,
+  pad,
   onOpen,
 }: {
   tile: BuildingTileData;
   kind: PlanetKind;
   remainingMs: number | null;
+  pace: BuildingPace;
+  pad: ShipPad;
   onOpen: () => void;
 }) {
   // A building not built yet shows what its first level will look like.
   const shownLevel = Math.max(1, tile.level);
+  const isSpaceport = tile.type === "spaceport";
+  // Only a standing building moves; a ship can leave even when nobody works.
+  const animated = tile.level > 0 && (isSpaceport || pace !== "stopped");
   const sprite = useMemo(
-    () => generateBuildingSprite(tile.type, shownLevel, kind, { withGround: false }),
-    [tile.type, shownLevel, kind],
+    () => generateBuildingSprite(tile.type, shownLevel, kind, { withGround: false, animated }),
+    [tile.type, shownLevel, kind, animated],
   );
   const anchor = getBuildingAnchor(tile.type);
   const left = anchor.x - BUILDING_WIDTH / 2;
@@ -65,7 +75,7 @@ function SurfaceBuilding({
     <g
       role="button"
       tabIndex={0}
-      aria-label={describeTile(tile)}
+      aria-label={`${describeTile(tile)}${isSpaceport && animated && pad.isAway ? ", vaisseau en vol" : ""}`}
       className="group cursor-pointer outline-none"
       onClick={onOpen}
       onKeyDown={handleKeyDown}
@@ -90,6 +100,12 @@ function SurfaceBuilding({
         opacity={isLocked ? 0.25 : isPreview ? 0.45 : tile.isUnderConstruction ? 0.8 : 1}
       >
         <PixelRuns runs={sprite.runs} />
+        {sprite.parts && (
+          // A planet short of energy or staff runs slower.
+          <g style={{ "--fx-slowness": pace === "slow" ? 2.5 : 1 } as CSSProperties}>
+            <BuildingParts parts={sprite.parts} pad={pad} />
+          </g>
+        )}
       </g>
 
       {tile.isUnderConstruction && (
@@ -164,6 +180,8 @@ export default function PlanetSurface() {
   const construction = planet.construction;
   const user = useUser((state) => state.user);
   const colony = user.activeColony;
+  const pad = useShipPad(colony.id);
+  const economy = colony.economy;
   const walkers = getSurfaceWalkers(
     { id: colony.id, population: colony.population, planetSeed: seed },
     user.notables,
@@ -221,6 +239,8 @@ export default function PlanetSurface() {
               remainingMs={
                 construction?.type === tile.type ? Math.max(0, construction.endsAt - now) : null
               }
+              pace={getBuildingPace(tile.type, economy)}
+              pad={pad}
               onOpen={() => setDetail(tile.type)}
             />
           ))}
