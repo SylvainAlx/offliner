@@ -113,6 +113,18 @@ export const MAX_NAME_LENGTH = 40;
 export const MAX_DESCRIPTION_LENGTH = 200;
 export const MAX_BACKUP_FILE_BYTES = 5 * 1024 * 1024;
 
+// --- Dyson sphere ------------------------------------------------------------
+
+/** Built with metal around the star of the starting planet, stage by stage. */
+export const DYSON_STAGES = 10;
+/** Metal of the first stage; each next one costs DYSON_COST_FACTOR times more. */
+export const DYSON_BASE_COST = 20000;
+export const DYSON_COST_FACTOR = 1.5;
+/** Energy each stage adds to what the planets of that system produce. */
+export const DYSON_ENERGY_PER_STAGE = 0.1;
+/** The spaceport level that opens the building site. */
+export const DYSON_SPACEPORT_LEVEL = 5;
+
 // --- Score ---------------------------------------------------------------------
 
 /** Resources spent for one point, as in OGame. */

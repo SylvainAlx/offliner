@@ -21,6 +21,9 @@ import {
 } from "../models/buildings";
 import {
   CARGO_CAPACITY_PER_LEVEL,
+  DYSON_ENERGY_PER_STAGE,
+  DYSON_SPACEPORT_LEVEL,
+  DYSON_STAGES,
   CARGO_FUEL_PER_AU,
   COLONISTS_PER_SHIP,
   COLONIZATION_COST,
@@ -55,6 +58,7 @@ import {
   ACHIEVEMENT_TIER_LABELS,
   type AchievementTier,
 } from "../models/achievement";
+import { DYSON_TOTAL_COST, getDysonStageCost } from "../models/dyson";
 import Card from "./ui/Card";
 
 const text = "m-0 text-[0.86rem] leading-normal text-(--gray-600)";
@@ -281,6 +285,31 @@ export default function Help() {
           </p>
         </HelpSection>
 
+        <HelpSection icon="☀️" title="Sphère de Dyson">
+          <ul className={list}>
+            <li className={bullet}>
+              Un chantier pour tout l&apos;empire, autour de l&apos;étoile de votre
+              planète d&apos;origine, ouvert par un spatioport de niveau{" "}
+              {DYSON_SPACEPORT_LEVEL}. Il ne demande que du métal.
+            </li>
+            <li className={bullet}>
+              Versez-y le métal de la planète affichée, depuis son écran. Un
+              versement est définitif.
+            </li>
+            <li className={bullet}>
+              {DYSON_STAGES} paliers : le premier coûte{" "}
+              {format(getDysonStageCost(1))} métal, chaque suivant de plus en
+              plus, {format(DYSON_TOTAL_COST)} en tout.
+            </li>
+            <li className={bullet}>
+              Chaque palier ajoute {Math.round(DYSON_ENERGY_PER_STAGE * 100)} %
+              à l&apos;énergie produite par les planètes de ce système. Celles des
+              systèmes voisins ont une autre étoile : elles n&apos;en reçoivent
+              pas.
+            </li>
+          </ul>
+        </HelpSection>
+
         <HelpSection icon="🎖️" title="Succès et récompenses">
           <ul className={list}>
             <li className={bullet}>
@@ -309,8 +338,8 @@ export default function Help() {
           <ul className={list}>
             <li className={bullet}>
               1 point pour 1000 ressources investies dans votre empire :
-              chaque niveau de bâtiment construit, sur toutes vos planètes, et
-              chaque colonie fondée.
+              chaque niveau de bâtiment construit, sur toutes vos planètes,
+              chaque colonie fondée et le métal versé à la sphère de Dyson.
             </li>
             <li className={bullet}>
               L&apos;Offlinium, plus rare, compte double : 1000 ⬡ valent 2

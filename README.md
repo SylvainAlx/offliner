@@ -70,6 +70,9 @@ Les règles chiffrées sont regroupées dans `src/models/buildings.ts` et
   touche le chef ou un habitant célèbre pour savoir qui c’est ;
 - bâtiments animés, au ralenti quand l’énergie ou le personnel manquent, et
   fusée absente du spatioport pendant une expédition ;
+- sphère de Dyson : un chantier d’empire payé en métal, en dix paliers, qui
+  ajoute 10 % d’énergie par palier aux planètes du système d’origine et se voit
+  autour de leur étoile ;
 - expéditions de colonisation et de cargo depuis le spatioport, avec portée,
   temps de vol en temps réel et sélecteur de planète ;
 - explorations de l’inconnu : un vaisseau à la fois, qui rapporte du métal, de

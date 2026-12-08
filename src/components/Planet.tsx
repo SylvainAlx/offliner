@@ -7,6 +7,7 @@ import PlanetSprite from "./PlanetSprite";
 import ConstructionInProgress from "./planet/ConstructionInProgress";
 import BuildingGrid from "./planet/BuildingGrid";
 import PlanetBalance from "./planet/PlanetBalance";
+import DysonPanel from "./planet/DysonPanel";
 import OffliniumExchange from "./planet/OffliniumExchange";
 import PopulationPanel from "./planet/PopulationPanel";
 import PlanetLeader from "./planet/PlanetLeader";
@@ -56,6 +57,7 @@ export default function Planet({ onOpenInhabitants }: { onOpenInhabitants: () =>
       <PopulationPanel />
       <PlanetBalance />
       <OffliniumExchange />
+      <DysonPanel />
       <PlanetIdentity />
     </Card>
   );

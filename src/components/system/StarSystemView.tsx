@@ -13,6 +13,8 @@ import {
   generatePlanetSprite,
 } from "../../utils/planetSprite";
 import { STAR_SPRITE_SIZE, generateStarSprite } from "../../utils/starSprite";
+import { DYSON_SPRITE_SIZE, DYSON_STAR_SIZE } from "../../utils/dysonSprite";
+import DysonSphere from "../DysonSphere";
 import { createRandom, hashSeed } from "../../utils/planetSprite";
 
 const MAP_SIZE = 400;
@@ -20,6 +22,7 @@ const CENTER = MAP_SIZE / 2;
 const INNER_ORBIT = 70;
 const OUTER_ORBIT = 166;
 const STAR_SIZE = 72;
+const SPHERE_SIZE = (STAR_SIZE * DYSON_SPRITE_SIZE) / DYSON_STAR_SIZE;
 
 function orbitRadius(orbit: number, count: number): number {
   if (count <= 1) return INNER_ORBIT;
@@ -204,11 +207,14 @@ function SystemMap({
   system,
   seed,
   statuses,
+  sphereStage,
   selectedId,
   onSelect,
 }: {
   system: StarSystem;
   seed: string;
+  /** Stages of the Dyson sphere around this star; null when it has none. */
+  sphereStage: number | null;
   statuses: Record<string, PlanetStatus>;
   selectedId: string;
   onSelect: (id: string) => void;
@@ -274,6 +280,14 @@ function SystemMap({
           />
         ))}
       </svg>
+      {sphereStage !== null && (
+        <DysonSphere
+          stage={sphereStage}
+          x={CENTER - SPHERE_SIZE / 2}
+          y={CENTER - SPHERE_SIZE / 2}
+          size={SPHERE_SIZE}
+        />
+      )}
       {system.planets.map((planet) => (
         <MapPlanet
           key={planet.id}
@@ -421,6 +435,7 @@ function SystemPanel({
         system={system}
         seed={seed}
         statuses={statuses}
+        sphereStage={system.isHome && user.dysonMetal > 0 ? user.dyson.stage : null}
         selectedId={selected.id}
         onSelect={setSelectedId}
       />

@@ -6,6 +6,7 @@ import { generateBuildingSprite } from "../../utils/buildingSprite";
 import { formatCountdown } from "../../utils/format";
 import type { PlanetKind } from "../../utils/planetSprite";
 import { generateStarSprite, STAR_SPRITE_SIZE } from "../../utils/starSprite";
+import { DYSON_SPRITE_SIZE, DYSON_STAR_SIZE } from "../../utils/dysonSprite";
 import {
   BUILDING_HEIGHT,
   BUILDING_WIDTH,
@@ -22,6 +23,10 @@ import BuildingDetailModal from "./BuildingDetailModal";
 import BuildingParts from "./BuildingParts";
 import PixelRuns from "./PixelRuns";
 import SurfaceWalkers from "./SurfaceWalkers";
+import DysonSphere from "../DysonSphere";
+
+/** Middle of the star in the sky of the scene. */
+const SKY_STAR = { x: 118, y: 13 };
 
 function describeTile(tile: BuildingTileData): string {
   const name = tile.definition.label;
@@ -217,17 +222,25 @@ export default function PlanetSurface() {
           {stars.map((dot, index) => (
             <rect key={index} x={dot.x} y={dot.y} width={0.8} height={0.8} fill="#ffffff" opacity={dot.opacity} />
           ))}
-          <circle cx={118} cy={13} r={12} fill="url(#surface-star-glow)" />
+          <circle cx={SKY_STAR.x} cy={SKY_STAR.y} r={14} fill="url(#surface-star-glow)" />
           <svg
-            x={112}
-            y={7}
-            width={12}
-            height={12}
+            x={SKY_STAR.x - DYSON_STAR_SIZE / 2}
+            y={SKY_STAR.y - DYSON_STAR_SIZE / 2}
+            width={DYSON_STAR_SIZE}
+            height={DYSON_STAR_SIZE}
             viewBox={`0 0 ${STAR_SPRITE_SIZE} ${STAR_SPRITE_SIZE}`}
             aria-hidden="true"
           >
             <PixelRuns runs={starRuns} />
           </svg>
+          {user.dysonMetal > 0 && user.isInHomeSystem(colony) && (
+            <DysonSphere
+              stage={user.dyson.stage}
+              x={SKY_STAR.x - DYSON_SPRITE_SIZE / 2}
+              y={SKY_STAR.y - DYSON_SPRITE_SIZE / 2}
+              size={DYSON_SPRITE_SIZE}
+            />
+          )}
           <g aria-hidden="true">
             <PixelRuns runs={ground} />
           </g>

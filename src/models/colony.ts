@@ -46,6 +46,7 @@ export interface ColonyOptions {
   resources?: ColonyResources;
   population?: number;
   specialists?: SpecialistCounts;
+  energyBoost?: number;
 }
 
 /**
@@ -64,9 +65,11 @@ export class Colony {
   population: number;
   /**
    * The notable inhabitants' specialties on this planet. Not saved: the
-   * player's User works them out from the notables (User.syncSpecialists).
+   * player's User works them out from the notables (User.syncColonyBonuses).
    */
   specialists: SpecialistCounts;
+  /** What the Dyson sphere multiplies the energy by. Not saved either. */
+  energyBoost: number;
 
   constructor(options: ColonyOptions) {
     this.id = options.id ?? crypto.randomUUID();
@@ -76,10 +79,11 @@ export class Colony {
     this.resources = { metal: 0, food: 0, ...options.resources };
     this.population = options.population ?? 0;
     this.specialists = { ...emptySpecialists(), ...options.specialists };
+    this.energyBoost = options.energyBoost ?? 1;
   }
 
   get economy(): Economy {
-    return computeEconomy(this.planet.levels, this.population, this.specialists);
+    return computeEconomy(this.planet.levels, this.population, this.specialists, this.energyBoost);
   }
 
   /** Real time to build a level here: engineers speed the site up. */
@@ -100,9 +104,9 @@ export class Colony {
     const levels = { ...this.planet.levels, [type]: Math.max(0, this.planet.levels[type] - 1) };
     const population = Math.min(
       this.population,
-      computeEconomy(levels, this.population, this.specialists).populationMax,
+      computeEconomy(levels, this.population, this.specialists, this.energyBoost).populationMax,
     );
-    const after = computeEconomy(levels, population, this.specialists);
+    const after = computeEconomy(levels, population, this.specialists, this.energyBoost);
     const slowsDown = after.productionFactor < before.productionFactor - 1e-9;
     const exceeded =
       after.storageCapacity.metal < before.storageCapacity.metal &&
@@ -129,6 +133,7 @@ export class Colony {
       resources: { ...this.resources },
       population: this.population,
       specialists: { ...this.specialists },
+      energyBoost: this.energyBoost,
     });
   }
 

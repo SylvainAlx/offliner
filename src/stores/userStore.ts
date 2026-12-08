@@ -23,6 +23,8 @@ export interface UserStore {
   setActiveColony: (id: string) => boolean;
   /** Exchanges Offlinium for metal or food on the planet shown; returns the units received. */
   exchangeOfflinium: (resource: ExchangeResource, offlinium: number) => number;
+  /** Gives metal of the planet shown to the Dyson sphere; returns the metal given. */
+  contributeToDyson: (metal: number) => number;
   /** Sends a radar signal, signed by the planet's leader; returns it with its code, or null. */
   emitSignal: (colonyId: string, message: string) => SentSignal | null;
   /** Decodes a code captured by the radar and keeps a new signal. */
@@ -171,6 +173,15 @@ export const useUser = create<UserStore>((set, get) => {
         return received > 0;
       });
       return received;
+    },
+
+    contributeToDyson: (metal) => {
+      let given = 0;
+      update((user) => {
+        given = user.contributeToDyson(metal);
+        return given > 0;
+      });
+      return given;
     },
 
     emitSignal: (colonyId, message) => {

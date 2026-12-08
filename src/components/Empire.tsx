@@ -1,6 +1,7 @@
 import { BUILDINGS } from "../models/buildings";
 import { getEmpireOverview, type EmpireConstruction } from "../models/empire";
 import { formatCountdown } from "../utils/format";
+import { DYSON_ENERGY_PER_STAGE, DYSON_STAGES } from "../utils/constants";
 import {
   ENERGY_ICON,
   POPULATION_ICON,
@@ -132,6 +133,14 @@ export default function Empire({
             label="Population"
             value={`${formatAmount(totals.population)} / ${formatAmount(totals.populationMax)}`}
           />
+          {user.dysonMetal > 0 && (
+            <Stat
+              icon="☀️"
+              label="Sphère de Dyson"
+              value={`Palier ${user.dyson.stage} / ${DYSON_STAGES}`}
+              detail={`+${Math.round(DYSON_ENERGY_PER_STAGE * 100 * user.dyson.stage)} % d'énergie dans le système d'origine`}
+            />
+          )}
         </div>
       </section>
 
