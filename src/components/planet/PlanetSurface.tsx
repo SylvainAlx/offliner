@@ -8,31 +8,17 @@ import { generateStarSprite, STAR_SPRITE_SIZE } from "../../utils/starSprite";
 import {
   BUILDING_HEIGHT,
   BUILDING_WIDTH,
-  SCENE_HEIGHT,
   SCENE_WIDTH,
+  SURFACE_SCENE_HEIGHT,
   generateSkyStars,
   generateSurfaceGround,
   getBuildingAnchor,
 } from "../../utils/surfaceScene";
+import { getSurfaceWalkers } from "../../utils/surfaceWalkers";
 import { useUser } from "../../stores/userStore";
 import BuildingDetailModal from "./BuildingDetailModal";
-
-function Runs({ runs }: { runs: Array<{ x: number; y: number; width: number; color: string }> }) {
-  return (
-    <>
-      {runs.map((run) => (
-        <rect
-          key={`${run.x}-${run.y}`}
-          x={run.x}
-          y={run.y}
-          width={run.width}
-          height="1"
-          fill={run.color}
-        />
-      ))}
-    </>
-  );
-}
+import PixelRuns from "./PixelRuns";
+import SurfaceWalkers from "./SurfaceWalkers";
 
 function describeTile(tile: BuildingTileData): string {
   const name = tile.definition.label;
@@ -103,7 +89,7 @@ function SurfaceBuilding({
         filter={isPreview ? "url(#surface-unbuilt)" : undefined}
         opacity={isLocked ? 0.25 : isPreview ? 0.45 : tile.isUnderConstruction ? 0.8 : 1}
       >
-        <Runs runs={sprite.runs} />
+        <PixelRuns runs={sprite.runs} />
       </g>
 
       {tile.isUnderConstruction && (
@@ -160,14 +146,30 @@ export default function PlanetSurface() {
   const now = useUser((state) => state.user.realTimeSettledAt);
   const [detail, setDetail] = useState<BuildingType | null>(null);
   const closeDetail = useCallback(() => setDetail(null), []);
+  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const toggleSelected = useCallback(
+    (id: string) => setSelectedId((current) => (current === id ? null : id)),
+    [],
+  );
 
   const { seed, name } = planet;
-  const ground = useMemo(() => generateSurfaceGround(planetKind, seed), [planetKind, seed]);
+  const ground = useMemo(
+    () => generateSurfaceGround(planetKind, seed, SURFACE_SCENE_HEIGHT),
+    [planetKind, seed],
+  );
   const stars = useMemo(() => generateSkyStars(seed), [seed]);
   // The star of the system the planet belongs to (the map is kept between ticks).
   const star = useUser((state) => state.user.getColonySystem(state.user.activeColony).star);
   const starRuns = useMemo(() => generateStarSprite(star), [star]);
   const construction = planet.construction;
+  const user = useUser((state) => state.user);
+  const colony = user.activeColony;
+  const walkers = getSurfaceWalkers(
+    { id: colony.id, population: colony.population, planetSeed: seed },
+    user.notables,
+  );
+  // Nobody is shown once they left the scene (another colony, for instance).
+  const selected = walkers.find((walker) => walker.id === selectedId)?.notable;
 
   // The back row is drawn first, so that the front row stands in front of it.
   const ordered = [...buildings].sort(
@@ -176,10 +178,10 @@ export default function PlanetSurface() {
 
   return (
     <>
-      <div className="w-full overflow-hidden rounded-2xl bg-[linear-gradient(180deg,#070b16_0%,#1b2a48_100%)] shadow-inner">
+      <div className="relative w-full overflow-hidden rounded-2xl bg-[linear-gradient(180deg,#070b16_0%,#1b2a48_100%)] shadow-inner">
         <svg
           className="mx-auto block max-h-[420px] w-full overflow-visible [image-rendering:pixelated]"
-          viewBox={`0 0 ${SCENE_WIDTH} ${SCENE_HEIGHT}`}
+          viewBox={`0 0 ${SCENE_WIDTH} ${SURFACE_SCENE_HEIGHT}`}
           preserveAspectRatio="xMidYMax meet"
           shapeRendering="crispEdges"
           role="group"
@@ -206,10 +208,10 @@ export default function PlanetSurface() {
             viewBox={`0 0 ${STAR_SPRITE_SIZE} ${STAR_SPRITE_SIZE}`}
             aria-hidden="true"
           >
-            <Runs runs={starRuns} />
+            <PixelRuns runs={starRuns} />
           </svg>
           <g aria-hidden="true">
-            <Runs runs={ground} />
+            <PixelRuns runs={ground} />
           </g>
           {ordered.map((tile) => (
             <SurfaceBuilding
@@ -222,10 +224,24 @@ export default function PlanetSurface() {
               onOpen={() => setDetail(tile.type)}
             />
           ))}
+          <SurfaceWalkers walkers={walkers} selectedId={selectedId} onSelect={toggleSelected} />
         </svg>
+        {/* In HTML over the sky: readable and never cut by the edges. */}
+        <div className="pointer-events-none absolute inset-x-2 top-2 flex justify-center" aria-live="polite">
+          {selected && (
+            <button
+              type="button"
+              className="pointer-events-auto max-w-full cursor-pointer rounded-full border border-white/20 bg-black/70 px-3 py-1 text-[0.75rem] wrap-anywhere text-[#ffffff]"
+              onClick={() => setSelectedId(null)}
+              title="Fermer"
+            >
+              <strong>{selected.name}</strong> · {selected.title}
+            </button>
+          )}
+        </div>
       </div>
       <p className="m-0 text-center text-[0.72rem] text-(--gray-500)">
-        Touchez un bâtiment pour le construire ou l&apos;améliorer.{" "}
+        Touchez un bâtiment pour le construire ou l&apos;améliorer, un habitant célèbre pour savoir qui c&apos;est.{" "}
         <span aria-hidden="true">⬆</span> = amélioration possible ·{" "}
         <span aria-hidden="true">🔒</span>
         <span className="sr-only">cadenas</span> = prérequis manquants.

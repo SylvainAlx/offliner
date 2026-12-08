@@ -247,6 +247,48 @@ code {
   }
 }
 
+/*
+ * The inhabitants of the surface view (SurfaceWalkers.tsx): they pace in steps
+ * of one scene pixel, which also spares the phone's battery.
+ */
+@keyframes walker-pace {
+  from {
+    transform: translate(var(--from-x), var(--from-y));
+  }
+  to {
+    transform: translate(var(--to-x), var(--to-y));
+  }
+}
+
+@keyframes walker-hop {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-1px);
+  }
+}
+
+.walker {
+  transform: translate(var(--rest-x), var(--rest-y));
+  animation-name: walker-pace;
+  animation-timing-function: steps(16);
+  animation-iteration-count: infinite;
+  animation-direction: alternate;
+}
+
+.walker-hop {
+  animation: walker-hop 0.7s steps(1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .walker,
+  .walker-hop {
+    animation: none;
+  }
+}
+
 @keyframes planet-float {
   0%,
   100% {

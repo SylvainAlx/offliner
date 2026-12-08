@@ -66,6 +66,8 @@ Les règles chiffrées sont regroupées dans `src/models/buildings.ts` et
 - planète et bâtiments en pixel art générés en code : la planète dépend d’une
   graine aléatoire, et les bâtiments changent d’apparence avec leur niveau et
   le type de planète ;
+- habitants qui marchent sur la surface, de un à six selon la population ; on
+  touche le chef ou un habitant célèbre pour savoir qui c’est ;
 - expéditions de colonisation et de cargo depuis le spatioport, avec portée,
   temps de vol en temps réel et sélecteur de planète ;
 - explorations de l’inconnu : un vaisseau à la fois, qui rapporte du métal, de

@@ -61,6 +61,11 @@ function randomInt(random: () => number, min: number, max: number): number {
   return Math.floor(random() * (max - min + 1)) + min;
 }
 
+/** The colors of a companion: the first draw of its sprite. */
+export function getCompanionPalette(id: string): SpritePalette {
+  return PALETTES[randomInt(createRandom(hashId(id)), 0, PALETTES.length - 1)];
+}
+
 /** Creates a stable, varied 16x16 pixel monster from the companion id. */
 export function generateCompanionSprite(id: string): CompanionSprite {
   const random = createRandom(hashId(id));
