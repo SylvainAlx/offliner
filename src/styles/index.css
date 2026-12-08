@@ -51,14 +51,16 @@
   --shadow:
     rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
 
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
+  --sans: system-ui, "Segoe UI", Roboto, sans-serif;
+  --heading: system-ui, "Segoe UI", Roboto, sans-serif;
   --mono: ui-monospace, Consolas, monospace;
   --display: "Courier New", Courier, monospace;
 
   font: 18px/145% var(--sans);
   letter-spacing: 0.18px;
   color-scheme: light;
+  /* Inherited: the page, the dialogs and the menu. Phones may ignore it. */
+  scrollbar-color: var(--accent-solid) transparent;
   color: var(--text);
   background: var(--page-bg);
   font-synthesis: none;
@@ -163,7 +165,6 @@
 * {
   box-sizing: border-box;
 }
-
 
 body {
   margin: 0;
@@ -326,7 +327,8 @@ code {
 }
 
 .fx-cart {
-  animation: fx-cart calc(3s * var(--fx-slowness, 1)) steps(6) infinite alternate;
+  animation: fx-cart calc(3s * var(--fx-slowness, 1)) steps(6) infinite
+    alternate;
 }
 
 .fx-glow {

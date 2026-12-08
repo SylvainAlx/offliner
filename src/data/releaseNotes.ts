@@ -17,15 +17,11 @@ export const RELEASE_NOTES: readonly ReleaseNote[] = [
   {
     version: "1.4.0",
     date: "2026-12-08",
-    title: "La planète prend vie, l'étoile se couvre",
+    title: "L'étoile se couvre, la planète prend vie",
     changes: [
-      "Vos habitants marchent désormais sur la surface, de un à six selon la population. Touchez le chef ou un habitant célèbre pour savoir qui c'est.",
-      "Les bâtiments s'animent : lampe et wagonnet à la mine, cœur et fumée du réacteur, voyants du laboratoire et du radar. Tout ralentit quand la planète manque d'énergie ou de personnel.",
-      "La fusée du spatioport quitte son pas de tir tant qu'une expédition partie de la planète est en cours, puis revient s'y poser.",
-      "Ces animations sont coupées si votre appareil demande moins de mouvement.",
-      "Nouveau chantier dans l'onglet Système : la sphère de Dyson, autour de l'étoile de votre planète d'origine. Ouvert par un spatioport de niveau 5, il ne demande que du métal, de quoi employer celui que vos dépôts laissent perdre.",
-      "Ses 10 paliers se voient autour de l'étoile, et chacun ajoute 10 % d'énergie aux planètes de ce système. Les versements sont définitifs, comptent dans le score et ouvrent trois nouveaux succès.",
-      "La page Système est rangée en trois volets : la carte, les vols (vaisseaux en route, rapports, envoi de cargos, exploration) et la sphère de Dyson.",
+      "Sphère de Dyson : investissez votre métal en surplus autour de votre étoile pour donner plus d'énergie aux planètes de son système.",
+      "Page Système en trois volets : carte, vols et sphère de Dyson. Les cargos partent désormais du volet Vols.",
+      "Surface animée : vos habitants marchent, les bâtiments bougent et la fusée quitte le spatioport pendant ses vols.",
     ],
   },
   {

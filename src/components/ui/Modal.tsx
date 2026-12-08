@@ -1,3 +1,4 @@
+import { useLayoutEffect, useRef } from "react";
 import { createPortal } from "react-dom";
 import { useModal } from "../../hooks/useModal";
 
@@ -20,6 +21,13 @@ export default function Modal({
   size = "md",
 }: ModalProps) {
   const { titleId, messageId } = useModal(isOpen, onClose);
+  const dialogRef = useRef<HTMLDivElement>(null);
+
+  // Focusing a button at the bottom of a long dialog scrolls down to it: back
+  // to the beginning, before anything is painted. This runs after the focus.
+  useLayoutEffect(() => {
+    if (isOpen && dialogRef.current) dialogRef.current.scrollTop = 0;
+  }, [isOpen]);
 
   if (!isOpen) return null;
 
@@ -32,6 +40,7 @@ export default function Modal({
       }}
     >
       <div
+        ref={dialogRef}
         className={`${size === "lg" ? "w-[min(100%,560px)]" : "w-[min(100%,380px)]"} max-h-[calc(100svh-48px)] overflow-y-auto p-6 border border-gray-100 rounded-[18px] bg-white shadow-[0_20px_50px_rgba(0,0,0,0.25)]`}
         role="dialog"
         aria-modal="true"
