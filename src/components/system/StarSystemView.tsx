@@ -1,5 +1,6 @@
 import { useMemo, useState, type KeyboardEvent } from "react";
 import Card from "../ui/Card";
+import Tabs from "../ui/Tabs";
 import PlanetSprite from "../PlanetSprite";
 import { useUser } from "../../stores/userStore";
 import type { GalaxySystem, StarSystem, SystemPlanet } from "../../models/starSystem";
@@ -501,12 +502,15 @@ function LockedSystem({ system, levelToReach }: { system: GalaxySystem; levelToR
   );
 }
 
+type SystemTab = "map" | "flights" | "dyson";
+
 export default function StarSystemView({
   onOpenPlanet,
 }: {
   onOpenPlanet: (colonyId: string) => void;
 }) {
   const user = useUser((state) => state.user);
+  const [tab, setTab] = useState<SystemTab>("map");
   const { systems } = user.galaxy;
   const markers: Record<string, SystemMarker> = Object.fromEntries(
     systems.map((system) => [
@@ -526,33 +530,57 @@ export default function StarSystemView({
 
   return (
     <Card
-      ariaLabel="Carte stellaire"
-      title="Carte stellaire"
+      ariaLabel="Système"
+      title="Système"
       subtitle={`Votre système et ses ${systems.length - 1} voisins${
         openNeighbors > 0 ? ` (${openNeighbors} à portée)` : ""
-      }. Touchez un système, puis une planète pour la coloniser ou y envoyer un cargo.`}
+      }.`}
     >
-      <StellarMap
-        systems={systems}
-        markers={markers}
-        seed={user.homeColony.planet.seed}
-        selectedId={selected.id}
-        onSelect={setSystemId}
+      <Tabs<SystemTab>
+        items={[
+          { id: "map", label: "🗺️ Carte" },
+          { id: "flights", label: "🚀 Vols", count: user.expeditions.length },
+          { id: "dyson", label: "🔆 Dyson" },
+        ]}
+        active={tab}
+        onChange={setTab}
       />
 
-      {markers[selected.id].isOpen ? (
-        <SystemPanel key={selected.id} system={selected} onOpenPlanet={onOpenPlanet} />
-      ) : (
-        <LockedSystem system={selected} levelToReach={markers[selected.id].levelToReach} />
+      {/* Hidden rather than removed: it keeps the planet picked and the cargo
+          being prepared. */}
+      <div className="flex w-full flex-col gap-6" role="tabpanel" hidden={tab !== "map"}>
+        <p className="m-0 text-center text-[0.78rem] leading-snug text-(--gray-600)">
+          Touchez un système, puis une planète pour la coloniser ou y envoyer un cargo.
+        </p>
+
+        <StellarMap
+          systems={systems}
+          markers={markers}
+          seed={user.homeColony.planet.seed}
+          selectedId={selected.id}
+          onSelect={setSystemId}
+        />
+
+        {markers[selected.id].isOpen ? (
+          <SystemPanel key={selected.id} system={selected} onOpenPlanet={onOpenPlanet} />
+        ) : (
+          <LockedSystem system={selected} levelToReach={markers[selected.id].levelToReach} />
+        )}
+      </div>
+
+      {tab === "flights" && (
+        <div className="flex w-full flex-col gap-6" role="tabpanel">
+          <ExplorationPanel />
+          <ExpeditionsOverview />
+        </div>
       )}
 
-      {/* Whatever system is shown: any planet can give its metal. The form
-          starts again from the planet shown in the header. */}
-      <DysonPanel key={user.activeColonyId} />
-
-      <ExplorationPanel />
-
-      <ExpeditionsOverview />
+      {tab === "dyson" && (
+        <div className="w-full" role="tabpanel">
+          {/* The form starts again from the planet shown in the header. */}
+          <DysonPanel key={user.activeColonyId} />
+        </div>
+      )}
     </Card>
   );
 }

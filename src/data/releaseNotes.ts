@@ -25,6 +25,7 @@ export const RELEASE_NOTES: readonly ReleaseNote[] = [
       "Ces animations sont coupées si votre appareil demande moins de mouvement.",
       "Nouveau chantier dans l'onglet Système : la sphère de Dyson, autour de l'étoile de votre planète d'origine. Ouvert par un spatioport de niveau 5, il ne demande que du métal, de quoi employer celui que vos dépôts laissent perdre.",
       "Ses 10 paliers se voient autour de l'étoile, et chacun ajoute 10 % d'énergie aux planètes de ce système. Les versements sont définitifs, comptent dans le score et ouvrent trois nouveaux succès.",
+      "La page Système est rangée en trois volets : la carte, les vols (exploration, vaisseaux en route, rapports) et la sphère de Dyson.",
     ],
   },
   {

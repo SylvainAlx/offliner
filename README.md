@@ -83,6 +83,8 @@ Les règles chiffrées sont regroupées dans `src/models/buildings.ts` et
 - expéditions de colonisation et de cargo depuis le spatioport, vers les
   planètes du système puis les systèmes voisins, avec portée, temps de vol en
   temps réel et sélecteur de planète ;
+- page Système en trois volets : carte et envois, vols en cours, sphère de
+  Dyson ;
 - onglet Empire : les stocks, la production et les alertes de toutes les
   planètes sur un seul écran ;
 - score calculé sur ce que possède l’empire ;
@@ -121,8 +123,8 @@ temps réel. Les sauvegardes portent un numéro de version (`SAVE_VERSION`) :
 une sauvegarde d’une autre version n’est pas chargée, et la partie repart de
 zéro.
 
-Depuis l’onglet Système, le spatioport lance des expéditions : colonisation
-d’une planète libre (sans limite de nombre) ou cargo de métal et
+Depuis la carte de l’onglet Système, le spatioport lance des expéditions :
+colonisation d’une planète libre (sans limite de nombre) ou cargo de métal et
 d’alimentation vers une de vos planètes. Chaque niveau de spatioport porte
 0,5 UA plus loin et ajoute 2 000 unités de capacité au cargo ; au-delà du
 niveau 6, chaque niveau ouvre un système voisin de plus. Le carburant se paie
@@ -301,7 +303,7 @@ src/
 │   ├── radar/    Signaux entre joueurs
 │   ├── release/  Notes de version
 │   ├── system/   Système planétaire, carte stellaire, expéditions, sphère de Dyson
-│   └── ui/       Composants génériques : cartes, boutons, fenêtres
+│   └── ui/       Composants génériques : cartes, boutons, onglets, fenêtres
 ├── data/         Contenus rédigés : notes de version
 ├── hooks/        Logique réutilisable des écrans et interactions
 ├── models/       Logique de jeu : joueur, colonies, planète, bâtiments, économie, périodes hors ligne, succès

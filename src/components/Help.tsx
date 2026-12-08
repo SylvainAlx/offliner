@@ -485,9 +485,23 @@ export default function Help() {
 
         <HelpSection icon="☀️" title="Système planétaire">
           <p className={text}>
-            Le spatioport ouvre l&apos;onglet Système, qui présente les planètes
-            voisines : distance, température et cases disponibles.
+            Le spatioport ouvre l&apos;onglet Système, rangé en trois volets :
           </p>
+          <ul className={list}>
+            <li className={bullet}>
+              <strong>Carte</strong> : les systèmes et leurs planètes, avec leur
+              distance, leur température et leurs cases. C&apos;est depuis la fiche
+              d&apos;une planète que partent colons et cargos.
+            </li>
+            <li className={bullet}>
+              <strong>Vols</strong> : l&apos;exploration de l&apos;inconnu, les
+              vaisseaux en route (leur nombre s&apos;affiche sur le volet) et les
+              derniers rapports.
+            </li>
+            <li className={bullet}>
+              <strong>Dyson</strong> : le chantier de la sphère.
+            </li>
+          </ul>
         </HelpSection>
 
         <HelpSection icon="🚀" title="Expéditions et colonies">
@@ -536,9 +550,9 @@ export default function Help() {
           <ul className={list}>
             <li className={bullet}>
               Un chantier pour tout l&apos;empire, autour de l&apos;étoile de votre
-              planète d&apos;origine. Son bloc est dans l&apos;onglet Système, sous
-              la fiche de la planète choisie, et le chantier s&apos;ouvre quand un
-              spatioport atteint le niveau {DYSON_SPACEPORT_LEVEL}.
+              planète d&apos;origine. Il se trouve dans l&apos;onglet Système, volet
+              Dyson, et s&apos;ouvre quand un spatioport atteint le niveau{" "}
+              {DYSON_SPACEPORT_LEVEL}.
             </li>
             <li className={bullet}>
               Il ne demande que du métal : de quoi employer celui qu&apos;un dépôt
@@ -598,7 +612,8 @@ export default function Help() {
         <HelpSection icon="🌌" title="Explorer l'inconnu">
           <ul className={list}>
             <li className={bullet}>
-              Depuis l&apos;onglet Système, envoyez un vaisseau au-delà des cartes :{" "}
+              Depuis le volet Vols de l&apos;onglet Système, envoyez un vaisseau
+              au-delà des cartes :{" "}
               {EXPLORATION_FUEL} ⬡ de carburant, retour en{" "}
               {EXPLORATION_DURATION_MS / 3600000} h en temps réel (moins avec des
               pilotes). Une seule exploration à la fois.
