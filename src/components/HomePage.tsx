@@ -63,7 +63,9 @@ export default function HomePage({ onPlay }: { onPlay: () => void }) {
             {/* <button type="button" className="home-page-play" onClick={onPlay}>
               Jouer <span aria-hidden="true">→</span>
             </button> */}
-            <Button onClick={onPlay}>Jouer</Button>
+            <Button className="mt-7" onClick={onPlay}>
+              Jouer
+            </Button>
           </div>
 
           <HomeIllustration scene={scene} onDrawAnother={drawAnotherScene} />

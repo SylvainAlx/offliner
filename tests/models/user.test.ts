@@ -833,6 +833,39 @@ describe("expeditions", () => {
     expect(user.activeColony).toBe(home);
   });
 
+  it("grounds the ships while the spaceport is being upgraded, from this planet only", async () => {
+    const { user, near, far } = await userWithNeighbors();
+    const home = user.homeColony;
+    home.planet.levels.spaceport = 1;
+    expect(user.planExpedition("colonization", home.id, near.id)!.blocker).toBeNull();
+
+    home.planet.construction = {
+      type: "spaceport", targetLevel: 2, startedAt: T0, endsAt: T0 + HOUR, cost: {},
+    };
+    expect(user.planExpedition("colonization", home.id, near.id)!.blocker).toBe("spaceportBusy");
+    expect(user.launchExpedition("colonization", home.id, near.id, T0)).toBe(false);
+    expect(user.expeditions).toHaveLength(0);
+
+    // Another building on the site changes nothing.
+    home.planet.construction.type = "farm";
+    expect(user.planExpedition("colonization", home.id, near.id)!.blocker).toBeNull();
+
+    // Another planet with its own spaceport still sends.
+    home.planet.construction.type = "spaceport";
+    const { Colony } = await import("../../src/models/colony");
+    const { Planet } = await import("../../src/models/planet");
+    const other = new Colony({
+      foundedAt: T0,
+      systemPlanetId: far.id,
+      planet: new Planet("Autre", "other-seed"),
+      resources: { metal: 20_000, food: 5000 },
+      population: 50,
+    });
+    other.planet.levels.spaceport = 6;
+    user.addColony(other);
+    expect(user.planExpedition("colonization", other.id, near.id)!.blocker).not.toBe("spaceportBusy");
+  });
+
   it("has no colony limit, and keeps one inhabitant at home", async () => {
     const { user, near } = await userWithNeighbors();
     const home = user.homeColony;

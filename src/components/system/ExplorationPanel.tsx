@@ -11,6 +11,8 @@ function describeBlocker(plan: ExplorationPlan, user: User): string | null {
       return null;
     case "noSpaceport":
       return `Construisez un spatioport sur ${plan.from.planet.name} pour explorer.`;
+    case "spaceportBusy":
+      return `Le spatioport de ${plan.from.planet.name} est en chantier : attendez la fin des travaux ou partez d'une autre planète.`;
     case "busy":
       return "Un vaisseau explore déjà l'inconnu : attendez son retour.";
     case "resources":

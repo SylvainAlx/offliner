@@ -162,6 +162,21 @@ describe("exploration", () => {
     expect(user.expeditions).toHaveLength(0);
   });
 
+  it("waits for the end of the works when the spaceport is being upgraded", () => {
+    const user = newExplorer();
+    const planet = user.homeColony.planet;
+    planet.construction = {
+      type: "spaceport", targetLevel: 3, startedAt: T0, endsAt: T0 + MINUTE, cost: {},
+    };
+    expect(user.planExploration(user.homeColonyId)?.blocker).toBe("spaceportBusy");
+    expect(user.launchExploration(user.homeColonyId, T0)).toBe(false);
+    expect(user.offlinium).toBe(10_000);
+    expect(user.expeditions).toHaveLength(0);
+
+    planet.construction = null;
+    expect(user.planExploration(user.homeColonyId)?.blocker).toBeNull();
+  });
+
   it("burns the fuel and allows one exploration at a time", () => {
     const user = newExplorer();
     expect(user.launchExploration(user.homeColonyId, T0)).toBe(true);
