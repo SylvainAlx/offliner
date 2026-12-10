@@ -129,7 +129,8 @@ et d’alimentation vers une de vos planètes depuis le volet Vols. Chaque nivea
 0,5 UA plus loin et ajoute 2 000 unités de capacité au cargo ; au-delà du
 niveau 6, chaque niveau ouvre un système voisin de plus. Le carburant se paie
 en Offlinium. Les vaisseaux sont sous-entendus : on ne les construit
-pas, leur prix fait partie de celui de l’expédition.
+pas, leur prix fait partie de celui de l’expédition. Aucun vaisseau (expédition
+ou exploration) ne part d’une planète dont le spatioport est en chantier.
 
 Le radar échange des signaux entre joueurs sans serveur. Seul le chef de la
 planète émettrice les signe. Un signal (planète, auteur, message) devient un code `OFFLINER1.<contenu>.<contrôle>` : le

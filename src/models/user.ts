@@ -113,6 +113,7 @@ export interface ColonyCompletedConstruction extends CompletedConstruction {
 /** Why an expedition cannot leave right now. */
 export type ExpeditionBlocker =
   | "noSpaceport"
+  | "spaceportBusy"
   | "samePlanet"
   | "occupied"
   | "notOwned"
@@ -146,7 +147,7 @@ export interface ExpeditionPlan {
 }
 
 /** Why an exploration cannot leave right now. */
-export type ExplorationBlocker = "noSpaceport" | "busy" | "resources" | null;
+export type ExplorationBlocker = "noSpaceport" | "spaceportBusy" | "busy" | "resources" | null;
 
 /** Everything about an exploration before it leaves. */
 export interface ExplorationPlan {
@@ -659,6 +660,8 @@ export class User {
 
     let blocker: ExpeditionBlocker = null;
     if (level <= 0) blocker = "noSpaceport";
+    // The pad is a building site: no ship leaves until the works are over.
+    else if (from.planet.construction?.type === "spaceport") blocker = "spaceportBusy";
     else if (target.id === origin.id) blocker = "samePlanet";
     else if (isColonization && (this.getColonyAt(targetId) || flyingThere)) blocker = "occupied";
     else if (!isColonization && !this.getColonyAt(targetId)) blocker = "notOwned";
@@ -765,6 +768,7 @@ export class User {
 
     let blocker: ExplorationBlocker = null;
     if (level <= 0) blocker = "noSpaceport";
+    else if (from.planet.construction?.type === "spaceport") blocker = "spaceportBusy";
     else if (this.explorationInFlight) blocker = "busy";
     else if (!hasResources(this.getResources(from), cost)) blocker = "resources";
 

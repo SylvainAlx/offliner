@@ -513,6 +513,11 @@ export default function Help() {
               carte.
             </li>
             <li className={bullet}>
+              Aucun vaisseau (colonisation, cargo ou exploration) ne part d&apos;une
+              planète dont le spatioport est en chantier : attendez la fin des
+              travaux ou partez d&apos;une autre planète.
+            </li>
+            <li className={bullet}>
               <strong>Systèmes voisins</strong> : la carte stellaire montre 4
               systèmes autour du vôtre. Au-delà du niveau{" "}
               {INTERSTELLAR_BASE_LEVEL}, chaque niveau de spatioport ouvre un

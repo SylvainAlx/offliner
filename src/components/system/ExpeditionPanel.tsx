@@ -27,6 +27,8 @@ function describeBlocker(plan: ExpeditionPlan, user: User): string | null {
       return null;
     case "noSpaceport":
       return `Construisez un spatioport sur ${from} pour lancer des expéditions d'ici.`;
+    case "spaceportBusy":
+      return `Le spatioport de ${from} est en chantier : attendez la fin des travaux ou partez d'une autre planète.`;
     case "samePlanet":
       return "C'est le point de départ.";
     case "occupied":
