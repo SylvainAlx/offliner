@@ -7,6 +7,8 @@ interface CardProps {
   subtitle?: string;
   /** Shown at the right of the title (see CardHeader). */
   headerAside?: React.ReactNode;
+  /** Shown under the subtitle (see CardHeader). */
+  headerExtra?: React.ReactNode;
   className?: string;
 }
 
@@ -16,6 +18,7 @@ export default function Card({
   title,
   subtitle,
   headerAside,
+  headerExtra,
   className = "",
 }: CardProps) {
   return (
@@ -23,7 +26,12 @@ export default function Card({
       className={`bg-(--bg) rounded-[20px] px-6 py-8 shadow-lg flex flex-col items-center gap-6 ${className}`.trim()}
       aria-label={ariaLabel}
     >
-      <CardHeader title={title} subtitle={subtitle} aside={headerAside} />
+      <CardHeader
+        title={title}
+        subtitle={subtitle}
+        aside={headerAside}
+        extra={headerExtra}
+      />
       {children}
     </section>
   );

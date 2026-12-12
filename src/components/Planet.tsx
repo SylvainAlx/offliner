@@ -37,6 +37,7 @@ export default function Planet({ onOpenInhabitants }: { onOpenInhabitants: () =>
       ariaLabel="Planète"
       title={planet.name}
       subtitle={`${PLANET_KIND_LABELS[kind]} · ${planet.usedFields} / ${planet.fields} cases`}
+      headerExtra={<PlanetLeader onOpenInhabitants={onOpenInhabitants} />}
       headerAside={
         <PlanetSprite
           seed={planet.seed}
@@ -47,7 +48,6 @@ export default function Planet({ onOpenInhabitants }: { onOpenInhabitants: () =>
     >
       <PlanetViewToggle view={view} onChange={changeView} />
       {view === "surface" && <PlanetSurface />}
-      <PlanetLeader onOpenInhabitants={onOpenInhabitants} />
       <ConstructionInProgress />
       {view === "list" && <BuildingGrid />}
       <PopulationPanel />

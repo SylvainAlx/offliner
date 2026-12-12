@@ -76,7 +76,8 @@ Les règles chiffrées sont regroupées dans `src/models/buildings.ts` et
 - planète et bâtiments en pixel art générés en code : la planète dépend d’une
   graine aléatoire, et les bâtiments changent d’apparence avec leur niveau et
   le type de planète. L’image de la planète se tient à côté de son nom, dans
-  les vues Surface et Liste ;
+  les vues Surface et Liste, avec sous le nom une pastille du chef planétaire
+  qui mène à la section Habitants ;
 - habitants qui marchent sur la surface, de un à six selon la population ; on
   touche le chef ou un habitant célèbre pour savoir qui c’est ;
 - bâtiments animés, au ralenti quand l’énergie ou le personnel manquent, et

@@ -3,6 +3,8 @@ interface CardHeaderProps {
   subtitle?: string;
   /** Shown at the right of the title, on the same line. */
   aside?: React.ReactNode;
+  /** Shown under the subtitle. */
+  extra?: React.ReactNode;
   className?: string;
 }
 
@@ -10,6 +12,7 @@ export default function CardHeader({
   title,
   subtitle,
   aside,
+  extra,
   className = "",
 }: CardHeaderProps) {
   const text = (
@@ -22,6 +25,7 @@ export default function CardHeader({
           {subtitle}
         </p>
       )}
+      {extra}
     </>
   );
 

@@ -293,7 +293,8 @@ export default function Help() {
             En vue Surface, touchez un bâtiment pour le construire ou
             l&apos;améliorer ; la flèche verte signale ceux que vous pouvez
             améliorer tout de suite. La planète est dessinée à côté de son
-            nom, dans les deux vues (Surface et Liste).
+            nom, dans les deux vues (Surface et Liste), avec en dessous le chef
+            planétaire : touchez sa pastille pour ouvrir les habitants célèbres.
           </p>
         </HelpSection>
 
