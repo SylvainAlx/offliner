@@ -15,6 +15,21 @@ import type { ReleaseNote } from "../models/release";
  */
 export const RELEASE_NOTES: readonly ReleaseNote[] = [
   {
+    version: "1.5.0",
+    date: "2026-12-12",
+    title: "Le retour d'absence, la planète acide et des noms à vous",
+    changes: [
+      "Au retour d'une absence de plus de 5 minutes, une fenêtre « Pendant votre absence » résume la production, les chantiers terminés, les vols arrivés, les nouveaux habitants et les succès débloqués.",
+      "Les planètes toxiques deviennent des planètes acides, avec un nouveau visuel jaune soufre.",
+      "L'image de la planète se place à côté de son nom, dans les vues Surface et Liste, et le chef planétaire devient une pastille discrète sous le sous-titre.",
+      "Renommez votre planète d'un crayon à côté de son nom, et l'étoile d'un système ouvert depuis la page Système : les planètes libres du système prennent le nouveau nom.",
+      "Les vols ne peuvent plus partir d'un spatioport en chantier : attendez la fin des travaux ou choisissez une autre planète.",
+      "Les emplacements payants d'habitants (rescapés et habitants de la semaine) démarrent à 1 000 d'alimentation au lieu de 400, avec le même facteur par emplacement suivant. Ceux déjà débloqués sont conservés.",
+      "Achever la sphère de Dyson fait de votre civilisation une civilisation de type II sur l'échelle de Kardachev : le succès final porte ce nom.",
+      "Les pastilles de ressources, de score et d'Offlinium partagent un même style, et le menu mobile n'a plus de coins arrondis.",
+    ],
+  },
+  {
     version: "1.4.0",
     date: "2026-12-08",
     title: "L'étoile se couvre, la planète prend vie",
