@@ -37,19 +37,16 @@ export default function Planet({ onOpenInhabitants }: { onOpenInhabitants: () =>
       ariaLabel="Planète"
       title={planet.name}
       subtitle={`${PLANET_KIND_LABELS[kind]} · ${planet.usedFields} / ${planet.fields} cases`}
+      headerAside={
+        <PlanetSprite
+          seed={planet.seed}
+          kind={kind}
+          className="block size-20 animate-[planet-float_6s_ease-in-out_infinite] [image-rendering:pixelated] [shape-rendering:crispEdges] motion-reduce:animate-none sm:size-24"
+        />
+      }
     >
       <PlanetViewToggle view={view} onChange={changeView} />
-      {view === "surface" ? (
-        <PlanetSurface />
-      ) : (
-        <div className="grid place-items-center rounded-2xl bg-[radial-gradient(circle_at_50%_45%,#1e2a4a_0%,#0b1020_70%)] px-10 py-4 shadow-inner">
-          <PlanetSprite
-            seed={planet.seed}
-            kind={kind}
-            className="block size-36 animate-[planet-float_6s_ease-in-out_infinite] [image-rendering:pixelated] [shape-rendering:crispEdges] motion-reduce:animate-none sm:size-44"
-          />
-        </div>
-      )}
+      {view === "surface" && <PlanetSurface />}
       <PlanetLeader onOpenInhabitants={onOpenInhabitants} />
       <ConstructionInProgress />
       {view === "list" && <BuildingGrid />}
