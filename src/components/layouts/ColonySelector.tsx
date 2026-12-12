@@ -20,7 +20,7 @@ export default function ColonySelector() {
         className="block size-8 shrink-0 [image-rendering:pixelated] [shape-rendering:crispEdges]"
       />
       <select
-        className="min-h-9 w-full max-w-72 min-w-0 cursor-pointer rounded-full border border-(--gray-200) bg-(--surface) px-3 text-[0.78rem] font-bold text-(--gray-900) outline-offset-1 focus:outline-2 focus:outline-(--accent-border)"
+        className="min-h-9 w-full max-w-72 min-w-0 cursor-pointer rounded-full shadow-(--shadow-sm) bg-(--surface) px-3 text-[0.78rem] font-bold text-(--gray-900) outline-offset-1 focus:outline-2 focus:outline-(--accent-border)"
         aria-label="Planète affichée"
         value={user.activeColonyId}
         onChange={(event) => setActiveColony(event.target.value)}

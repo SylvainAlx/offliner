@@ -3,6 +3,7 @@ import { useOnlineStatus } from "../stores/onlineStatusStore";
 import { useUser } from "../stores/userStore";
 import { formatAmount, RESOURCE_LABELS } from "../models/resources";
 import { NIGHT_CREDIT_CAP_MS, OFFLINIUM_PER_HOUR } from "../utils/constants";
+import Chip, { type ChipTone } from "./ui/Chip";
 
 /**
  * How the Offlinium counter looks:
@@ -13,16 +14,11 @@ import { NIGHT_CREDIT_CAP_MS, OFFLINIUM_PER_HOUR } from "../utils/constants";
  */
 export type OffliniumState = "online" | "pending" | "producing" | "night";
 
-const chipClass =
-  "relative inline-flex items-center gap-1 rounded-full border px-2.5 py-1 font-(--mono) text-[0.8rem] transition-[background-color,border-color,color] duration-300";
-
-const STATE_CLASS: Record<OffliniumState, string> = {
-  online: "border-(--gray-200) bg-white text-(--gray-900) shadow-(--shadow-sm)",
-  pending:
-    "border-dashed border-(--accent-border) bg-(--accent-bg) text-(--gray-900)",
-  producing:
-    "offlinium-producing border-transparent bg-(--accent-solid) text-(--on-color) font-bold",
-  night: "border-(--accent-border) bg-(--accent-bg) text-(--gray-900)",
+const STATE_TONE: Record<OffliniumState, ChipTone> = {
+  online: "default",
+  pending: "accentDashed",
+  producing: "solid",
+  night: "accent",
 };
 
 /** The Offlinium crystal, drawn so it can turn around its center. */
@@ -58,14 +54,18 @@ function OffliniumIcon({ state }: { state: OffliniumState }) {
 /** The player's Offlinium, brought to life while the device is offline. */
 export default function OffliniumChip() {
   const isOnline = useOnlineStatus((state) => state.isOnline);
-  const isPending = useOnlineStatus((state) => state.offlineCountdownMs !== null);
+  const isPending = useOnlineStatus(
+    (state) => state.offlineCountdownMs !== null,
+  );
   const lastChecked = useOnlineStatus((state) => state.lastChecked);
   const offlinium = useUser((state) => state.user.offlinium);
   const multiplier = useUser((state) => state.user.offliniumMultiplier);
   const periodList = useUser((state) => state.user.periodList);
 
   const nightUsedMs =
-    isOnline || !lastChecked ? null : periodList.getNightCreditUsedMs(lastChecked.getTime());
+    isOnline || !lastChecked
+      ? null
+      : periodList.getNightCreditUsedMs(lastChecked.getTime());
   const state: OffliniumState = isOnline
     ? "online"
     : isPending
@@ -97,17 +97,23 @@ export default function OffliniumChip() {
   }[state];
 
   return (
-    <span
-      className={`${chipClass} ${STATE_CLASS[state]}`}
+    <Chip
+      tone={STATE_TONE[state]}
+      className={state === "producing" ? "offlinium-producing" : ""}
       title={title}
       aria-label={`${formatAmount(offlinium)} ${label}${
-        state === "producing" ? `, production en cours : +${perHour} par heure` : ""
+        state === "producing"
+          ? `, production en cours : +${perHour} par heure`
+          : ""
       }`}
     >
       <OffliniumIcon state={state} />
       {formatAmount(offlinium)}
       {state === "producing" && (
-        <span className="text-[0.7rem] font-semibold opacity-80" aria-hidden="true">
+        <span
+          className="text-[0.7rem] font-semibold opacity-80"
+          aria-hidden="true"
+        >
           +{perHour}/h
         </span>
       )}
@@ -121,6 +127,6 @@ export default function OffliniumChip() {
           +{formatAmount(gain.value)}
         </span>
       )}
-    </span>
+    </Chip>
   );
 }

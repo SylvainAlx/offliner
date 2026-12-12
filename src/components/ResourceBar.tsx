@@ -1,5 +1,6 @@
 import { useUser } from "../stores/userStore";
 import OffliniumChip from "./OffliniumChip";
+import Chip from "./ui/Chip";
 import {
   ENERGY_ICON,
   POPULATION_ICON,
@@ -8,9 +9,6 @@ import {
   RESOURCE_TYPES,
   formatAmount,
 } from "../models/resources";
-
-const chipClass =
-  "inline-flex items-center gap-1 rounded-full border border-(--gray-200) bg-white px-2.5 py-1 shadow-(--shadow-sm) font-(--mono) text-[0.8rem] text-(--gray-900)";
 
 /** Stocks, energy balance and population, always in sight. */
 export default function ResourceBar() {
@@ -34,35 +32,34 @@ export default function ResourceBar() {
         const amount = formatAmount(resources[type]);
         const capacity = formatAmount(economy.storageCapacity[type]);
         return (
-          <span
+          <Chip
             key={type}
-            className={`${chipClass} ${isFull ? "border-(--warning-border) bg-(--warning-bg) text-(--warning-text)" : ""}`}
+            tone={isFull ? "warning" : "default"}
             title={`${RESOURCE_LABELS[type]} : ${amount} / ${capacity}${isFull ? " (dépôt plein)" : ""}`}
             aria-label={`${amount} ${RESOURCE_LABELS[type]} sur ${capacity}${isFull ? ", dépôt plein" : ""}`}
           >
             <span aria-hidden="true">{RESOURCE_ICONS[type]}</span>
             {amount}
             {isFull && <span aria-hidden="true">·max</span>}
-          </span>
+          </Chip>
         );
       })}
-      <span
-        className={`${chipClass} ${energyBalance < 0 ? "text-(--red-dark)" : ""}`}
+      <Chip
+        tone={energyBalance < 0 ? "danger" : "default"}
         title="Énergie disponible (produite − consommée)"
         aria-label={`Énergie : ${formatAmount(energyBalance)}`}
       >
         <span aria-hidden="true">{ENERGY_ICON}</span>
         {energyBalance < 0 ? "−" : ""}
         {formatAmount(Math.abs(energyBalance))}
-      </span>
-      <span
-        className={chipClass}
+      </Chip>
+      <Chip
         title="Population / maximum"
         aria-label={`Population : ${Math.floor(colony.population)} sur ${formatAmount(economy.populationMax)}`}
       >
         <span aria-hidden="true">{POPULATION_ICON}</span>
         {Math.floor(colony.population)}/{formatAmount(economy.populationMax)}
-      </span>
+      </Chip>
     </div>
   );
 }
