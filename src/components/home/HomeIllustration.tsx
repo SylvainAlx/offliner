@@ -100,7 +100,7 @@ export default function HomeIllustration({
   );
 
   return (
-    <div className="relative min-h-82.5 overflow-hidden rounded-[28px] border border-[rgba(170,59,255,0.22)] bg-[linear-gradient(180deg,#070b16_0%,#1b2a48_100%)] shadow-[0_18px_40px_rgba(65,18,100,0.18)] max-[760px]:mb-2 max-[760px]:min-h-63.75 max-[760px]:max-w-125 max-[430px]:min-h-57.5">
+    <div className="relative min-h-82.5 overflow-hidden rounded-[28px] border border-[rgba(170,59,255,0.22)] bg-[linear-gradient(180deg,#070b16_0%,#1b2a48_100%)] shadow-[0_18px_40px_rgba(65,18,100,0.18)] max-[760px]:mb-2 max-[760px]:min-h-[clamp(255px,60vw,420px)] max-[430px]:min-h-57.5">
       <svg
         className="absolute inset-0 block size-full [image-rendering:pixelated]"
         viewBox={`0 0 ${SCENE_WIDTH} ${SCENE_HEIGHT}`}
