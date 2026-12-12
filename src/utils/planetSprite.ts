@@ -26,7 +26,7 @@ export const PLANET_KIND_LABELS: Record<PlanetKind, string> = {
   ice: "Planète glacée",
   lava: "Planète volcanique",
   gas: "Géante gazeuse",
-  toxic: "Planète toxique",
+  toxic: "Planète acide",
 };
 
 interface Palette {
@@ -58,8 +58,10 @@ const PALETTES: Record<PlanetKind, Palette[]> = {
     { surface: ["#4c1d95", "#7c3aed", "#a78bfa", "#ddd6fe", "#f5f3ff", "#6d28d9"], shadow: "#1a0b33", rim: "#c4b5fd" },
     { surface: ["#164e63", "#0891b2", "#67e8f9", "#cffafe", "#ecfeff", "#0e7490"], shadow: "#06202a", rim: "#a5f3fc" },
   ],
+  // Acid planets (the kind keeps its saved name, "toxic"): sulfur-yellow
+  // plains around magenta acid lakes, under a turquoise atmosphere.
   toxic: [
-    { surface: ["#365314", "#4d7c0f", "#84cc16", "#bef264", "#a855f7", "#f0abfc"], shadow: "#111a05", rim: "#d9f99d" },
+    { surface: ["#4c1d95", "#a21caf", "#a16207", "#eab308", "#facc15", "#fef08a"], shadow: "#1e0a2e", rim: "#2dd4bf" },
   ],
 };
 
