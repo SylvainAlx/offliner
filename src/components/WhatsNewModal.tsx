@@ -8,14 +8,16 @@ import { OFFLINER_VERSION } from "../utils/constants";
 export default function WhatsNewModal() {
   const notes = useRelease((state) => state.unseenNotes);
   const markSeen = useRelease((state) => state.markSeen);
-  // The question about unobserved time comes first: one dialog at a time.
+  // The question about unobserved time, then the report of the absence, come
+  // first: one dialog at a time.
   const hasUnconfirmedGaps = useUser(
     (state) => state.user.periodList.unconfirmedGaps.length > 0,
   );
+  const hasAbsenceReport = useUser((state) => state.absenceReport !== null);
 
   return (
     <Modal
-      isOpen={notes.length > 0 && !hasUnconfirmedGaps}
+      isOpen={notes.length > 0 && !hasUnconfirmedGaps && !hasAbsenceReport}
       title="Quoi de neuf ?"
       message={`Offliner a été mis à jour en version ${OFFLINER_VERSION}.`}
       onClose={markSeen}

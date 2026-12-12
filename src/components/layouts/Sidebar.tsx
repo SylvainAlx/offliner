@@ -123,7 +123,7 @@ export default function Sidebar({
           // Mobile overrides — slide-in drawer
           "max-md:fixed max-md:inset-y-0 max-md:left-0 max-md:z-30",
           "max-md:w-[min(86vw,340px)] max-md:min-w-0 max-md:p-[24px_15px]",
-          "max-md:border-0 max-md:rounded-none max-md:rounded-r-[26px]",
+          "max-md:border-0 max-md:rounded-none",
           "max-md:bg-white/97 max-md:shadow-[14px_0_40px_rgba(17,24,39,0.16)]",
           "max-md:overflow-y-auto",
           "max-md:transition-transform max-md:duration-240 max-md:ease-[ease]",

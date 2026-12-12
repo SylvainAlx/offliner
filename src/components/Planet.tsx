@@ -10,7 +10,7 @@ import PlanetBalance from "./planet/PlanetBalance";
 import OffliniumExchange from "./planet/OffliniumExchange";
 import PopulationPanel from "./planet/PopulationPanel";
 import PlanetLeader from "./planet/PlanetLeader";
-import PlanetIdentity from "./planet/PlanetIdentity";
+import PlanetRename from "./planet/PlanetRename";
 import PlanetSurface from "./planet/PlanetSurface";
 import PlanetViewToggle from "./planet/PlanetViewToggle";
 import {
@@ -36,27 +36,24 @@ export default function Planet({ onOpenInhabitants }: { onOpenInhabitants: () =>
     <Card
       ariaLabel="Planète"
       title={planet.name}
+      titleAction={<PlanetRename />}
       subtitle={`${PLANET_KIND_LABELS[kind]} · ${planet.usedFields} / ${planet.fields} cases`}
+      headerExtra={<PlanetLeader onOpenInhabitants={onOpenInhabitants} />}
+      headerAside={
+        <PlanetSprite
+          seed={planet.seed}
+          kind={kind}
+          className="block size-20 animate-[planet-float_6s_ease-in-out_infinite] [image-rendering:pixelated] [shape-rendering:crispEdges] motion-reduce:animate-none sm:size-24"
+        />
+      }
     >
       <PlanetViewToggle view={view} onChange={changeView} />
-      {view === "surface" ? (
-        <PlanetSurface />
-      ) : (
-        <div className="grid place-items-center rounded-2xl bg-[radial-gradient(circle_at_50%_45%,#1e2a4a_0%,#0b1020_70%)] px-10 py-4 shadow-inner">
-          <PlanetSprite
-            seed={planet.seed}
-            kind={kind}
-            className="block size-36 animate-[planet-float_6s_ease-in-out_infinite] [image-rendering:pixelated] [shape-rendering:crispEdges] motion-reduce:animate-none sm:size-44"
-          />
-        </div>
-      )}
-      <PlanetLeader onOpenInhabitants={onOpenInhabitants} />
+      {view === "surface" && <PlanetSurface />}
       <ConstructionInProgress />
       {view === "list" && <BuildingGrid />}
       <PopulationPanel />
       <PlanetBalance />
       <OffliniumExchange />
-      <PlanetIdentity />
     </Card>
   );
 }

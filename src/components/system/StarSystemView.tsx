@@ -19,6 +19,7 @@ import { STAR_SPRITE_SIZE, generateStarSprite } from "../../utils/starSprite";
 import { DYSON_SPRITE_SIZE, DYSON_STAR_SIZE } from "../../utils/dysonSprite";
 import DysonSphere from "../DysonSphere";
 import DysonPanel from "./DysonPanel";
+import RenameButton from "../ui/RenameButton";
 import { createRandom, hashSeed } from "../../utils/planetSprite";
 
 const MAP_SIZE = 400;
@@ -427,6 +428,7 @@ function SystemPanel({
   onSendCargo: (planetId: string) => void;
 }) {
   const user = useUser((state) => state.user);
+  const renameStar = useUser((state) => state.renameStar);
   const seed = `${user.homeColony.planet.seed}:${system.id}`;
   const statuses = Object.fromEntries(
     system.planets.map((planet) => [planet.id, getPlanetStatus(user, planet)]),
@@ -444,13 +446,20 @@ function SystemPanel({
 
   return (
     <section className="flex w-full flex-col gap-3" aria-label={`Système ${system.star.name}`}>
-      <h3 className="m-0 text-[0.95rem] font-extrabold text-(--gray-900)">
-        Système {system.star.name}
-        <span className="ml-2 text-[0.75rem] font-bold text-(--gray-500)">
-          {system.star.label} · {system.planets.length} planètes
-          {system.isHome ? "" : ` · ${system.distanceLy.toLocaleString("fr-FR")} al`}
-        </span>
-      </h3>
+      <div className="flex items-center gap-1.5">
+        <h3 className="m-0 min-w-0 text-[0.95rem] font-extrabold text-(--gray-900)">
+          Système {system.star.name}
+          <span className="ml-2 text-[0.75rem] font-bold text-(--gray-500)">
+            {system.star.label} · {system.planets.length} planètes
+            {system.isHome ? "" : ` · ${system.distanceLy.toLocaleString("fr-FR")} al`}
+          </span>
+        </h3>
+        <RenameButton
+          label="Renommer l'étoile"
+          currentName={system.star.name}
+          onRename={(name) => renameStar(system.id, name)}
+        />
+      </div>
       <SystemMap
         system={system}
         seed={seed}

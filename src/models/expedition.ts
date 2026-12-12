@@ -1,9 +1,11 @@
 import {
   LY_PER_SPACEPORT_LEVEL,
+  applyStarNames,
   generateGalaxy,
   getSystemDistanceLy,
   type Galaxy,
   type GalaxySystem,
+  type StarNames,
   type SystemPlanet,
 } from "./starSystem";
 import type { Planet } from "./planet";
@@ -155,10 +157,13 @@ let cachedKey = "";
 let cachedGalaxy: Galaxy | null = null;
 
 /** The star map drawn around the starting planet: its system, then the neighbors. */
-export function getGalaxy(home: Pick<Planet, "seed" | "name" | "fields">): Galaxy {
-  const key = `${home.seed}\u0000${home.name}\u0000${home.fields}`;
+export function getGalaxy(
+  home: Pick<Planet, "seed" | "name" | "fields">,
+  starNames: StarNames = {},
+): Galaxy {
+  const key = `${home.seed}\u0000${home.name}\u0000${home.fields}\u0000${JSON.stringify(starNames)}`;
   if (!cachedGalaxy || cachedKey !== key) {
-    cachedGalaxy = generateGalaxy(home);
+    cachedGalaxy = applyStarNames(generateGalaxy(home), starNames);
     cachedKey = key;
   }
   return cachedGalaxy;

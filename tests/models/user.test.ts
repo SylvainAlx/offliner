@@ -514,19 +514,19 @@ describe("weekly inhabitant slots", () => {
     const user = newUser();
     const home = user.homeColony;
     user.advance(T0 + 5 * WEEK + HOUR, 0);
-    home.resources.food = 1000;
+    home.resources.food = 1500;
     expect(user.planWeeklySlot(home.id)).toMatchObject({
       slots: BASE_WEEKLY_SLOTS + 1,
       cost: { food: SLOT_BASE_COST },
       blocker: null,
     });
     expect(user.unlockWeeklySlot(home.id)).toBe(true);
-    expect(home.resources.food).toBe(1000 - SLOT_BASE_COST);
+    expect(home.resources.food).toBe(1500 - SLOT_BASE_COST);
     expect(user.weeklyNotables).toHaveLength(5);
     expect(user.hasWaitingNotable(T0 + 5 * WEEK + HOUR)).toBe(false);
 
-    // The next one costs 720: not enough food left. Nobody waits yet anyway.
-    expect(user.planWeeklySlot(home.id)).toMatchObject({ cost: { food: 720 }, blocker: "food" });
+    // The next one costs 1800: not enough food left. Nobody waits yet anyway.
+    expect(user.planWeeklySlot(home.id)).toMatchObject({ cost: { food: 1800 }, blocker: "food" });
     expect(user.unlockWeeklySlot(home.id)).toBe(false);
     expect(user.weeklySlotsUnlocked).toBe(1);
     expect(user.planWeeklySlot("nowhere").blocker).toBe("unknownColony");
@@ -562,7 +562,7 @@ describe("weekly inhabitant slots", () => {
     const user = newUser();
     const before = getEmpireValue(user);
     user.weeklySlotsUnlocked = 2;
-    expect(getEmpireValue(user) - before).toBe(400 + 720);
+    expect(getEmpireValue(user) - before).toBe(1000 + 1800);
   });
 });
 

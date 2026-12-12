@@ -20,6 +20,7 @@ import {
   STORAGE_CAPACITY_FACTOR,
 } from "../models/buildings";
 import {
+  ABSENCE_REPORT_MIN_MS,
   CARGO_CAPACITY_PER_LEVEL,
   DYSON_ENERGY_PER_STAGE,
   DYSON_SPACEPORT_LEVEL,
@@ -259,6 +260,15 @@ export default function Help() {
             temps n&apos;est compté que si vous répondez oui, dans la limite de{" "}
             {UNOBSERVED_OFFLINE_CREDIT_CAP_MS / 3600000} h par absence.
           </p>
+          <p className="m-0 rounded-xl bg-(--gray-50) p-3 text-[0.8rem] leading-normal text-(--gray-600)">
+            <strong>Pendant votre absence.</strong> Après plus de{" "}
+            {ABSENCE_REPORT_MIN_MS / 60000} minutes loin du jeu, une fenêtre
+            vous résume à votre retour ce qui s&apos;est passé : la production
+            de vos planètes, les chantiers terminés, les vols arrivés, les
+            nouveaux habitants et les succès débloqués. Si l&apos;application a
+            dû vous demander si vous êtes resté hors ligne, le résumé vient
+            après votre réponse. Il n&apos;est pas conservé une fois fermé.
+          </p>
         </HelpSection>
 
         <HelpSection icon="🏗️" title="Constructions">
@@ -282,7 +292,10 @@ export default function Help() {
           <p className={text}>
             En vue Surface, touchez un bâtiment pour le construire ou
             l&apos;améliorer ; la flèche verte signale ceux que vous pouvez
-            améliorer tout de suite.
+            améliorer tout de suite. La planète est dessinée à côté de son
+            nom, dans les deux vues (Surface et Liste), avec en dessous le chef
+            planétaire : touchez sa pastille pour ouvrir les habitants célèbres.
+            Le crayon à côté du nom permet de renommer la planète affichée.
           </p>
         </HelpSection>
 
@@ -491,7 +504,10 @@ export default function Help() {
             <li className={bullet}>
               <strong>Carte</strong> : les systèmes et leurs planètes, avec leur
               distance, leur température et leurs cases. C&apos;est depuis la fiche
-              d&apos;une planète libre que partent les colons.
+              d&apos;une planète libre que partent les colons. Le crayon à côté
+              du nom d&apos;un système permet de renommer son étoile, dès que
+              le système est ouvert : les planètes libres prennent le nouveau
+              nom, les vôtres gardent le leur.
             </li>
             <li className={bullet}>
               <strong>Vols</strong> : les vaisseaux en route (leur nombre
@@ -579,7 +595,9 @@ export default function Help() {
             <li className={bullet}>
               La sphère se construit à vue autour de l&apos;étoile, dans le ciel de
               la vue Surface et sur la carte du système. Trois succès marquent son
-              avancée.
+              avancée. La sphère achevée, votre civilisation capte toute
+              l&apos;énergie de son étoile : c&apos;est le type II de l&apos;échelle
+              de Kardachev.
             </li>
           </ul>
         </HelpSection>

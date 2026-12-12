@@ -48,7 +48,7 @@ export const PLANET_GROUNDS: Record<PlanetKind, Ground> = {
   ice: { top: "#f0f9ff", body: "#93c5fd", speck: "#ffffff" },
   lava: { top: "#44403c", body: "#1c1917", speck: "#f97316" },
   gas: { top: "#94a3b8", body: "#475569", speck: "#e2e8f0" },
-  toxic: { top: "#84cc16", body: "#4d7c0f", speck: "#c084fc" },
+  toxic: { top: "#ca8a04", body: "#713f12", speck: "#e879f9" },
 };
 
 /** Sky behind the building, for the tile's background. */
@@ -58,7 +58,7 @@ export const PLANET_SKIES: Record<PlanetKind, string> = {
   ice: "linear-gradient(180deg,#cbd5e1 0%,#f1f5f9 100%)",
   lava: "linear-gradient(180deg,#7c2d12 0%,#c2410c 100%)",
   gas: "linear-gradient(180deg,#c4b5fd 0%,#ede9fe 100%)",
-  toxic: "linear-gradient(180deg,#d9f99d 0%,#f7fee7 100%)",
+  toxic: "linear-gradient(180deg,#f5d0fe 0%,#fef9c3 100%)",
 };
 
 type Grid = Array<Array<string | null>>;

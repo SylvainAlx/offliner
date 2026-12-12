@@ -31,7 +31,7 @@ export default function HomePage({ onPlay }: { onPlay: () => void }) {
           className="grid min-h-107.5 grid-cols-[minmax(0,1.03fr)_minmax(300px,0.97fr)] items-center gap-[clamp(28px,6vw,82px)] py-[56px_40px] max-[760px]:grid-cols-1 max-[760px]:gap-6.75 max-[760px]:min-h-0 max-[760px]:py-[46px_28px] max-[430px]:py-[36px_0]"
           aria-labelledby="home-page-title"
         >
-          <div className="max-w-147.5">
+          <div className="max-w-147.5 max-[760px]:max-w-none">
             <ul
               className="m-0 flex list-none flex-wrap gap-2 p-0"
               aria-label="Les deux idées d'Offliner"
@@ -53,7 +53,7 @@ export default function HomePage({ onPlay }: { onPlay: () => void }) {
                 Bâtissez votre planète.
               </span>
             </h1>
-            <p className="max-w-130 text-[clamp(0.92rem,1.5vw,1.04rem)] leading-[1.6] text-(--gray-600)">
+            <p className="text-[clamp(0.92rem,1.5vw,1.04rem)] leading-[1.6] text-(--gray-600) max-[760px]:max-w-none">
               Offliner est un jeu de gestion de planète : mines, réacteur,
               fermes et habitats se construisent en temps réel. Votre temps
               hors-ligne produit l'Offlinium, la ressource qui fait tout avancer

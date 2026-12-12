@@ -93,7 +93,9 @@ export default function DysonPanel() {
             </svg>
             <div className="min-w-0 flex-1">
               <strong className="block text-[0.9rem] text-(--gray-900)">
-                {isComplete ? "Sphère achevée" : `Palier ${stage} / ${DYSON_STAGES}`}
+                {isComplete
+                  ? "Sphère achevée · Civilisation de type II"
+                  : `Palier ${stage} / ${DYSON_STAGES}`}
               </strong>
               <span className="block text-[0.76rem] text-(--gray-600)">
                 +{percent(stage)} % d&apos;énergie

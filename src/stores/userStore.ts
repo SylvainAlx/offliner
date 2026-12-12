@@ -6,9 +6,10 @@ import type { Colony } from "../models/colony";
 import type { ExpeditionCargo, TravelKind } from "../models/expedition";
 import type { BuildingType } from "../models/buildings";
 import type { NotableChanges } from "../models/notable";
+import { buildAbsenceReport, type AbsenceReport } from "../models/absenceReport";
 import { userRepository } from "../services/userRepository";
 import { useBackup } from "./backupStore";
-import { AUTOSAVE_INTERVAL_MS } from "../utils/constants";
+import { ABSENCE_REPORT_MIN_MS, AUTOSAVE_INTERVAL_MS } from "../utils/constants";
 import { sanitizeName } from "../utils/sanitize";
 
 export interface UserStore {
@@ -16,9 +17,16 @@ export interface UserStore {
   isHydrated: boolean;
   /** Levels reached since the app was opened, newest last. */
   completedConstructions: ColonyCompletedConstruction[];
+  /** The game as it was when the player left, until the report can be told. */
+  pendingAbsence: User | null;
+  /** What happened during the last absence, until the player has read it. */
+  absenceReport: AbsenceReport | null;
+  dismissAbsenceReport: () => void;
   hydrate: () => Promise<User>;
   updateName: (name: string) => void;
   renamePlanet: (name: string) => boolean;
+  /** Names the star of a system the player can reach. */
+  renameStar: (systemId: string, name: string) => boolean;
   /** Shows another of the player's planets. */
   setActiveColony: (id: string) => boolean;
   /** Exchanges Offlinium for metal or food on the planet shown; returns the units received. */
@@ -106,6 +114,20 @@ function isNavigatorOnline(): boolean {
   return typeof navigator !== "undefined" ? navigator.onLine : true;
 }
 
+/**
+ * The report waits for the answer to the question about unobserved time: the
+ * Offlinium of that time is only credited once it is answered.
+ */
+function absenceState(
+  base: User,
+  user: User,
+): Pick<UserStore, "pendingAbsence" | "absenceReport"> {
+  if (user.periodList.unconfirmedGaps.length > 0) {
+    return { pendingAbsence: base, absenceReport: null };
+  }
+  return { pendingAbsence: null, absenceReport: buildAbsenceReport(base, user) };
+}
+
 export const useUser = create<UserStore>((set, get) => {
   /**
    * Applies `change` to an up-to-date copy of the user, then saves. Returns
@@ -136,19 +158,38 @@ export const useUser = create<UserStore>((set, get) => {
     void persist(next);
   }
 
+  /**
+   * What the report needs once `next` replaces `previous`: a long gap between
+   * the two (device asleep with the app open, page hidden) starts a report,
+   * and a report already waiting is made again with the newest state.
+   */
+  function absencePatch(
+    previous: User,
+    next: User,
+    now: number,
+  ): Partial<Pick<UserStore, "pendingAbsence" | "absenceReport">> {
+    const { pendingAbsence, absenceReport } = get();
+    const isAway = now - previous.realTimeSettledAt >= ABSENCE_REPORT_MIN_MS;
+    const base = pendingAbsence ?? (isAway && absenceReport === null ? previous : null);
+    return base ? absenceState(base, next) : {};
+  }
+
   return {
     user: new User(),
     isHydrated: false,
     completedConstructions: [],
+    pendingAbsence: null,
+    absenceReport: null,
+
+    dismissAbsenceReport: () => set({ absenceReport: null }),
 
     hydrate: async () => {
-      const user = prepareLoadedUser(
-        await userRepository.load(),
-        Date.now(),
-        isNavigatorOnline(),
-      );
+      const loaded = await userRepository.load();
+      // Prepared in place: the game as the player left it is kept apart.
+      const base = loaded.clone();
+      const user = prepareLoadedUser(loaded, Date.now(), isNavigatorOnline());
 
-      set({ user, isHydrated: true });
+      set({ user, isHydrated: true, ...absenceState(base, user) });
       await persist(user);
       return user;
     },
@@ -163,6 +204,8 @@ export const useUser = create<UserStore>((set, get) => {
     },
 
     renamePlanet: (name) => update((user) => user.renamePlanet(name)),
+
+    renameStar: (systemId, name) => update((user) => user.renameStar(systemId, name)),
 
     setActiveColony: (id) => update((user) => user.setActiveColony(id)),
 
@@ -238,7 +281,8 @@ export const useUser = create<UserStore>((set, get) => {
     saveUser: () => persist(get().user),
 
     tick: (now) => {
-      const next = get().user.clone();
+      const previous = get().user;
+      const next = previous.clone();
       const completed = next.advance(now, totalOfflineAt(next, now));
       set({
         user: next,
@@ -246,6 +290,7 @@ export const useUser = create<UserStore>((set, get) => {
           completed.length > 0
             ? [...get().completedConstructions, ...completed]
             : get().completedConstructions,
+        ...absencePatch(previous, next, now),
       });
       if (completed.length > 0 || Date.now() - lastSavedAt >= AUTOSAVE_INTERVAL_MS) {
         void persist(next);
@@ -301,13 +346,25 @@ export const useUser = create<UserStore>((set, get) => {
       user.settledOfflineMs = Math.min(user.settledOfflineMs, totalOfflineAt(user, now));
       user.advance(now, totalOfflineAt(user, now));
 
-      set({ user, isHydrated: true, completedConstructions: [] });
+      set({
+        user,
+        isHydrated: true,
+        completedConstructions: [],
+        pendingAbsence: null,
+        absenceReport: null,
+      });
       await persist(user);
     },
 
     resetAll: async () => {
       const user = new User();
-      set({ user, isHydrated: true, completedConstructions: [] });
+      set({
+        user,
+        isHydrated: true,
+        completedConstructions: [],
+        pendingAbsence: null,
+        absenceReport: null,
+      });
       await persist(user);
     },
 
@@ -331,15 +388,19 @@ export const useUser = create<UserStore>((set, get) => {
         user.periodList.resolveUnconfirmedGaps(stayedOffline);
         return true;
       });
+      // The question is answered: the report waiting for it can be told.
+      const { pendingAbsence, user } = get();
+      if (pendingAbsence) set(absenceState(pendingAbsence, user));
     },
 
     // Called when the page is hidden or shown again.
     syncWithStorage: (online, now) => {
-      const user = get().user.clone();
+      const previous = get().user;
+      const user = previous.clone();
       user.periodList.recordObservation(now);
       if (online) user.closeOfflinePeriod(now);
       user.advance(now, totalOfflineAt(user, now));
-      set({ user });
+      set({ user, ...absencePatch(previous, user, now) });
       void persist(user);
       return user;
     },

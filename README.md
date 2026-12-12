@@ -61,6 +61,11 @@ Les règles chiffrées sont regroupées dans `src/models/buildings.ts` et
   navigateur, avec confirmation des absences que l’application n’a pas pu
   observer (plafonnées à 12 h) ;
 - économie en temps réel rattrapée à chaque ouverture, minute par minute ;
+- rapport de retour : après plus de 5 minutes d’absence, une fenêtre résume
+  la production, les chantiers terminés, les vols arrivés, les nouveaux
+  habitants et les succès débloqués. Il n’est pas enregistré : il se calcule en
+  comparant la partie avant et après l’absence (`src/models/absenceReport.ts`),
+  et attend la réponse à la question sur le temps non observé ;
 - huit bâtiments à niveaux, débloqués progressivement, avec tableau détaillé
   des prochains niveaux ;
 - accélération et annulation (remboursement complet) de la construction en
@@ -70,7 +75,10 @@ Les règles chiffrées sont regroupées dans `src/models/buildings.ts` et
   (énergie, personnel, famine, dépôt plein) ;
 - planète et bâtiments en pixel art générés en code : la planète dépend d’une
   graine aléatoire, et les bâtiments changent d’apparence avec leur niveau et
-  le type de planète ;
+  le type de planète. L’image de la planète se tient à côté de son nom, dans
+  les vues Surface et Liste, avec sous le nom une pastille du chef planétaire
+  qui mène à la section Habitants, et un crayon qui ouvre la fenêtre pour
+  renommer la planète ;
 - habitants qui marchent sur la surface, de un à six selon la population ; on
   touche le chef ou un habitant célèbre pour savoir qui c’est ;
 - bâtiments animés, au ralenti quand l’énergie ou le personnel manquent, et
@@ -79,12 +87,14 @@ Les règles chiffrées sont regroupées dans `src/models/buildings.ts` et
 - sphère de Dyson : un chantier d’empire de l’onglet Système, payé en métal et
   ouvert par un spatioport de niveau 5, en dix paliers qui ajoutent chacun 10 %
   d’énergie aux planètes du système d’origine et se voient autour de leur
-  étoile ;
+  étoile ; la sphère achevée fait de la civilisation un type II sur l’échelle de
+  Kardachev ;
 - expéditions de colonisation et de cargo depuis le spatioport, vers les
   planètes du système puis les systèmes voisins, avec portée, temps de vol en
   temps réel et sélecteur de planète ;
 - page Système en trois volets : carte et colonisation, vols (suivi, cargos,
-  explorations), sphère de Dyson ;
+  explorations), sphère de Dyson ; les étoiles des systèmes ouverts se
+  renomment (les planètes libres suivent, les colonies gardent leur nom) ;
 - onglet Empire : les stocks, la production et les alertes de toutes les
   planètes sur un seul écran ;
 - score calculé sur ce que possède l’empire ;
@@ -201,7 +211,7 @@ Tous les tests sont rassemblés dans `tests/`, qui reprend l’organisation de
 - `tests/models/` : logique de jeu. Périodes hors ligne et plafond du temps non
   observé, bâtiments et leurs courbes, économie (énergie, personnel,
   alimentation, dépôt, population), constructions et accélération, Offlinium,
-  expéditions et explorations, spécialités, sphère de Dyson, score, signaux
+  expéditions et explorations, rapport de retour, spécialités, sphère de Dyson, score, signaux
   radar, dessins de la planète et des bâtiments, succès, validation des
   sauvegardes ;
 - `tests/utils/` : fonctions utilitaires (formats, adresses des onglets,

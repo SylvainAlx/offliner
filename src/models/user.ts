@@ -34,7 +34,7 @@ import {
   type ExplorationDiscovery,
 } from "./exploration";
 import { getSlotCost } from "./slots";
-import type { Galaxy, GalaxySystem, StarSystem, SystemPlanet } from "./starSystem";
+import type { Galaxy, GalaxySystem, StarNames, StarSystem, SystemPlanet } from "./starSystem";
 import {
   getExchangeAmount,
   getExchangeQuote,
@@ -226,6 +226,17 @@ const MAX_REPORTS = 10;
 /** Version of the saved data; a save of another version is not loaded. */
 export const SAVE_VERSION = 2;
 
+/** Star names read back from a save: only well-formed ones, a few at most. */
+function loadStarNames(value: unknown): StarNames {
+  if (!isRecord(value)) return {};
+  const names: StarNames = {};
+  for (const [id, name] of Object.entries(value).slice(0, 20)) {
+    const sanitized = sanitizeName(name);
+    if (/^(home|n\d{1,2})$/.test(id) && sanitized) names[id] = sanitized;
+  }
+  return names;
+}
+
 /**
  * The player and their game. Two clocks drive it:
  * - real time (`realTimeSettledAt`): on every colony, constructions, metal,
@@ -257,6 +268,8 @@ export class User {
   /** The radar's journals, newest first. */
   sentSignals: SentSignal[];
   receivedSignals: ReceivedSignal[];
+  /** The names the player gave to stars, by system id. */
+  starNames: StarNames;
   /** Real time up to which every colony has been computed. */
   realTimeSettledAt: number;
   /** Offline time already turned into Offlinium. */
@@ -296,6 +309,7 @@ export class User {
     this.achievements = {};
     this.sentSignals = [];
     this.receivedSignals = [];
+    this.starNames = {};
     this.realTimeSettledAt = now;
     this.settledOfflineMs = 0;
     this.rescueSlotsUnlocked = 0;
@@ -530,11 +544,20 @@ export class User {
     return true;
   }
 
+  /** Gives a name to a star, once its system is open. */
+  renameStar(systemId: string, name: string): boolean {
+    const system = this.galaxy.systems.find((item) => item.id === systemId);
+    const sanitized = sanitizeName(name);
+    if (!system || !sanitized || !this.isSystemOpen(system)) return false;
+    this.starNames = { ...this.starNames, [systemId]: sanitized };
+    return true;
+  }
+
   // --- Expeditions ---------------------------------------------------------
 
   /** The star map, drawn around the starting planet: its system, then the neighbors. */
   get galaxy(): Galaxy {
-    return getGalaxy(this.homeColony.planet);
+    return getGalaxy(this.homeColony.planet, this.starNames);
   }
 
   /** The player's own star system. */
@@ -1206,6 +1229,7 @@ export class User {
     );
     copy.sentSignals = this.sentSignals.map((signal) => ({ ...signal }));
     copy.receivedSignals = this.receivedSignals.map((signal) => ({ ...signal }));
+    copy.starNames = { ...this.starNames };
     copy.realTimeSettledAt = this.realTimeSettledAt;
     copy.settledOfflineMs = this.settledOfflineMs;
     copy.rescueSlotsUnlocked = this.rescueSlotsUnlocked;
@@ -1273,6 +1297,8 @@ export class User {
       MAX_RECEIVED_SIGNALS,
     );
 
+    // A save from before the stars could be named has no names.
+    this.starNames = loadStarNames(parsed.starNames);
     if (isFiniteNumber(parsed.realTimeSettledAt)) {
       this.realTimeSettledAt = parsed.realTimeSettledAt;
     }
