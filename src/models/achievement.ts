@@ -146,8 +146,9 @@ export const ACHIEVEMENT_DEFINITIONS: AchievementDefinition[] = [
   {
     id: "dyson-complete",
     tier: "legendary",
-    title: "Maîtres de l'étoile",
-    description: "Achevez la sphère de Dyson.",
+    title: "Civilisation de type II",
+    description:
+      "Achevez la sphère de Dyson : votre civilisation capte toute l'énergie de son étoile (type II sur l'échelle de Kardachev).",
     category: "Exploration spatiale",
     icon: "☀️",
     target: 10,

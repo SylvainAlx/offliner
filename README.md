@@ -86,7 +86,8 @@ Les règles chiffrées sont regroupées dans `src/models/buildings.ts` et
 - sphère de Dyson : un chantier d’empire de l’onglet Système, payé en métal et
   ouvert par un spatioport de niveau 5, en dix paliers qui ajoutent chacun 10 %
   d’énergie aux planètes du système d’origine et se voient autour de leur
-  étoile ;
+  étoile ; la sphère achevée fait de la civilisation un type II sur l’échelle de
+  Kardachev ;
 - expéditions de colonisation et de cargo depuis le spatioport, vers les
   planètes du système puis les systèmes voisins, avec portée, temps de vol en
   temps réel et sélecteur de planète ;

@@ -591,7 +591,9 @@ export default function Help() {
             <li className={bullet}>
               La sphère se construit à vue autour de l&apos;étoile, dans le ciel de
               la vue Surface et sur la carte du système. Trois succès marquent son
-              avancée.
+              avancée. La sphère achevée, votre civilisation capte toute
+              l&apos;énergie de son étoile : c&apos;est le type II de l&apos;échelle
+              de Kardachev.
             </li>
           </ul>
         </HelpSection>
