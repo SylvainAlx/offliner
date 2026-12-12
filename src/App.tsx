@@ -24,6 +24,7 @@ import { useBackup } from "./stores/backupStore";
 import UnobservedGapPrompt from "./components/UnobservedGapPrompt";
 import { useInstall } from "./stores/installStore";
 import WhatsNewModal from "./components/WhatsNewModal";
+import AbsenceReportModal from "./components/AbsenceReportModal";
 import {
   hasDismissedWelcome,
   rememberWelcomeDismissed,
@@ -192,6 +193,7 @@ function AppContent() {
         }}
       />
       <UnobservedGapPrompt />
+      <AbsenceReportModal />
       <WhatsNewModal />
     </div>
   );

@@ -118,6 +118,73 @@ describe("userStore", () => {
     });
   });
 
+  describe("absence report", () => {
+    async function hydrateAt(stored: UserModel, now: number, online = true) {
+      vi.stubGlobal("navigator", { onLine: online });
+      vi.mocked(userRepository.load).mockResolvedValueOnce(stored);
+      vi.useFakeTimers({ now, toFake: ["Date"] });
+      await useUser.getState().hydrate();
+      vi.useRealTimers();
+    }
+
+    function storedAt(time: number): UserModel {
+      const stored = new UserModel("Joueur", time);
+      stored.realTimeSettledAt = time;
+      return stored;
+    }
+
+    it("tells what happened as soon as the player is back, with nothing to answer", async () => {
+      await hydrateAt(storedAt(T0), T0 + 2 * HOUR);
+      const { absenceReport, pendingAbsence } = useUser.getState();
+      expect(pendingAbsence).toBeNull();
+      expect(absenceReport).toMatchObject({ from: T0, to: T0 + 2 * HOUR });
+      expect(absenceReport?.gains.metal).toBeGreaterThan(0);
+
+      useUser.getState().dismissAbsenceReport();
+      expect(useUser.getState().absenceReport).toBeNull();
+    });
+
+    it("says nothing after a short absence", async () => {
+      await hydrateAt(storedAt(T0), T0 + 2 * 60_000);
+      expect(useUser.getState().absenceReport).toBeNull();
+      expect(useUser.getState().pendingAbsence).toBeNull();
+    });
+
+    it("waits for the answer about unobserved time, then counts its Offlinium", async () => {
+      const stored = storedAt(T0);
+      stored.periodList.openPeriodIfNeeded(T0);
+      await hydrateAt(stored, T0 + 2 * HOUR);
+      expect(useUser.getState().user.periodList.unconfirmedGaps).toHaveLength(1);
+      expect(useUser.getState().absenceReport).toBeNull();
+      expect(useUser.getState().pendingAbsence).not.toBeNull();
+
+      useUser.getState().resolveUnconfirmedGaps(true);
+      const { absenceReport, pendingAbsence } = useUser.getState();
+      expect(pendingAbsence).toBeNull();
+      // A researcher among the inhabitants only adds to the base rate.
+      expect(absenceReport?.gains.offlinium).toBeGreaterThanOrEqual((2 * HOUR) / INTERVAL);
+    });
+
+    it("also reports when the page comes back after a long time hidden", async () => {
+      useUser.setState({ user: storedAt(T0) });
+      useUser.getState().syncWithStorage(true, T0 + 3 * HOUR);
+      expect(useUser.getState().absenceReport).toMatchObject({ from: T0, to: T0 + 3 * HOUR });
+    });
+
+    it("does not report while the player stays on the page", async () => {
+      useUser.setState({ user: storedAt(T0) });
+      for (let second = 1; second <= 5; second += 1) useUser.getState().tick(T0 + second * 1000);
+      expect(useUser.getState().absenceReport).toBeNull();
+      expect(useUser.getState().pendingAbsence).toBeNull();
+    });
+
+    it("forgets the report when the game is reset", async () => {
+      await hydrateAt(storedAt(T0), T0 + 2 * HOUR);
+      await useUser.getState().resetAll();
+      expect(useUser.getState().absenceReport).toBeNull();
+    });
+  });
+
   describe("import and reset", () => {
     const snapshot = {
       name: "Importé",

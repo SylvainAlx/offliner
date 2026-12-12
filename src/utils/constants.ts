@@ -24,6 +24,8 @@ export const OFFLINE_CONFIRMATION_DELAY_MS = 5 * 1000;
 // device asleep) cannot be verified. Beyond this threshold, the player is asked
 // whether they stayed offline; if so, at most the cap is credited per gap.
 export const UNOBSERVED_GAP_THRESHOLD_MS = 15 * 60 * 1000;
+/** Below this absence, the player gets no report on their return. */
+export const ABSENCE_REPORT_MIN_MS = 5 * 60 * 1000;
 export const UNOBSERVED_OFFLINE_CREDIT_CAP_MS = 12 * 60 * 60 * 1000;
 /**
  * Between midnight and NIGHT_END_HOUR (local time), at most

@@ -61,6 +61,11 @@ Les règles chiffrées sont regroupées dans `src/models/buildings.ts` et
   navigateur, avec confirmation des absences que l’application n’a pas pu
   observer (plafonnées à 12 h) ;
 - économie en temps réel rattrapée à chaque ouverture, minute par minute ;
+- rapport de retour : après plus de 5 minutes d’absence, une fenêtre résume
+  la production, les chantiers terminés, les vols arrivés, les nouveaux
+  habitants et les succès débloqués. Il n’est pas enregistré : il se calcule en
+  comparant la partie avant et après l’absence (`src/models/absenceReport.ts`),
+  et attend la réponse à la question sur le temps non observé ;
 - huit bâtiments à niveaux, débloqués progressivement, avec tableau détaillé
   des prochains niveaux ;
 - accélération et annulation (remboursement complet) de la construction en
@@ -201,7 +206,7 @@ Tous les tests sont rassemblés dans `tests/`, qui reprend l’organisation de
 - `tests/models/` : logique de jeu. Périodes hors ligne et plafond du temps non
   observé, bâtiments et leurs courbes, économie (énergie, personnel,
   alimentation, dépôt, population), constructions et accélération, Offlinium,
-  expéditions et explorations, spécialités, sphère de Dyson, score, signaux
+  expéditions et explorations, rapport de retour, spécialités, sphère de Dyson, score, signaux
   radar, dessins de la planète et des bâtiments, succès, validation des
   sauvegardes ;
 - `tests/utils/` : fonctions utilitaires (formats, adresses des onglets,

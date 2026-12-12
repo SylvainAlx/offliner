@@ -20,6 +20,7 @@ import {
   STORAGE_CAPACITY_FACTOR,
 } from "../models/buildings";
 import {
+  ABSENCE_REPORT_MIN_MS,
   CARGO_CAPACITY_PER_LEVEL,
   DYSON_ENERGY_PER_STAGE,
   DYSON_SPACEPORT_LEVEL,
@@ -258,6 +259,15 @@ export default function Help() {
             elle vous demande à votre retour si vous êtes resté hors ligne : ce
             temps n&apos;est compté que si vous répondez oui, dans la limite de{" "}
             {UNOBSERVED_OFFLINE_CREDIT_CAP_MS / 3600000} h par absence.
+          </p>
+          <p className="m-0 rounded-xl bg-(--gray-50) p-3 text-[0.8rem] leading-normal text-(--gray-600)">
+            <strong>Pendant votre absence.</strong> Après plus de{" "}
+            {ABSENCE_REPORT_MIN_MS / 60000} minutes loin du jeu, une fenêtre
+            vous résume à votre retour ce qui s&apos;est passé : la production
+            de vos planètes, les chantiers terminés, les vols arrivés, les
+            nouveaux habitants et les succès débloqués. Si l&apos;application a
+            dû vous demander si vous êtes resté hors ligne, le résumé vient
+            après votre réponse. Il n&apos;est pas conservé une fois fermé.
           </p>
         </HelpSection>
 
