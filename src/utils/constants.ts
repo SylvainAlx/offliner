@@ -106,7 +106,7 @@ export const BASE_WEEKLY_SLOTS = 4;
  * first one this much, each next one SLOT_COST_FACTOR times more. The factor
  * is the depot's: every slot asks for about one more depot level.
  */
-export const SLOT_BASE_COST = 400;
+export const SLOT_BASE_COST = 1000;
 export const SLOT_COST_FACTOR = 1.8;
 
 /** A new inhabitant is put in the spotlight every week of the planet's life. */

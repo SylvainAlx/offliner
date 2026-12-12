@@ -352,32 +352,32 @@ describe("exploration", () => {
 describe("survivor slots", () => {
   it("cost more and more food, with no limit", () => {
     expect(getSlotCost(0)).toBe(SLOT_BASE_COST);
-    expect([1, 2, 3, 4].map(getSlotCost)).toEqual([720, 1296, 2333, 4199]);
+    expect([1, 2, 3, 4].map(getSlotCost)).toEqual([1800, 3240, 5832, 10_498]);
     for (let slot = 1; slot < 30; slot += 1) {
       expect(getSlotCost(slot)).toBeGreaterThan(getSlotCost(slot - 1));
     }
     expect(getSlotsValue(0)).toBe(0);
-    expect(getSlotsValue(3)).toBe(400 + 720 + 1296);
+    expect(getSlotsValue(3)).toBe(1000 + 1800 + 3240);
   });
 
   it("are paid with the food of the chosen planet", () => {
     const user = newExplorer();
     const home = user.homeColony;
-    home.resources.food = 1000;
+    home.resources.food = 1500;
     expect(user.planRescueSlot(home.id)).toMatchObject({
       slots: BASE_RESCUE_SLOTS + 1,
-      cost: { food: 400 },
+      cost: { food: SLOT_BASE_COST },
       blocker: null,
     });
     expect(user.unlockRescueSlot(home.id)).toBe(true);
-    expect(home.resources.food).toBe(600);
+    expect(home.resources.food).toBe(1500 - SLOT_BASE_COST);
     expect(user.rescueSlots).toBe(BASE_RESCUE_SLOTS + 1);
     expect(user.offlinium).toBe(10_000);
 
-    // The next one costs 720: not enough food left.
-    expect(user.planRescueSlot(home.id)).toMatchObject({ cost: { food: 720 }, blocker: "food" });
+    // The next one costs 1800: not enough food left.
+    expect(user.planRescueSlot(home.id)).toMatchObject({ cost: { food: 1800 }, blocker: "food" });
     expect(user.unlockRescueSlot(home.id)).toBe(false);
-    expect(home.resources.food).toBe(600);
+    expect(home.resources.food).toBe(1500 - SLOT_BASE_COST);
     expect(user.rescueSlotsUnlocked).toBe(1);
 
     expect(user.planRescueSlot("nowhere").blocker).toBe("unknownColony");
@@ -403,6 +403,6 @@ describe("survivor slots", () => {
     const user = newExplorer();
     const before = getEmpireValue(user);
     user.rescueSlotsUnlocked = 2;
-    expect(getEmpireValue(user) - before).toBe(400 + 720);
+    expect(getEmpireValue(user) - before).toBe(1000 + 1800);
   });
 });
