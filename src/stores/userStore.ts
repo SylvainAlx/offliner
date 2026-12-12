@@ -25,6 +25,8 @@ export interface UserStore {
   hydrate: () => Promise<User>;
   updateName: (name: string) => void;
   renamePlanet: (name: string) => boolean;
+  /** Names the star of a system the player can reach. */
+  renameStar: (systemId: string, name: string) => boolean;
   /** Shows another of the player's planets. */
   setActiveColony: (id: string) => boolean;
   /** Exchanges Offlinium for metal or food on the planet shown; returns the units received. */
@@ -202,6 +204,8 @@ export const useUser = create<UserStore>((set, get) => {
     },
 
     renamePlanet: (name) => update((user) => user.renamePlanet(name)),
+
+    renameStar: (systemId, name) => update((user) => user.renameStar(systemId, name)),
 
     setActiveColony: (id) => update((user) => user.setActiveColony(id)),
 

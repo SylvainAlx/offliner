@@ -295,6 +295,7 @@ export default function Help() {
             améliorer tout de suite. La planète est dessinée à côté de son
             nom, dans les deux vues (Surface et Liste), avec en dessous le chef
             planétaire : touchez sa pastille pour ouvrir les habitants célèbres.
+            Le crayon à côté du nom permet de renommer la planète affichée.
           </p>
         </HelpSection>
 
@@ -503,7 +504,10 @@ export default function Help() {
             <li className={bullet}>
               <strong>Carte</strong> : les systèmes et leurs planètes, avec leur
               distance, leur température et leurs cases. C&apos;est depuis la fiche
-              d&apos;une planète libre que partent les colons.
+              d&apos;une planète libre que partent les colons. Le crayon à côté
+              du nom d&apos;un système permet de renommer son étoile, dès que
+              le système est ouvert : les planètes libres prennent le nouveau
+              nom, les vôtres gardent le leur.
             </li>
             <li className={bullet}>
               <strong>Vols</strong> : les vaisseaux en route (leur nombre

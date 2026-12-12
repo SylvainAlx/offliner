@@ -282,6 +282,31 @@ export function generateGalaxy(home: Pick<Planet, "seed" | "name" | "fields">): 
   return { systems: [homeSystem, ...neighbors] };
 }
 
+/** The names the player gave to stars, by system id ("home", "n1"…). */
+export type StarNames = Record<string, string>;
+
+/**
+ * The map with the player's star names. The planets nobody lives on follow
+ * their star ("Sol II"); the player's own planet keeps its name.
+ */
+export function applyStarNames(galaxy: Galaxy, names: StarNames): Galaxy {
+  if (Object.keys(names).length === 0) return galaxy;
+  return {
+    ...galaxy,
+    systems: galaxy.systems.map((system) => {
+      const name = names[system.id];
+      if (!name) return system;
+      return {
+        ...system,
+        star: { ...system.star, name },
+        planets: system.planets.map((planet) =>
+          planet.isHome ? planet : { ...planet, name: `${name} ${NUMERALS[planet.orbit]}` },
+        ),
+      };
+    }),
+  };
+}
+
 /** Distance between two systems of the map, in light-years. */
 export function getSystemDistanceLy(from: GalaxySystem, to: GalaxySystem): number {
   return Math.round(Math.hypot(from.x - to.x, from.y - to.y) * 10) / 10;

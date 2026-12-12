@@ -77,7 +77,8 @@ Les règles chiffrées sont regroupées dans `src/models/buildings.ts` et
   graine aléatoire, et les bâtiments changent d’apparence avec leur niveau et
   le type de planète. L’image de la planète se tient à côté de son nom, dans
   les vues Surface et Liste, avec sous le nom une pastille du chef planétaire
-  qui mène à la section Habitants ;
+  qui mène à la section Habitants, et un crayon qui ouvre la fenêtre pour
+  renommer la planète ;
 - habitants qui marchent sur la surface, de un à six selon la population ; on
   touche le chef ou un habitant célèbre pour savoir qui c’est ;
 - bâtiments animés, au ralenti quand l’énergie ou le personnel manquent, et
@@ -92,7 +93,8 @@ Les règles chiffrées sont regroupées dans `src/models/buildings.ts` et
   planètes du système puis les systèmes voisins, avec portée, temps de vol en
   temps réel et sélecteur de planète ;
 - page Système en trois volets : carte et colonisation, vols (suivi, cargos,
-  explorations), sphère de Dyson ;
+  explorations), sphère de Dyson ; les étoiles des systèmes ouverts se
+  renomment (les planètes libres suivent, les colonies gardent leur nom) ;
 - onglet Empire : les stocks, la production et les alertes de toutes les
   planètes sur un seul écran ;
 - score calculé sur ce que possède l’empire ;

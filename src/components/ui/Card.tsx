@@ -4,6 +4,8 @@ interface CardProps {
   children: React.ReactNode;
   ariaLabel?: string;
   title: string;
+  /** Shown right after the title (see CardHeader). */
+  titleAction?: React.ReactNode;
   subtitle?: string;
   /** Shown at the right of the title (see CardHeader). */
   headerAside?: React.ReactNode;
@@ -16,6 +18,7 @@ export default function Card({
   children,
   ariaLabel,
   title,
+  titleAction,
   subtitle,
   headerAside,
   headerExtra,
@@ -28,6 +31,7 @@ export default function Card({
     >
       <CardHeader
         title={title}
+        titleAction={titleAction}
         subtitle={subtitle}
         aside={headerAside}
         extra={headerExtra}

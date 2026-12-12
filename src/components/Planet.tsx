@@ -10,7 +10,7 @@ import PlanetBalance from "./planet/PlanetBalance";
 import OffliniumExchange from "./planet/OffliniumExchange";
 import PopulationPanel from "./planet/PopulationPanel";
 import PlanetLeader from "./planet/PlanetLeader";
-import PlanetIdentity from "./planet/PlanetIdentity";
+import PlanetRename from "./planet/PlanetRename";
 import PlanetSurface from "./planet/PlanetSurface";
 import PlanetViewToggle from "./planet/PlanetViewToggle";
 import {
@@ -36,6 +36,7 @@ export default function Planet({ onOpenInhabitants }: { onOpenInhabitants: () =>
     <Card
       ariaLabel="Planète"
       title={planet.name}
+      titleAction={<PlanetRename />}
       subtitle={`${PLANET_KIND_LABELS[kind]} · ${planet.usedFields} / ${planet.fields} cases`}
       headerExtra={<PlanetLeader onOpenInhabitants={onOpenInhabitants} />}
       headerAside={
@@ -53,7 +54,6 @@ export default function Planet({ onOpenInhabitants }: { onOpenInhabitants: () =>
       <PopulationPanel />
       <PlanetBalance />
       <OffliniumExchange />
-      <PlanetIdentity />
     </Card>
   );
 }

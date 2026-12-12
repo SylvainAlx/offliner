@@ -1,5 +1,7 @@
 interface CardHeaderProps {
   title: string;
+  /** Shown right after the title, on the same line (a button, for instance). */
+  titleAction?: React.ReactNode;
   subtitle?: string;
   /** Shown at the right of the title, on the same line. */
   aside?: React.ReactNode;
@@ -10,6 +12,7 @@ interface CardHeaderProps {
 
 export default function CardHeader({
   title,
+  titleAction,
   subtitle,
   aside,
   extra,
@@ -17,9 +20,12 @@ export default function CardHeader({
 }: CardHeaderProps) {
   const text = (
     <>
-      <h2 className="m-0 mb-1.25 text-gray-900 text-[1.28rem] font-extrabold">
-        {title}
-      </h2>
+      <div className="mb-1.25 flex items-center gap-1.5">
+        <h2 className="m-0 min-w-0 text-gray-900 text-[1.28rem] font-extrabold wrap-break-word">
+          {title}
+        </h2>
+        {titleAction}
+      </div>
       {subtitle && (
         <p className="m-0 text-gray-600 text-[0.82rem] leading-[1.4]">
           {subtitle}
