@@ -9,6 +9,7 @@ import {
   ShareIcon,
 } from "./icons";
 import { useInstallGuide } from "../../hooks/useInstallGuide";
+import { Trans, useTranslation } from "react-i18next";
 
 function Steps({ children }: { children: ReactNode }) {
   return <ol className="m-0 grid list-none gap-2.5 p-0">{children}</ol>;
@@ -28,7 +29,7 @@ function Step({ index, children }: { index: number; children: ReactNode }) {
   );
 }
 
-function Key({ children }: { children: ReactNode }) {
+function Key({ children }: { children?: ReactNode }) {
   return (
     <strong className="inline-flex items-center gap-1 rounded-md bg-(--gray-100) px-1.5 py-px font-semibold text-(--gray-900)">
       {children}
@@ -38,6 +39,7 @@ function Key({ children }: { children: ReactNode }) {
 
 /** Platform-specific instructions to install Offliner as an app. */
 export default function InstallSteps() {
+  const { t } = useTranslation("install");
   const {
     platform,
     canPrompt,
@@ -58,10 +60,9 @@ export default function InstallSteps() {
       >
         <CheckIcon />
         <div>
-          <p className="m-0 font-extrabold">Offliner est installé.</p>
+          <p className="m-0 font-extrabold">{t("steps.installed")}</p>
           <p className="m-0 mt-1 text-[0.84rem] text-(--gray-700)">
-            Ouvrez-le désormais depuis votre écran d&apos;accueil ou la liste de
-            vos applications.
+            {t("steps.openFromHome")}
           </p>
         </div>
       </div>
@@ -74,24 +75,26 @@ export default function InstallSteps() {
         (canPrompt ? (
           <div className="grid gap-2">
             <Button onClick={() => void install()} className="w-full">
-              Installer Offliner
+              {t("steps.install")}
             </Button>
             <p className="m-0 text-center text-[0.76rem] text-(--gray-600)">
-              Gratuit, sans passer par un store, en quelques secondes.
+              {t("steps.free")}
             </p>
           </div>
         ) : (
           <Steps>
             <Step index={1}>
-              Touchez le menu <Key><MoreVerticalIcon /></Key> du navigateur, en
-              haut à droite.
+              <Trans
+                t={t}
+                i18nKey="steps.android1"
+                components={{ menu: <Key><MoreVerticalIcon /></Key> }}
+              />
             </Step>
             <Step index={2}>
-              Choisissez <Key>Installer l&apos;application</Key> ou{" "}
-              <Key>Ajouter à l&apos;écran d&apos;accueil</Key>.
+              <Trans t={t} i18nKey="steps.android2" components={{ key: <Key /> }} />
             </Step>
             <Step index={3}>
-              Confirmez, puis ouvrez Offliner depuis votre écran d&apos;accueil.
+              {t("steps.android3")}
             </Step>
           </Steps>
         ))}
@@ -99,17 +102,24 @@ export default function InstallSteps() {
       {platform === "ios" && (
         <Steps>
           <Step index={1}>
-            Touchez <Key><ShareIcon /> Partager</Key>. Sur iOS 26, il se trouve
-            dans le menu <Key><MoreHorizontalIcon /></Key> à côté de la barre
-            d&apos;adresse.
+            <Trans
+              t={t}
+              i18nKey="steps.ios1"
+              components={{
+                share: <Key><ShareIcon /> {t("steps.iosShare")}</Key>,
+                more: <Key><MoreHorizontalIcon /></Key>,
+              }}
+            />
           </Step>
           <Step index={2}>
-            Faites défiler et touchez{" "}
-            <Key><AddToHomeIcon /> Sur l&apos;écran d&apos;accueil</Key>.
+            <Trans
+              t={t}
+              i18nKey="steps.ios2"
+              components={{ home: <Key><AddToHomeIcon /> {t("steps.iosHome")}</Key> }}
+            />
           </Step>
           <Step index={3}>
-            Laissez <Key>Ouvrir comme app web</Key> activé, puis touchez{" "}
-            <Key>Ajouter</Key>.
+            <Trans t={t} i18nKey="steps.ios3" components={{ key: <Key /> }} />
           </Step>
         </Steps>
       )}
@@ -117,22 +127,26 @@ export default function InstallSteps() {
       {platform === "in-app" && (
         <>
           <p className="m-0 text-[0.86rem] leading-normal text-(--gray-700)">
-            Vous êtes dans le navigateur intégré d&apos;une autre application,
-            qui ne permet pas d&apos;installer Offliner.
+            {t("steps.inApp")}
           </p>
           <Steps>
             <Step index={1}>
-              Touchez le menu <Key><MoreHorizontalIcon /></Key> ou{" "}
-              <Key><MoreVerticalIcon /></Key> de cette application.
+              <Trans
+                t={t}
+                i18nKey="steps.inApp1"
+                components={{
+                  more: <Key><MoreHorizontalIcon /></Key>,
+                  menu: <Key><MoreVerticalIcon /></Key>,
+                }}
+              />
             </Step>
             <Step index={2}>
-              Choisissez <Key>Ouvrir dans le navigateur</Key> (Safari ou
-              Chrome).
+              <Trans t={t} i18nKey="steps.inApp2" components={{ key: <Key /> }} />
             </Step>
-            <Step index={3}>Suivez ensuite le guide d&apos;installation.</Step>
+            <Step index={3}>{t("steps.inApp3")}</Step>
           </Steps>
           <Button onClick={() => void copyLink()} color="var(--green-solid)" className="w-full">
-            Copier le lien
+            {t("steps.copyLink")}
           </Button>
         </>
       )}
@@ -145,15 +159,14 @@ export default function InstallSteps() {
           </div>
           <div className="grid gap-2 text-[0.86rem] leading-normal text-(--gray-700)">
             <p className="m-0">
-              Scannez ce code avec l&apos;appareil photo de votre téléphone pour
-              y ouvrir Offliner : le guide d&apos;installation s&apos;affichera.
+              {t("steps.scan")}
             </p>
             <p className="m-0 font-mono text-[0.78rem] break-all text-(--gray-600)">
               {appUrl}
             </p>
             {canPrompt && (
               <Button onClick={() => void install()} color="var(--green-solid)">
-                Installer aussi sur cet ordinateur
+                {t("steps.installDesktop")}
               </Button>
             )}
           </div>
@@ -164,12 +177,10 @@ export default function InstallSteps() {
       {platform === "ios" && hasProgress && (
         <div className="grid gap-2 rounded-[14px] border border-amber-200 bg-amber-50 p-3.5 text-[0.8rem] leading-normal text-amber-900">
           <p className="m-0">
-            Sur iPhone, l&apos;app installée peut ne pas retrouver la progression
-            faite dans le navigateur. Exportez-la maintenant, puis importez-la
-            dans l&apos;app (Compte › Données du compte).
+            {t("steps.iosProgress")}
           </p>
           <Button onClick={() => void exportProgress()} color="var(--warning-solid)">
-            Exporter ma progression
+            {t("steps.exportProgress")}
           </Button>
         </div>
       )}

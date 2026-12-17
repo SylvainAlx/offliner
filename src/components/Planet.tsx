@@ -2,7 +2,6 @@ import { useMemo, useState } from "react";
 import Card from "./ui/Card";
 import { useActiveColony } from "../stores/userStore";
 import { getPlanetKind } from "../models/planet";
-import { PLANET_KIND_LABELS } from "../utils/planetSprite";
 import PlanetSprite from "./PlanetSprite";
 import ConstructionInProgress from "./planet/ConstructionInProgress";
 import BuildingGrid from "./planet/BuildingGrid";
@@ -18,8 +17,11 @@ import {
   savePlanetView,
   type PlanetView,
 } from "./planet/planetView";
+import { planetKindLabel } from "../i18n/labels";
+import { useTranslation } from "react-i18next";
 
 export default function Planet({ onOpenInhabitants }: { onOpenInhabitants: () => void }) {
+  const { t } = useTranslation("planet");
   const planet = useActiveColony().planet;
   const kind = useMemo(
     () => getPlanetKind({ seed: planet.seed, kind: planet.kind }),
@@ -34,10 +36,14 @@ export default function Planet({ onOpenInhabitants }: { onOpenInhabitants: () =>
 
   return (
     <Card
-      ariaLabel="Planète"
+      ariaLabel={t("aria")}
       title={planet.name}
       titleAction={<PlanetRename />}
-      subtitle={`${PLANET_KIND_LABELS[kind]} · ${planet.usedFields} / ${planet.fields} cases`}
+      subtitle={t("subtitle", {
+        kind: planetKindLabel(kind),
+        used: planet.usedFields,
+        fields: planet.fields,
+      })}
       headerExtra={<PlanetLeader onOpenInhabitants={onOpenInhabitants} />}
       headerAside={
         <PlanetSprite

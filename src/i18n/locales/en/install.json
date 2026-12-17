@@ -1,0 +1,60 @@
+{
+  "banner": {
+    "aria": "Install Offliner",
+    "desktop": "Offliner is made for your phone.",
+    "browser": "You are playing in the browser: install Offliner as an app.",
+    "openOnMobile": "Open on mobile",
+    "install": "Install",
+    "dismiss": "Hide this reminder",
+    "desktopTitle": "Open Offliner on your phone",
+    "installTitle": "Install Offliner",
+    "quick": "It only takes a few seconds."
+  },
+  "guide": {
+    "titles": {
+      "ios": "Add Offliner to your home screen",
+      "android": "Install Offliner on your phone",
+      "in-app": "Open Offliner in your browser",
+      "desktop": "Offliner is meant for your phone"
+    },
+    "intro": "Offliner is designed to be installed as an app: your planet keeps you company every time you put your phone down.",
+    "benefits": {
+      "oneTap": "Opens in one tap from the home screen, full screen.",
+      "offline": "Works without a connection, even in airplane mode.",
+      "tabs": "No longer gets lost among your tabs."
+    },
+    "stepsAria": "Installation steps",
+    "continueHere": "Continue here for now",
+    "continueBrowser": "Continue in the browser"
+  },
+  "steps": {
+    "installed": "Offliner is installed.",
+    "openFromHome": "From now on, open it from your home screen or your app list.",
+    "install": "Install Offliner",
+    "free": "Free, without going through a store, in a few seconds.",
+    "android1": "Tap the browser's <menu/> menu, at the top right.",
+    "android2": "Choose <key>Install app</key> or <key>Add to Home screen</key>.",
+    "android3": "Confirm, then open Offliner from your home screen.",
+    "ios1": "Tap <share/>. On iOS 26, it is in the <more/> menu next to the address bar.",
+    "iosShare": "Share",
+    "ios2": "Scroll down and tap <home/>.",
+    "iosHome": "Add to Home Screen",
+    "ios3": "Leave <key>Open as Web App</key> on, then tap <key>Add</key>.",
+    "inApp": "You are in another app's built-in browser, which cannot install Offliner.",
+    "inApp1": "Tap this app's <more/> or <menu/> menu.",
+    "inApp2": "Choose <key>Open in browser</key> (Safari or Chrome).",
+    "inApp3": "Then follow the installation guide.",
+    "copyLink": "Copy the link",
+    "scan": "Scan this code with your phone's camera to open Offliner there: the installation guide will show up.",
+    "installDesktop": "Also install on this computer",
+    "iosProgress": "On iPhone, the installed app may not find the progress made in the browser. Export it now, then import it in the app (Account › Account data).",
+    "exportProgress": "Export my progress"
+  },
+  "feedback": {
+    "dismissed": "Installation cancelled. You can try again at any time.",
+    "copied": "Link copied.",
+    "copyThis": "Copy this link: {{url}}",
+    "nothing": "No progress to export.",
+    "exported": "Backup exported. Then import it in the installed app (Account › Account data)."
+  }
+}

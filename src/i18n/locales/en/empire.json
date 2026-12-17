@@ -1,0 +1,19 @@
+{
+  "title": "Empire",
+  "subtitle": "The resources and production of all your planets, added up.",
+  "siteFree": "Construction site free",
+  "endsIn": "· done in",
+  "total_one": "Empire total · {{count}} planet",
+  "total_other": "Empire total · {{count}} planets",
+  "food": "{{rate}} ({{produced}} produced, {{eaten}} eaten)",
+  "offline": "{{rate}} offline",
+  "energy": "Energy",
+  "energyDetail": "produced − used",
+  "population": "Population",
+  "dyson": "Dyson sphere",
+  "dysonStage": "Stage {{stage}} / {{stages}}",
+  "dysonDetail": "+{{percent}} energy in the home system",
+  "home": "Home planet",
+  "open": "Open the planet",
+  "depotFull": "{{rate}} · depot full"
+}

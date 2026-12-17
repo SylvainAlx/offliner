@@ -6,8 +6,10 @@ import { userRepository } from "../services/userRepository";
 import { SAVE_VERSION } from "../models/user";
 import { MAX_BACKUP_FILE_BYTES } from "../utils/constants";
 import { downloadJson, getBackupFileName } from "../utils/download";
+import { useTranslation } from "react-i18next";
 
 export function useDataBackup() {
+  const { t } = useTranslation("account");
   const saveUser = useUser((state) => state.saveUser);
   const importFromSnapshot = useUser((state) => state.importFromSnapshot);
   const resetAll = useUser((state) => state.resetAll);
@@ -56,7 +58,7 @@ export function useDataBackup() {
     if (!data) {
       setFeedback({
         kind: "error",
-        message: "Impossible de lire les données du compte.",
+        message: t("data.feedback.readError"),
       });
       return;
     }
@@ -67,7 +69,7 @@ export function useDataBackup() {
 
     setFeedback({
       kind: "success",
-      message: "Sauvegarde exportée. Conservez ce fichier précieusement.",
+      message: t("data.feedback.exported"),
     });
   }
 
@@ -79,7 +81,7 @@ export function useDataBackup() {
     if (file.size > MAX_BACKUP_FILE_BYTES) {
       setFeedback({
         kind: "error",
-        message: "Ce fichier est trop volumineux pour être une sauvegarde Offliner.",
+        message: t("data.feedback.tooLarge"),
       });
       return;
     }
@@ -97,20 +99,20 @@ export function useDataBackup() {
       markBackedUp(Date.now());
       setFeedback({
         kind: "success",
-        message: "Compte restauré avec succès.",
+        message: t("data.feedback.restored"),
       });
     } catch (error) {
       if (error instanceof Error && error.message === "format") {
         setFeedback({
           kind: "error",
-          message: "Ce fichier ne ressemble pas à une sauvegarde Offliner.",
+          message: t("data.feedback.notBackup"),
         });
         return;
       }
 
       setFeedback({
         kind: "error",
-        message: "Import impossible. Vérifiez le fichier et réessayez.",
+        message: t("data.feedback.importError"),
       });
     }
   }
@@ -123,7 +125,7 @@ export function useDataBackup() {
     clearBackupHistory();
     setFeedback({
       kind: "success",
-      message: "Compte effacé avec succès.",
+      message: t("data.feedback.cleared"),
     });
   }
 

@@ -1,0 +1,45 @@
+{
+  "types": {
+    "metalMine": {
+      "label": "Mine de métal",
+      "description": "Extrait du métal en continu, en temps réel."
+    },
+    "farm": {
+      "label": "Ferme",
+      "description": "Produit l'alimentation qui nourrit les habitants."
+    },
+    "reactor": {
+      "label": "Réacteur",
+      "description": "Produit l'énergie dont les autres bâtiments ont besoin."
+    },
+    "depot": {
+      "label": "Dépôt",
+      "description": "Stocke le métal et l'alimentation. Au-delà de sa capacité, ce qui est produit est perdu. L'Offlinium n'est jamais plafonné."
+    },
+    "laboratory": {
+      "label": "Laboratoire",
+      "description": "Augmente l'Offlinium gagné hors ligne de 25 % par niveau."
+    },
+    "habitat": {
+      "label": "Habitat",
+      "description": "Loge les habitants : chaque niveau augmente la population maximale."
+    },
+    "spaceport": {
+      "label": "Spatioport",
+      "description": "Ouvre le système planétaire et lance les expéditions : chaque niveau porte 0,5 UA plus loin et ajoute 2 000 de capacité au cargo."
+    },
+    "radar": {
+      "label": "Radar",
+      "description": "Émet des signaux vers l'espace et capte ceux des autres planètes : chaque niveau permet un message plus long. Il guide aussi les explorations qui partent d'ici : elles reviennent moins souvent à vide."
+    }
+  },
+  "requirement": "{{building}} niv. {{level}}",
+  "effects": {
+    "production": "+{{amount}} {{icon}}/h",
+    "bonus": "+{{percent}} % {{icon}}",
+    "spaceportRange": "Portée {{range}} UA · cargo {{cargo}}",
+    "spaceportNeighbors_one": "Tout le système + {{count}} voisin · cargo {{cargo}}",
+    "spaceportNeighbors_other": "Tout le système + {{count}} voisins · cargo {{cargo}}",
+    "radar": "Messages de {{length}} caractères · {{chance}} d'explorations vides"
+  }
+}

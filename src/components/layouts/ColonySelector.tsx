@@ -1,12 +1,15 @@
 import { useUser } from "../../stores/userStore";
 import PlanetSprite from "../PlanetSprite";
 import { BUILDINGS } from "../../models/buildings";
+import { buildingLevelLabel } from "../../i18n/labels";
+import { useTranslation } from "react-i18next";
 
 /**
  * The player's planets, to choose the one shown. Hidden while there is only
  * the starting planet. Each option tells what its planet is building.
  */
 export default function ColonySelector() {
+  const { t } = useTranslation("layout");
   const user = useUser((state) => state.user);
   const setActiveColony = useUser((state) => state.setActiveColony);
   if (user.colonies.length <= 1) return null;
@@ -21,7 +24,7 @@ export default function ColonySelector() {
       />
       <select
         className="min-h-9 w-full max-w-72 min-w-0 cursor-pointer rounded-full shadow-(--shadow-sm) bg-(--surface) px-3 text-[0.78rem] font-bold text-(--gray-900) outline-offset-1 focus:outline-2 focus:outline-(--accent-border)"
-        aria-label="Planète affichée"
+        aria-label={t("colonySelector.label")}
         value={user.activeColonyId}
         onChange={(event) => setActiveColony(event.target.value)}
       >
@@ -32,8 +35,8 @@ export default function ColonySelector() {
               {colony.id === user.homeColonyId ? "🏠 " : ""}
               {colony.planet.name} ·{" "}
               {construction
-                ? `${BUILDINGS[construction.type].icon} ${BUILDINGS[construction.type].label} niv. ${construction.targetLevel}`
-                : "💤 chantier libre"}
+                ? `${BUILDINGS[construction.type].icon} ${buildingLevelLabel(construction.type, construction.targetLevel)}`
+                : t("colonySelector.idle")}
             </option>
           );
         })}

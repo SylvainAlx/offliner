@@ -1,0 +1,265 @@
+{
+  "categories": {
+    "score": {
+      "name": "Score",
+      "description": "1 point pour 1000 ressources investies"
+    },
+    "planet": {
+      "name": "Planète",
+      "description": "Bâtiments et population"
+    },
+    "space": {
+      "name": "Exploration spatiale",
+      "description": "Expéditions, colonies et cargos"
+    },
+    "inhabitants": {
+      "name": "Habitants",
+      "description": "Le chef et les habitants de la semaine"
+    },
+    "community": {
+      "name": "Communauté",
+      "description": "Signaux échangés avec d'autres joueurs"
+    },
+    "offline": {
+      "name": "Temps hors ligne",
+      "description": "Temps passé déconnecté"
+    },
+    "streak": {
+      "name": "Régularité",
+      "description": "Déconnexions jour après jour"
+    }
+  },
+  "tiers": {
+    "bronze": "Bronze",
+    "silver": "Argent",
+    "gold": "Or",
+    "legendary": "Légendaire"
+  },
+  "items": {
+    "score-ten": {
+      "title": "Premiers points",
+      "description": "Atteignez 10 points de score."
+    },
+    "score-hundred": {
+      "title": "Empire naissant",
+      "description": "Atteignez 100 points de score."
+    },
+    "score-thousand": {
+      "title": "Puissance planétaire",
+      "description": "Atteignez 1 000 points de score."
+    },
+    "score-ten-thousand": {
+      "title": "Légende des étoiles",
+      "description": "Atteignez 10 000 points de score."
+    },
+    "score-hundred-thousand": {
+      "title": "Hégémonie galactique",
+      "description": "Atteignez 100 000 points de score."
+    },
+    "dyson-first": {
+      "title": "Premiers panneaux",
+      "description": "Terminez le premier palier de la sphère de Dyson."
+    },
+    "dyson-half": {
+      "title": "Étoile à demi voilée",
+      "description": "Atteignez le palier 5 de la sphère de Dyson."
+    },
+    "dyson-complete": {
+      "title": "Civilisation de type II",
+      "description": "Achevez la sphère de Dyson : votre civilisation capte toute l'énergie de son étoile (type II sur l'échelle de Kardachev)."
+    },
+    "first-building": {
+      "title": "Premières fondations",
+      "description": "Terminez votre premier bâtiment."
+    },
+    "village": {
+      "title": "Premiers foyers",
+      "description": "Construisez l'habitat pour loger vos colons."
+    },
+    "laboratory": {
+      "title": "Esprit scientifique",
+      "description": "Construisez le laboratoire."
+    },
+    "city": {
+      "title": "Quartiers animés",
+      "description": "Montez l'habitat au niveau 6."
+    },
+    "population-hundred": {
+      "title": "Centaine",
+      "description": "Atteignez 100 habitants, toutes planètes confondues."
+    },
+    "mine-ten": {
+      "title": "Filon profond",
+      "description": "Montez la mine de métal au niveau 10."
+    },
+    "farm-ten": {
+      "title": "Greniers pleins",
+      "description": "Montez la ferme au niveau 10."
+    },
+    "reactor-ten": {
+      "title": "Cœur nucléaire",
+      "description": "Montez le réacteur au niveau 10."
+    },
+    "builder": {
+      "title": "Bâtisseur",
+      "description": "Cumulez 50 niveaux de bâtiments sur vos planètes."
+    },
+    "population-five-hundred": {
+      "title": "Cité florissante",
+      "description": "Atteignez 500 habitants, toutes planètes confondues."
+    },
+    "academy": {
+      "title": "Académie des sciences",
+      "description": "Montez le laboratoire au niveau 5."
+    },
+    "metropolis": {
+      "title": "Horizon urbain",
+      "description": "Montez l'habitat au niveau 11."
+    },
+    "population-thousand": {
+      "title": "Mille âmes",
+      "description": "Atteignez 1 000 habitants, toutes planètes confondues."
+    },
+    "mine-twenty": {
+      "title": "Noyau planétaire",
+      "description": "Montez la mine de métal au niveau 20."
+    },
+    "architect": {
+      "title": "Architecte planétaire",
+      "description": "Cumulez 150 niveaux de bâtiments sur vos planètes."
+    },
+    "spaceport": {
+      "title": "Vers les étoiles",
+      "description": "Construisez le spatioport et découvrez votre système planétaire."
+    },
+    "first-expedition": {
+      "title": "Premier envol",
+      "description": "Lancez votre première expédition."
+    },
+    "first-colony": {
+      "title": "Nouveau monde",
+      "description": "Fondez votre première colonie."
+    },
+    "first-cargo": {
+      "title": "Ligne commerciale",
+      "description": "Livrez un premier cargo à l'une de vos planètes."
+    },
+    "distant-city": {
+      "title": "Colonie prospère",
+      "description": "Montez l'habitat d'une colonie au niveau 6."
+    },
+    "expeditions-twenty-five": {
+      "title": "Flotte rodée",
+      "description": "Lancez 25 expéditions."
+    },
+    "space-bridge": {
+      "title": "Pont spatial",
+      "description": "Livrez 50 000 unités de métal et d'alimentation par cargo."
+    },
+    "full-range": {
+      "title": "Portée maximale",
+      "description": "Montez un spatioport au niveau 6 : tout le système est à portée."
+    },
+    "interstellar-colony": {
+      "title": "Au-delà de l'étoile",
+      "description": "Fondez une colonie dans un système voisin."
+    },
+    "galaxy-wide": {
+      "title": "Maîtres de la carte",
+      "description": "Possédez une planète dans chacun des 5 systèmes de la carte stellaire."
+    },
+    "star-empire": {
+      "title": "Empire stellaire",
+      "description": "Possédez 3 colonies en plus de votre planète de départ."
+    },
+    "radar": {
+      "title": "À l'écoute",
+      "description": "Construisez le radar."
+    },
+    "first-signal": {
+      "title": "Premier signal",
+      "description": "Émettez un signal vers l'espace."
+    },
+    "first-contact": {
+      "title": "Contact établi",
+      "description": "Captez le signal de la planète d'un autre joueur."
+    },
+    "galactic-network": {
+      "title": "Réseau galactique",
+      "description": "Captez 10 signaux venus d'autres planètes."
+    },
+    "voice-of-the-stars": {
+      "title": "Voix des étoiles",
+      "description": "Émettez 25 signaux."
+    },
+    "leader-story": {
+      "title": "Biographe",
+      "description": "Donnez un nom, un titre et une histoire à votre chef planétaire."
+    },
+    "first-notable": {
+      "title": "Habitant de la semaine",
+      "description": "Accueillez votre premier habitant de la semaine."
+    },
+    "chronicler": {
+      "title": "Chroniqueur",
+      "description": "Racontez l'histoire de 10 habitants de la semaine."
+    },
+    "colony-memory": {
+      "title": "Mémoire de la colonie",
+      "description": "Accueillez 12 habitants de la semaine."
+    },
+    "offline-hour": {
+      "title": "Première heure",
+      "description": "Cumulez une heure passée hors ligne."
+    },
+    "offline-day": {
+      "title": "Journée déconnectée",
+      "description": "Cumulez 24 heures passées hors ligne."
+    },
+    "offline-week": {
+      "title": "Maître du temps",
+      "description": "Cumulez une semaine passée hors ligne."
+    },
+    "offline-month": {
+      "title": "Ermite numérique",
+      "description": "Cumulez 30 jours passés hors ligne."
+    },
+    "offline-hundred-days": {
+      "title": "Légende déconnectée",
+      "description": "Cumulez 100 jours passés hors ligne."
+    },
+    "offline-days-three": {
+      "title": "Régulier",
+      "description": "Passez hors ligne pendant trois jours différents."
+    },
+    "offline-streak-seven": {
+      "title": "Rituel quotidien",
+      "description": "Passez hors ligne au moins une fois pendant sept jours consécutifs."
+    },
+    "offline-days-thirty": {
+      "title": "Habitué",
+      "description": "Passez hors ligne pendant 30 jours différents."
+    },
+    "offline-streak-thirty": {
+      "title": "Un mois sans faille",
+      "description": "Passez hors ligne au moins une fois pendant 30 jours consécutifs."
+    },
+    "offline-days-hundred": {
+      "title": "Centenaire",
+      "description": "Passez hors ligne pendant 100 jours différents."
+    }
+  },
+  "ui": {
+    "title": "Succès",
+    "subtitle": "Chaque étape franchie donne une nouvelle raison de rester déconnecté.",
+    "unlocked_one": "{{count}} succès débloqué sur {{total}}",
+    "unlocked_other": "{{count}} succès débloqués sur {{total}}",
+    "claimAll": "Tout réclamer : +{{amount}} {{icon}}",
+    "rewardReceived": " · récompense reçue",
+    "done": "Débloqué",
+    "inProgress": "En cours",
+    "progress": "Progression : {{progress}}",
+    "claimAria": "Réclamer {{amount}} Offlinium pour « {{title}} »",
+    "claim": "Réclamer +{{amount}} {{icon}}"
+  }
+}

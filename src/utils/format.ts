@@ -1,6 +1,9 @@
+import i18n from "i18next";
+import { getLanguage } from "../i18n/locale";
+
 function formatDate(date: Date | null): string {
   if (!date) return "—";
-  return new Intl.DateTimeFormat("fr-FR", {
+  return new Intl.DateTimeFormat(getLanguage(), {
     hour: "2-digit",
     minute: "2-digit",
     second: "2-digit",
@@ -8,7 +11,7 @@ function formatDate(date: Date | null): string {
 }
 
 function formatDateTime(ts: number): string {
-  return new Intl.DateTimeFormat("fr-FR", {
+  return new Intl.DateTimeFormat(getLanguage(), {
     day: "2-digit",
     month: "2-digit",
     hour: "2-digit",
@@ -17,7 +20,7 @@ function formatDateTime(ts: number): string {
 }
 
 function formatDay(ts: number): string {
-  const value = new Intl.DateTimeFormat("fr-FR", {
+  const value = new Intl.DateTimeFormat(getLanguage(), {
     weekday: "long",
     day: "numeric",
     month: "long",
@@ -26,23 +29,24 @@ function formatDay(ts: number): string {
 }
 
 function formatMonth(ts: number): string {
-  const value = new Intl.DateTimeFormat("fr-FR", {
+  const value = new Intl.DateTimeFormat(getLanguage(), {
     month: "long",
     year: "numeric",
   }).format(new Date(ts));
   return value.charAt(0).toUpperCase() + value.slice(1);
 }
 
-/** "aujourd'hui", "hier", "il y a 3 jours": calendar days, local time. */
+/** "today", "yesterday", "3 days ago" in the language shown: calendar days, local time. */
 function formatDaysAgo(ts: number, now: number): string {
   const startOfDay = (value: number) => {
     const date = new Date(value);
     return new Date(date.getFullYear(), date.getMonth(), date.getDate()).getTime();
   };
   const days = Math.round((startOfDay(now) - startOfDay(ts)) / (24 * 60 * 60 * 1000));
-  if (days <= 0) return "aujourd'hui";
-  if (days === 1) return "hier";
-  return `il y a ${days} jours`;
+  return new Intl.RelativeTimeFormat(getLanguage(), { numeric: "auto" }).format(
+    -Math.max(0, days),
+    "day",
+  );
 }
 
 function formatDuration(ms: number): string {
@@ -65,12 +69,28 @@ function formatDuration(ms: number): string {
 export function formatSigned(value: number): string {
   const units = Math.floor(Math.abs(value));
   if (units === 0) return "0";
-  return `${value > 0 ? "+" : "−"}${units.toLocaleString("fr-FR")}`;
+  return `${value > 0 ? "+" : "−"}${units.toLocaleString(getLanguage())}`;
 }
 
-/** A chance in percent with at most one decimal: "11,1 %". */
+/** A chance in percent with at most one decimal: "11,1 %", "11.1%". */
 export function formatChance(percent: number): string {
-  return `${percent.toLocaleString("fr-FR", { maximumFractionDigits: 1 })} %`;
+  return new Intl.NumberFormat(getLanguage(), {
+    style: "percent",
+    maximumFractionDigits: 1,
+  }).format(percent / 100);
+}
+
+/** A share as a whole percentage: 0.85 gives "85 %" or "85%". */
+export function formatPercent(share: number): string {
+  return new Intl.NumberFormat(getLanguage(), {
+    style: "percent",
+    maximumFractionDigits: 0,
+  }).format(share);
+}
+
+/** "métal et alimentation", "metal and food". */
+export function formatList(items: string[]): string {
+  return new Intl.ListFormat(getLanguage(), { type: "conjunction" }).format(items);
 }
 
 export const formatCountdown =(milliseconds: number): string => {
@@ -87,21 +107,23 @@ export const formatCountdown =(milliseconds: number): string => {
 /** A rounded length of time, such as "35 min" or "2 h 05". */
 function formatLength(ms: number): string {
   const totalMinutes = Math.round(ms / 60_000);
-  if (totalMinutes < 1) return "moins d'une minute";
+  if (totalMinutes < 1) return i18n.t("format:lessThanMinute");
   const hours = Math.floor(totalMinutes / 60);
   const minutes = totalMinutes % 60;
-  if (hours === 0) return `${minutes} min`;
-  if (minutes === 0) return `${hours} h`;
-  return `${hours} h ${String(minutes).padStart(2, "0")}`;
+  if (hours === 0) return i18n.t("format:minutes", { minutes });
+  if (minutes === 0) return i18n.t("format:hours", { hours });
+  return i18n.t("format:hoursMinutes", { hours, minutes: String(minutes).padStart(2, "0") });
 }
 
-/** A wait counted in days, such as "3 j 04 h", or in hours below a day. */
+/** A wait counted in days, such as "3 j 04 h" or "3 d 04 h", or in hours below a day. */
 function formatWait(ms: number): string {
   const totalHours = Math.floor(Math.max(0, ms) / 3_600_000);
   if (totalHours < 24) return formatLength(ms);
   const days = Math.floor(totalHours / 24);
   const hours = totalHours % 24;
-  return hours === 0 ? `${days} j` : `${days} j ${String(hours).padStart(2, "0")} h`;
+  return hours === 0
+    ? i18n.t("format:days", { days })
+    : i18n.t("format:daysHours", { days, hours: String(hours).padStart(2, "0") });
 }
 
 export {

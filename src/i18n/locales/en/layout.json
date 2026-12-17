@@ -1,0 +1,61 @@
+{
+  "openMenu": "Open the menu",
+  "closeMenu": "Close the menu",
+  "mainNavigation": "Main navigation",
+  "navigation": "Navigation",
+  "countdown": {
+    "label": "Recording the period in",
+    "seconds": "{{seconds}} s",
+    "hint": "Stay offline to confirm it."
+  },
+  "sections": {
+    "planet": {
+      "label": "Planet",
+      "description": "Buildings and resources"
+    },
+    "empire": {
+      "label": "Empire",
+      "description": "All your planets at a glance"
+    },
+    "inhabitants": {
+      "label": "Inhabitants",
+      "description": "Leader and notables"
+    },
+    "system": {
+      "label": "System",
+      "description": "Your system and its neighbors",
+      "locked": "Build the spaceport",
+      "lockedStatus": "locked, build the spaceport"
+    },
+    "radar": {
+      "label": "Communications",
+      "description": "Signals between players",
+      "locked": "Build the radar",
+      "lockedStatus": "locked, build the radar"
+    },
+    "achievements": {
+      "label": "Achievements",
+      "description": "Your milestones and records"
+    },
+    "account": {
+      "label": "Account",
+      "description": "Profile, status and tracking"
+    },
+    "help": {
+      "label": "Help",
+      "description": "The rules of Offliner"
+    },
+    "support": {
+      "label": "Contact and support",
+      "description": "Your feedback and donations"
+    }
+  },
+  "colonySelector": {
+    "label": "Planet shown",
+    "idle": "💤 no construction"
+  },
+  "radarLocked": {
+    "subtitle": "Build the radar to exchange signals with other players.",
+    "purpose": "The radar sends signals into space and picks up those of other players' planets, without a server."
+  }
+}

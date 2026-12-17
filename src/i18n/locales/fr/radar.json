@@ -1,0 +1,60 @@
+{
+  "title": "Communications",
+  "subtitle": "Échangez des signaux avec les planètes d'autres joueurs, sans serveur.",
+  "tabs": {
+    "emit": "📡 Émettre",
+    "receive": "📥 Recevoir",
+    "journal": "📒 Journal"
+  },
+  "emit": {
+    "sent": "📡 Signal émis ! Transmettez ce code ou ce QR code par le moyen de votre choix.",
+    "another": "Émettre un autre signal",
+    "planet": "Planète émettrice",
+    "option": "{{planet}} (radar niv. {{level}})",
+    "leaderOnly": "Seul le chef d'une planète signe ses signaux.",
+    "message": "Message",
+    "placeholder": "Que voulez-vous dire aux autres planètes ?",
+    "notice": "Le signal est encodé, pas chiffré : toute personne qui reçoit le code peut lire le message. Chaque niveau de radar permet {{count}} caractères de plus.",
+    "button": "📡 Émettre le signal"
+  },
+  "receive": {
+    "received": "Signal capté ! Il est rangé dans le journal.",
+    "duplicate": "Ce signal a déjà été capté : il est dans votre journal.",
+    "own": "C'est votre propre signal : il a bien été décodé, mais n'est pas ajouté au journal.",
+    "noRadar": "Il faut un radar pour capter les signaux.",
+    "noQr": "Aucun QR code lisible sur cette image. Cadrez-le bien en entier, net et bien éclairé, puis réessayez.",
+    "unreadable": "Impossible de lire cette image. Essayez avec une autre photo.",
+    "code": "Code reçu",
+    "decode": "Décoder le signal",
+    "or": "ou",
+    "scanning": "Lecture du QR code…",
+    "scan": "📷 Photographier ou choisir un QR code"
+  },
+  "journal": {
+    "received": "Signaux captés",
+    "noneReceived": "Aucun signal pour l'instant. Demandez à un autre joueur son code ou son QR code, puis captez-le dans l'onglet Recevoir.",
+    "deleteAria": "Supprimer le signal de {{author}}",
+    "delete": "🗑️ Supprimer",
+    "sent": "Signaux émis",
+    "noneSent": "Vous n'avez encore émis aucun signal.",
+    "showCode": "Afficher le code et le QR code"
+  },
+  "share": {
+    "copied": "Code copié : collez-le où vous voulez.",
+    "copyFailed": "Copie impossible ici : sélectionnez le code et copiez-le à la main.",
+    "downloaded": "QR code téléchargé.",
+    "text": "Signal radar d'Offliner depuis {{planet}} :\n{{code}}",
+    "title": "Signal Offliner",
+    "shareFailed": "Partage impossible : copiez le code ou téléchargez le QR code.",
+    "qrLabel": "QR code du signal de {{planet}}",
+    "code": "Code du signal",
+    "copy": "📋 Copier le code",
+    "download": "⬇️ Télécharger le QR code",
+    "share": "📤 Partager"
+  },
+  "card": {
+    "score": "Score de l'émetteur au moment de l'envoi",
+    "sentOn": "Émis le {{date}}",
+    "points": "{{score}} pts"
+  }
+}

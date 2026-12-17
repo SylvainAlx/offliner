@@ -1,34 +1,37 @@
+import i18n from "i18next";
 import type { ExpeditionReport } from "../models/user";
 import { formatResources } from "../models/resources";
 
 function describeExploration(report: ExpeditionReport): string {
-  const back = `Exploration de retour sur ${report.targetName}`;
+  const target = report.targetName;
   const gains = formatResources({ metal: report.cargo.metal, offlinium: report.offlinium });
   switch (report.discovery) {
     case "metal":
-      return `${back} avec un gisement à la dérive : ${gains}.`;
     case "offlinium":
-      return `${back} avec une poche d'Offlinium : ${gains}.`;
     case "wreck":
-      return `${back} : une épave a été récupérée, ${gains}.`;
+      return i18n.t(`space:reports.exploration.${report.discovery}`, { target, gains });
     case "survivor":
-      return `${back} avec une personne rescapée à bord : ${report.survivorName ?? "?"}. Rendez-vous dans la section Habitants.`;
+      return i18n.t("space:reports.exploration.survivor", {
+        target,
+        name: report.survivorName ?? "?",
+      });
     default:
-      return `${back} : vos explorateurs n'ont trouvé que du vide.`;
+      return i18n.t("space:reports.exploration.nothing", { target });
   }
 }
 
 /** What an expedition did on arrival, in a sentence. */
 export function describeReport(report: ExpeditionReport): string {
+  const target = report.targetName;
   switch (report.outcome) {
     case "founded":
-      return `${report.targetName} colonisée par ${report.colonists} colons.`;
+      return i18n.t("space:reports.founded", { target, colonists: report.colonists });
     case "delivered":
-      return `Cargo livré sur ${report.targetName} : ${formatResources(report.cargo)}.`;
+      return i18n.t("space:reports.delivered", { target, cargo: formatResources(report.cargo) });
     case "explored":
       return describeExploration(report);
     case "returned":
-      return `Impossible de se poser sur ${report.targetName} : tout est revenu au point de départ.`;
+      return i18n.t("space:reports.returned", { target });
   }
 }
 

@@ -5,11 +5,12 @@ import { BUILDINGS } from "../models/buildings";
 import {
   POPULATION_ICON,
   RESOURCE_ICONS,
-  RESOURCE_LABELS,
   RESOURCE_TYPES,
 } from "../models/resources";
 import { REPORT_ICONS, describeReport } from "../utils/expeditionReport";
 import { formatDateTime, formatLength, formatSigned } from "../utils/format";
+import { achievementTitle, buildingLevelLabel, resourceLabel } from "../i18n/labels";
+import { useTranslation } from "react-i18next";
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
@@ -27,6 +28,7 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
  * landed, new inhabitants, achievements and what the planets produced.
  */
 export default function AbsenceReportModal() {
+  const { t } = useTranslation();
   const report = useUser((state) => state.absenceReport);
   const dismiss = useUser((state) => state.dismissAbsenceReport);
   // The question about unobserved time comes first: one dialog at a time.
@@ -42,10 +44,13 @@ export default function AbsenceReportModal() {
   return (
     <Modal
       isOpen={report !== null && !hasUnconfirmedGaps}
-      title="Pendant votre absence"
+      title={t("common:absence.title")}
       message={
         report
-          ? `Vous étiez absent ${formatLength(report.to - report.from)}, depuis le ${formatDateTime(report.from)}.`
+          ? t("common:absence.message", {
+              duration: formatLength(report.to - report.from),
+              date: formatDateTime(report.from),
+            })
           : ""
       }
       onClose={dismiss}
@@ -54,10 +59,10 @@ export default function AbsenceReportModal() {
       {report && (
         <>
           {(gains.length > 0 || hasPopulation) && (
-            <Section title="Production">
+            <Section title={t("common:absence.production")}>
               {gains.map((type) => (
                 <li key={type}>
-                  <span aria-hidden="true">{RESOURCE_ICONS[type]}</span> {RESOURCE_LABELS[type]} :{" "}
+                  <span aria-hidden="true">{RESOURCE_ICONS[type]}</span> {t("common:absence.resource", { label: resourceLabel(type) })}{" "}
                   <strong className="font-(--mono) text-(--gray-900)">
                     {formatSigned(report.gains[type] ?? 0)}
                   </strong>
@@ -65,7 +70,7 @@ export default function AbsenceReportModal() {
               ))}
               {hasPopulation && (
                 <li>
-                  <span aria-hidden="true">{POPULATION_ICON}</span> Population :{" "}
+                  <span aria-hidden="true">{POPULATION_ICON}</span> {t("common:absence.population")}{" "}
                   <strong className="font-(--mono) text-(--gray-900)">
                     {formatSigned(report.population)}
                   </strong>
@@ -74,17 +79,20 @@ export default function AbsenceReportModal() {
             </Section>
           )}
           {report.constructions.length > 0 && (
-            <Section title="Chantiers terminés">
+            <Section title={t("common:absence.constructions")}>
               {report.constructions.map((item) => (
                 <li key={`${item.planetName}-${item.type}-${item.level}`}>
                   <span aria-hidden="true">{BUILDINGS[item.type].icon}</span>{" "}
-                  {BUILDINGS[item.type].label} niv. {item.level} sur {item.planetName}
+                  {t("common:absence.construction", {
+                    building: buildingLevelLabel(item.type, item.level),
+                    planet: item.planetName,
+                  })}
                 </li>
               ))}
             </Section>
           )}
           {report.flights.length > 0 && (
-            <Section title="Vols arrivés">
+            <Section title={t("common:absence.flights")}>
               {report.flights.map((flight) => (
                 <li key={flight.id}>
                   <span aria-hidden="true">{REPORT_ICONS[flight.outcome]}</span>{" "}
@@ -94,20 +102,23 @@ export default function AbsenceReportModal() {
             </Section>
           )}
           {report.inhabitants.length > 0 && (
-            <Section title="Nouveaux habitants">
+            <Section title={t("common:absence.inhabitants")}>
               {report.inhabitants.map((inhabitant) => (
                 <li key={`${inhabitant.planetName}-${inhabitant.name}`}>
-                  <span aria-hidden="true">👤</span> {inhabitant.name} s&apos;est installé sur{" "}
-                  {inhabitant.planetName}
+                  <span aria-hidden="true">👤</span>{" "}
+                  {t("common:absence.settled", {
+                    name: inhabitant.name,
+                    planet: inhabitant.planetName,
+                  })}
                 </li>
               ))}
             </Section>
           )}
           {report.achievements.length > 0 && (
-            <Section title="Succès débloqués">
-              {report.achievements.map((title) => (
-                <li key={title}>
-                  <span aria-hidden="true">🏆</span> {title}
+            <Section title={t("common:absence.achievements")}>
+              {report.achievements.map((id) => (
+                <li key={id}>
+                  <span aria-hidden="true">🏆</span> {achievementTitle(id)}
                 </li>
               ))}
             </Section>
@@ -121,7 +132,7 @@ export default function AbsenceReportModal() {
           onClick={dismiss}
           autoFocus
         >
-          Compris
+          {t("common:gotIt")}
         </button>
       </div>
     </Modal>

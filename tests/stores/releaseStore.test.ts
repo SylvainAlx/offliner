@@ -5,7 +5,14 @@ import { rememberWelcomeDismissed } from "../../src/services/welcome";
 import { createReleaseStore, LAST_SEEN_VERSION_KEY } from "../../src/stores/releaseStore";
 
 const NOTES: ReleaseNote[] = [
-  { version: "1.1.0", date: "2027-01-01", title: "1.1", changes: ["Nouveauté"] },
+  {
+    version: "1.1.0",
+    date: "2027-01-01",
+    content: {
+      fr: { title: "1.1", changes: ["Nouveauté"] },
+      en: { title: "1.1", changes: ["New feature"] },
+    },
+  },
 ];
 
 function memoryStore({ returning = false, lastSeen = "" } = {}): KeyValueStore {

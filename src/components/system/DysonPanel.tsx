@@ -1,6 +1,5 @@
 import { useMemo, useState } from "react";
 import { useUser } from "../../stores/userStore";
-import { elidedOf } from "../../models/notable";
 import { RESOURCE_ICONS, formatAmount } from "../../models/resources";
 import {
   DYSON_ENERGY_PER_STAGE,
@@ -12,8 +11,10 @@ import { STAR_SPRITE_SIZE, generateStarSprite } from "../../utils/starSprite";
 import DysonSphere from "../DysonSphere";
 import ConfirmModal from "../ui/ConfirmModal";
 import PixelRuns from "../planet/PixelRuns";
+import i18n from "i18next";
+import { formatPercent } from "../../utils/format";
 
-const percent = (stages: number) => Math.round(DYSON_ENERGY_PER_STAGE * 100 * stages);
+const percent = (stages: number) => formatPercent(DYSON_ENERGY_PER_STAGE * stages);
 
 /**
  * The Dyson sphere's building site: any planet can give it its metal, for
@@ -49,7 +50,7 @@ export default function DysonPanel() {
     setIsConfirming(false);
     const given = contributeToDyson(metal);
     if (given > 0) {
-      setDone(`${formatAmount(given)} ${icon} versés à la sphère.`);
+      setDone(i18n.t("space:dyson.given", { amount: formatAmount(given), icon }));
       setAmount(0);
     }
   }
@@ -57,19 +58,18 @@ export default function DysonPanel() {
   return (
     <section
       className="flex w-full flex-col gap-2.5 rounded-2xl border border-(--gray-200) bg-(--surface) p-3"
-      aria-label="Sphère de Dyson"
+      aria-label={i18n.t("space:dyson.title")}
     >
       <h3 className="m-0 text-[0.95rem] font-extrabold text-(--gray-900)">
-        <span aria-hidden="true">🔆</span> Sphère de Dyson
+        <span aria-hidden="true">🔆</span> {i18n.t("space:dyson.title")}
       </h3>
       <p className="m-0 text-[0.76rem] leading-snug text-(--gray-700)">
-        Autour {elidedOf(star.name)}, l&apos;étoile de votre planète d&apos;origine. Chaque palier
-        ajoute {percent(1)} % d&apos;énergie aux planètes de ce système.
+        {i18n.t("space:dyson.intro", { star: star.name, percent: percent(1) })}
       </p>
       {!user.isDysonOpen ? (
         <p className="m-0 rounded-xl border border-dashed border-(--accent-border) bg-(--accent-bg) p-3 text-center text-[0.8rem] text-(--gray-600)">
-          <span aria-hidden="true">🔒</span> Montez un spatioport au niveau {DYSON_SPACEPORT_LEVEL}{" "}
-          sur l&apos;une de vos planètes pour ouvrir le chantier.
+          <span aria-hidden="true">🔒</span>{" "}
+          {i18n.t("space:dyson.locked", { level: DYSON_SPACEPORT_LEVEL })}
         </p>
       ) : (
         <div className="flex flex-col gap-3">
@@ -94,18 +94,18 @@ export default function DysonPanel() {
             <div className="min-w-0 flex-1">
               <strong className="block text-[0.9rem] text-(--gray-900)">
                 {isComplete
-                  ? "Sphère achevée · Civilisation de type II"
-                  : `Palier ${stage} / ${DYSON_STAGES}`}
+                  ? i18n.t("space:dyson.complete")
+                  : i18n.t("space:dyson.stage", { stage, stages: DYSON_STAGES })}
               </strong>
               <span className="block text-[0.76rem] text-(--gray-600)">
-                +{percent(stage)} % d&apos;énergie
+                {i18n.t("space:dyson.energy", { percent: percent(stage) })}
               </span>
               {!isComplete && (
                 <>
                   <div
                     className="mt-2 h-2 overflow-hidden rounded-full bg-(--gray-100)"
                     role="progressbar"
-                    aria-label={`Palier ${stage + 1}`}
+                    aria-label={i18n.t("space:dyson.nextStage", { stage: stage + 1 })}
                     aria-valuemin={0}
                     aria-valuemax={stageCost}
                     aria-valuenow={stageMetal}
@@ -125,15 +125,14 @@ export default function DysonPanel() {
 
           {!user.isInHomeSystem(colony) && (
             <p className="m-0 text-[0.74rem] text-(--warning-text)">
-              {colony.planet.name} est dans un autre système : son métal compte, mais elle ne
-              reçoit pas l&apos;énergie de la sphère.
+              {i18n.t("space:dyson.otherSystem", { planet: colony.planet.name })}
             </p>
           )}
 
           {!isComplete && (
             <>
               <label className="flex flex-col gap-1 text-[0.74rem] font-bold text-(--gray-700)">
-                Métal {elidedOf(colony.planet.name)} à verser (disponible : {formatAmount(max)} {icon})
+                {i18n.t("space:dyson.amount", { planet: colony.planet.name, max: formatAmount(max), icon })}
                 <span className="flex gap-2">
                   <input
                     type="number"
@@ -150,7 +149,7 @@ export default function DysonPanel() {
                     className="min-h-11 shrink-0 cursor-pointer rounded-[10px] border border-(--gray-200) bg-(--surface) px-3 text-[0.8rem] font-bold text-(--gray-700) hover:bg-(--gray-100)"
                     onClick={() => choose(max)}
                   >
-                    Tout
+                    {i18n.t("space:dyson.all")}
                   </button>
                 </span>
               </label>
@@ -160,7 +159,7 @@ export default function DysonPanel() {
                 disabled={metal <= 0}
                 onClick={() => setIsConfirming(true)}
               >
-                Verser
+                {i18n.t("space:dyson.give")}
               </button>
             </>
           )}
@@ -173,9 +172,12 @@ export default function DysonPanel() {
       )}
       <ConfirmModal
         isOpen={isConfirming}
-        title="Verser à la sphère ?"
-        message={`${formatAmount(metal)} métal ${elidedOf(colony.planet.name)} partent vers la sphère de Dyson. Ce métal ne pourra pas être repris.`}
-        confirmLabel="Verser"
+        title={i18n.t("space:dyson.confirmTitle")}
+        message={i18n.t("space:dyson.confirmMessage", {
+          amount: formatAmount(metal),
+          planet: colony.planet.name,
+        })}
+        confirmLabel={i18n.t("space:dyson.give")}
         onConfirm={confirm}
         onCancel={() => setIsConfirming(false)}
       />

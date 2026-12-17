@@ -16,7 +16,13 @@ ligne.
 
 Le jeu est pensé d’abord pour le mobile, où il s’installe comme une
 application, et reste utilisable sur ordinateur. Tout fonctionne sur
-l’appareil : pas de serveur, pas de compte, pas de classement.
+l’appareil : pas de serveur, pas de compte, pas de classement. Le jeu existe
+en français et en anglais.
+
+*English:* Offliner is a single-player planet management PWA. Buildings work
+in real time, while Offlinium, the resource that speeds everything up, is only
+earned offline. The game is available in French and English; this README is in
+French.
 
 ## Le jeu en bref
 
@@ -57,6 +63,9 @@ Les règles chiffrées sont regroupées dans `src/models/buildings.ts` et
 
 ## Fonctionnalités
 
+- jeu en français et en anglais, choisi dans l’onglet Compte, la langue de
+  l’appareil servant au premier lancement : interface, aide, mentions légales
+  et notes de version ;
 - suivi automatique du temps passé hors ligne grâce au statut réseau du
   navigateur, avec confirmation des absences que l’application n’a pas pu
   observer (plafonnées à 12 h) ;
@@ -79,6 +88,11 @@ Les règles chiffrées sont regroupées dans `src/models/buildings.ts` et
   les vues Surface et Liste, avec sous le nom une pastille du chef planétaire
   qui mène à la section Habitants, et un crayon qui ouvre la fenêtre pour
   renommer la planète ;
+- noms au hasard : dans les fenêtres de renommage (planète, étoile, habitant
+  célèbre), un dé tire un nom avec les générateurs du jeu
+  (`generatePlanetName`, `generateStarName`, `generateInhabitantName`), sans
+  jamais redonner le nom actuel (`src/utils/randomName.ts`). Le nom n’est
+  enregistré qu’à la validation ;
 - habitants qui marchent sur la surface, de un à six selon la population ; on
   touche le chef ou un habitant célèbre pour savoir qui c’est ;
 - bâtiments animés, au ralenti quand l’énergie ou le personnel manquent, et
@@ -110,6 +124,8 @@ Les règles chiffrées sont regroupées dans `src/models/buildings.ts` et
   reste et donne une fois de l’Offlinium à réclamer, de 50 à 1 500 selon son
   palier ;
 - historique des périodes hors ligne ;
+- interface en français ou en anglais : la langue de l’appareil au premier
+  lancement, puis celle choisie dans le compte ;
 - thème clair, sombre ou automatique (suit le réglage de l’appareil) ;
 - sauvegarde, export et import des données au format JSON, avec un rappel
   après 7 jours sans export ;
@@ -151,9 +167,9 @@ navigateur quand il existe, sinon par `jsqr`, chargé à la demande. Le code
 est encodé, pas chiffré.
 
 L’application enregistre la partie toutes les 30 secondes lorsqu’elle est
-ouverte, à chaque action et à chaque construction terminée. Le choix du thème
-est une préférence d’affichage : il est gardé dans le `localStorage` de
-l’appareil, hors de la sauvegarde de partie.
+ouverte, à chaque action et à chaque construction terminée. Le thème et la
+langue sont des préférences d’affichage : ils sont gardés dans le
+`localStorage` de l’appareil, hors de la sauvegarde de partie.
 
 La section **Données du compte** permet d’exporter la progression dans un
 fichier JSON, pour la conserver ou la transférer sur un autre appareil. Ce
@@ -199,6 +215,76 @@ L’application est ensuite accessible à l’adresse indiquée par Vite, en gé
 | `pnpm test:watch` | Relance les tests à chaque modification.                                      |
 | `pnpm check`      | Enchaîne lint, tests et build : à lancer avant de pousser.                    |
 
+## Traductions
+
+Les textes de l’interface passent par [i18next](https://www.i18next.com/) et
+`react-i18next`. Ils sont rangés dans `src/i18n/locales/<langue>/`, un fichier
+JSON par domaine du jeu (`buildings.json`, `achievements.json`…), réunis par
+`index.ts`. Le français est la langue source : ses clés typent `t()`, si bien
+qu’une clé mal écrite fait échouer le build. Toutes les langues sont intégrées
+au paquet, pour que le jeu reste traduit hors ligne.
+
+Les modèles (`src/models/`) ne portent que des identifiants : `metalMine`,
+`score-ten`, `geologist`… Les noms affichés viennent des fonctions de
+`src/i18n/labels.ts`, seul endroit qui construit ces clés. Un succès sans texte
+dans `achievements.json` ne compile pas.
+
+Les titres et l’histoire par défaut des habitants sont enregistrés en français
+dans la partie, comme dans les versions précédentes, et voyagent ainsi dans
+les signaux radar. `src/i18n/notableTexts.ts` les reconnaît mot pour mot et
+les affiche dans la langue du joueur ; un texte écrit par le joueur reste tel
+quel.
+
+Dans un composant, `useTranslation("domaine")` donne `t()` ; un composant qui
+puise aussi dans un autre domaine le déclare (`useTranslation(["planet",
+"common"])`) et préfixe ses clés (`t("common:close")`). Une phrase qui contient
+du balisage (`<strong>`, une icône) passe par `<Trans>`, sans jamais découper la
+phrase en morceaux. Le code hors React (formateurs, messages construits dans
+les hooks) appelle `i18n.t("domaine:clé")`. Pourcentages et énumérations
+passent par `formatPercent` et `formatList` (`src/utils/format.ts`), qui
+suivent les règles de la langue (« 85 % » contre « 85% », « et » contre
+« and »).
+
+Au premier lancement, la langue suit celle de l’appareil (`fr-CA` donne le
+français) ; une langue que le jeu ne parle pas donne l’anglais. Changer de
+langue redessine toute l’application, pour que les dates et les nombres
+suivent aussi.
+
+Pour ajouter une langue :
+
+1. copier `src/i18n/locales/fr/` vers `src/i18n/locales/<code>/` et traduire
+   chaque valeur, sans toucher aux clés ni aux `{{variables}}` ;
+2. ajouter le code et le nom de la langue, écrit dans cette langue, dans
+   `src/i18n/languages.ts` ;
+3. importer son dossier dans `src/i18n/resources.ts` ;
+4. écrire sa version de l’aide et des mentions légales
+   (`src/components/help/`, `src/components/legal/`) et le contenu de chaque
+   note de version (`src/data/releaseNotes.ts`) : le build signale chaque
+   manque.
+
+Pour ajouter un domaine : créer le fichier JSON dans chaque langue et
+l’ajouter à chaque `index.ts`.
+
+Les pluriels suivent les suffixes d’i18next (`_one`, `_other`). Les clés
+devant être identiques d’une langue à l’autre, une langue aux autres formes de
+pluriel demandera d’assouplir ce contrôle.
+
+Le build refuse une clé manquante, et `tests/i18n/` une clé en trop, un texte
+vide ou une variable perdue.
+
+L’aide (`src/components/help/`) et les mentions légales
+(`src/components/legal/`) ne sont pas découpées en clés : ce sont des textes
+suivis, écrits en entier dans chaque langue (`HelpFr.tsx`, `HelpEn.tsx`…). Leurs
+chiffres viennent toujours des constantes du jeu. `Help.tsx` et
+`LegalNotice.tsx` choisissent la version de la langue dans un
+`Record<Language, …>` : une langue ajoutée sans sa version ne compile pas. Les
+mentions légales anglaises précisent que la version française fait foi.
+
+Les notes de version (`src/data/releaseNotes.ts`) portent leur titre et leurs
+changements dans chaque langue (`content.fr`, `content.en`…) : une langue
+manquante ne compile pas, et un test vérifie que chaque langue annonce autant
+de changements.
+
 ## Tests
 
 Les tests utilisent [Vitest](https://vitest.dev/) et s’exécutent dans Node,
@@ -214,6 +300,9 @@ Tous les tests sont rassemblés dans `tests/`, qui reprend l’organisation de
   expéditions et explorations, rapport de retour, spécialités, sphère de Dyson, score, signaux
   radar, dessins de la planète et des bâtiments, succès, validation des
   sauvegardes ;
+- `tests/i18n/` : cohérence des traductions avec le français, langue
+  affichée selon l’appareil, formats de nombres et de durées, noms des
+  bâtiments et succès, textes par défaut des habitants ;
 - `tests/utils/` : fonctions utilitaires (formats, adresses des onglets,
   contact) et vie de la surface (habitants qui marchent, animations) ;
 - `tests/stores/` : store utilisateur (mise à jour chaque seconde,
@@ -228,7 +317,9 @@ Tous les tests sont rassemblés dans `tests/`, qui reprend l’organisation de
   site ;
 - `tests/helpers/` : utilitaires partagés par les tests.
 
-Leurs types sont vérifiés par `tsconfig.test.json` lors de `pnpm build`.
+Leurs types sont vérifiés par `tsconfig.test.json` lors de `pnpm build`. Les
+tests s’exécutent en français (`tests/setup/i18n.ts`), quelle que soit la
+langue de la machine.
 
 ## Référencement
 
@@ -240,15 +331,20 @@ est `public/og-image.png` (1200 × 630). Le bloc de chargement d’`index.html`,
 lu aussi par les robots sans JavaScript, doit rester cohérent avec la page
 d’accueil.
 
+Le site n’a qu’une adresse : `index.html`, le manifeste et les aperçus de
+partage restent en français, avec une phrase anglaise dans le bloc sans
+JavaScript. Une fois le jeu chargé, la langue de la page (`<html lang>`) et le
+titre de l’onglet (`common:documentTitle`) suivent celle du joueur.
+
 ## Versions
 
 La version n’est écrite que dans `package.json`. Après la 1.0.0 :
 
 - **correctif** (`1.1.0` → `1.1.1`) : changer la version, rien d’autre ;
 - **version mineure ou majeure** (`1.1.1` → `1.2.0` ou `2.0.0`) : changer la
-  version et ajouter son entrée dans `src/data/releaseNotes.ts`. Les joueurs la
-  voient une fois, dans une fenêtre « Quoi de neuf ? » ; un test échoue si elle
-  manque.
+  version et ajouter son entrée dans `src/data/releaseNotes.ts`, rédigée dans
+  chaque langue. Les joueurs la voient une fois, dans une fenêtre « Quoi de
+  neuf ? », dans leur langue ; un test échoue si elle manque.
 
 Chaque version publiée sur `main` reçoit un tag `vX.Y.Z`.
 
@@ -297,6 +393,7 @@ un test le vérifie.
   couleurs : le thème sombre redéfinit ces variables dans
   `src/styles/index.css` ;
 - [Zustand](https://zustand.docs.pmnd.rs/) pour l’état applicatif ;
+- [i18next](https://www.i18next.com/) et `react-i18next` pour les traductions ;
 - [Dexie](https://dexie.org/) pour la persistance locale IndexedDB ;
 - service worker et Web App Manifest pour le fonctionnement PWA.
 
@@ -305,11 +402,12 @@ un test le vérifie.
 ```text
 src/
 ├── components/   Composants React et mise en page
+│   ├── help/     Aide du jeu, une version par langue
 │   ├── home/     Page d’accueil : illustration et guide
 │   ├── inhabitants/ Habitants célèbres
 │   ├── install/  Installation de l’application
 │   ├── layouts/  En-tête, menu, pied de page, sélecteur de planète
-│   ├── legal/    Mentions légales
+│   ├── legal/    Mentions légales, une version par langue
 │   ├── planet/   Écran de la planète : surface, bâtiments, population, bilan
 │   ├── radar/    Signaux entre joueurs
 │   ├── release/  Notes de version
@@ -317,6 +415,7 @@ src/
 │   └── ui/       Composants génériques : cartes, boutons, onglets, fenêtres
 ├── data/         Contenus rédigés : notes de version
 ├── hooks/        Logique réutilisable des écrans et interactions
+├── i18n/         Langues de l’interface et textes traduits, par domaine
 ├── models/       Logique de jeu : joueur, colonies, planète, bâtiments, économie, périodes hors ligne, succès
 ├── services/     Persistance locale, installation, service worker, mesure d’audience
 ├── stores/       État global Zustand (partie, connexion, installation, thème…)

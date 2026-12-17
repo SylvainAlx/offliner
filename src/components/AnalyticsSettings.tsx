@@ -1,9 +1,11 @@
 import { useState } from "react";
 import { isAnalyticsEnabled, setAnalyticsEnabled } from "../services/analytics";
 import Card from "./ui/Card";
+import { useTranslation } from "react-i18next";
 
 /** The player can turn the anonymous audience measurement off at any time. */
 export default function AnalyticsSettings() {
+  const { t } = useTranslation("account");
   const [enabled, setEnabled] = useState(isAnalyticsEnabled);
 
   function toggle() {
@@ -13,16 +15,13 @@ export default function AnalyticsSettings() {
 
   return (
     <Card
-      ariaLabel="Mesure d'audience"
-      title="Mesure d'audience"
-      subtitle="Offliner compte anonymement les onglets ouverts et les liens externes cliqués, pour savoir ce qui sert."
+      ariaLabel={t("analytics.title")}
+      title={t("analytics.title")}
+      subtitle={t("analytics.subtitle")}
     >
       <div className="flex w-full flex-col gap-3">
         <p className="m-0 text-[0.85rem] leading-[1.55] text-(--gray-600)">
-          Sans cookie ni identifiant, et sans rien de votre partie : seulement
-          la page ouverte, les liens externes sur lesquels vous cliquez
-          (GitHub, don…), le type d&apos;appareil et une localisation approximative. Le navigateur qui demande de ne pas être suivi est
-          respecté.
+          {t("analytics.details")}
         </p>
         <button
           type="button"
@@ -35,7 +34,7 @@ export default function AnalyticsSettings() {
           }`}
           onClick={toggle}
         >
-          {enabled ? "Mesure d'audience activée" : "Mesure d'audience désactivée"}
+          {enabled ? t("analytics.enabled") : t("analytics.disabled")}
         </button>
       </div>
     </Card>

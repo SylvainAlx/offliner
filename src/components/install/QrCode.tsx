@@ -1,5 +1,6 @@
 import { useMemo } from "react";
 import { encode } from "uqr";
+import i18n from "i18next";
 
 interface QrCodeProps {
   value: string;
@@ -37,7 +38,7 @@ export default function QrCode({
       viewBox={`0 0 ${modules} ${modules}`}
       shapeRendering="crispEdges"
       role="img"
-      aria-label={label ?? `QR code pour ouvrir ${value}`}
+      aria-label={label ?? i18n.t("common:qrLabel", { url: value })}
     >
       <rect width={modules} height={modules} fill={background} />
       <path d={path} fill={color} />

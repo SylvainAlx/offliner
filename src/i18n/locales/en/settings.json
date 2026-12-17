@@ -1,0 +1,15 @@
+{
+  "theme": {
+    "title": "Appearance",
+    "subtitle": "“System” follows the light or dark setting of your device.",
+    "groupLabel": "Theme",
+    "system": "System",
+    "light": "Light",
+    "dark": "Dark"
+  },
+  "language": {
+    "title": "Language",
+    "subtitle": "The language of the interface. Your game stays the same.",
+    "groupLabel": "Interface language"
+  }
+}

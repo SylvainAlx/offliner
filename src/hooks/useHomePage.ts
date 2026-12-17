@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { generatePlanetName } from "../models/planet";
 import { generateInhabitantName } from "../models/notable";
+import i18n from "i18next";
 
 export interface HomeScene {
   planetSeed: string;
@@ -14,23 +15,18 @@ export interface HomeScene {
   drawnAt: number;
 }
 
-/** Sample messages, `{planet}` replaced by the planet's name. */
-const SAMPLE_MESSAGES = [
-  "Ici {planet} ! Nos fermes débordent : qui veut échanger contre du métal ? 🌾",
-  "Bonjour, voisins des étoiles ! {planet} vient de lancer son premier vaisseau colonial. 🚀",
-  "{planet} appelle toutes les planètes : qui a déjà dépassé les 1 000 habitants ? 🌆",
-  "Belle nuit hors ligne sur {planet}. Le réacteur ronronne, la colonie dort. 🌙",
-];
+/** Sample messages of the radar signal shown on the home page. */
+const SAMPLE_MESSAGES = ["farms", "ship", "population", "night"] as const;
 
 function drawScene(): HomeScene {
   const planetName = generatePlanetName();
-  const template = SAMPLE_MESSAGES[Math.floor(Math.random() * SAMPLE_MESSAGES.length)];
+  const sample = SAMPLE_MESSAGES[Math.floor(Math.random() * SAMPLE_MESSAGES.length)];
   return {
     planetSeed: crypto.randomUUID(),
     planetName,
     inhabitantIds: Array.from({ length: 3 }, () => crypto.randomUUID()),
     leaderName: generateInhabitantName(),
-    message: template.replace("{planet}", planetName),
+    message: i18n.t(`home:samples.${sample}`, { planet: planetName }),
     drawnAt: Date.now(),
   };
 }

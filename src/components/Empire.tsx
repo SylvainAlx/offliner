@@ -6,12 +6,15 @@ import {
   ENERGY_ICON,
   POPULATION_ICON,
   RESOURCE_ICONS,
-  RESOURCE_LABELS,
   formatAmount,
 } from "../models/resources";
 import { useUser } from "../stores/userStore";
 import Button from "./ui/Button";
 import Card from "./ui/Card";
+import { resourceLabel } from "../i18n/labels";
+import i18n from "i18next";
+import { formatPercent } from "../utils/format";
+import { buildingLevelLabel } from "../i18n/labels";
 
 /** "+12/h", "−3/h": a rate per hour, rounded down to whole units. */
 function formatRate(value: number): string {
@@ -61,18 +64,18 @@ function ConstructionStatus({
   if (!construction) {
     return (
       <p className="m-0 text-[0.78rem] text-(--gray-500)">
-        <span aria-hidden="true">💤</span> Chantier libre
+        <span aria-hidden="true">💤</span> {i18n.t("empire:siteFree")}
       </p>
     );
   }
   const building = BUILDINGS[construction.type];
   return (
     <p className="m-0 text-[0.78rem] font-bold text-(--gray-700)">
-      <span aria-hidden="true">🏗️</span> {building.icon} {building.label} niv.{" "}
-      {construction.targetLevel}
+      <span aria-hidden="true">🏗️</span> {building.icon}{" "}
+      {buildingLevelLabel(building.type, construction.targetLevel)}
       <span className="font-normal text-(--gray-600)">
         {" "}
-        · fin dans{" "}
+        {i18n.t("empire:endsIn")}{" "}
         <span className="font-(--mono)">{formatCountdown(construction.endsAt - now)}</span>
       </span>
     </p>
@@ -93,52 +96,58 @@ export default function Empire({
 
   return (
     <Card
-      ariaLabel="Empire"
-      title="Empire"
-      subtitle="Les ressources et la production de toutes vos planètes, additionnées."
+      ariaLabel={i18n.t("empire:title")}
+      title={i18n.t("empire:title")}
+      subtitle={i18n.t("empire:subtitle")}
     >
       <section className="flex w-full flex-col gap-2.5" aria-labelledby="empire-total">
         <h3 id="empire-total" className="m-0 text-[0.95rem] font-extrabold text-(--gray-900)">
-          Total de l&apos;empire · {planets.length} planète{planets.length > 1 ? "s" : ""}
+          {i18n.t("empire:total", { count: planets.length })}
         </h3>
         <div className={grid}>
           <Stat
             icon={RESOURCE_ICONS.metal}
-            label={RESOURCE_LABELS.metal}
+            label={resourceLabel("metal")}
             value={formatAmount(totals.metal)}
             detail={formatRate(totals.metalPerHour)}
           />
           <Stat
             icon={RESOURCE_ICONS.food}
-            label={RESOURCE_LABELS.food}
+            label={resourceLabel("food")}
             value={formatAmount(totals.food)}
-            detail={`${formatRate(foodNet)} (${formatAmount(totals.foodPerHour)} produits, ${formatAmount(totals.foodEatenPerHour)} mangés)`}
+            detail={i18n.t("empire:food", {
+              rate: formatRate(foodNet),
+              produced: formatAmount(totals.foodPerHour),
+              eaten: formatAmount(totals.foodEatenPerHour),
+            })}
             isAlert={foodNet < 0}
           />
           <Stat
             icon={RESOURCE_ICONS.offlinium}
-            label={RESOURCE_LABELS.offlinium}
+            label={resourceLabel("offlinium")}
             value={formatAmount(totals.offlinium)}
-            detail={`${formatRate(totals.offliniumPerHour)} hors ligne`}
+            detail={i18n.t("empire:offline", { rate: formatRate(totals.offliniumPerHour) })}
           />
           <Stat
             icon={ENERGY_ICON}
-            label="Énergie"
+            label={i18n.t("empire:energy")}
             value={`${totals.energyBalance < 0 ? "−" : ""}${formatAmount(Math.abs(totals.energyBalance))}`}
-            detail="produite − consommée"
+            detail={i18n.t("empire:energyDetail")}
             isAlert={totals.energyBalance < 0}
           />
           <Stat
             icon={POPULATION_ICON}
-            label="Population"
+            label={i18n.t("empire:population")}
             value={`${formatAmount(totals.population)} / ${formatAmount(totals.populationMax)}`}
           />
           {user.dysonMetal > 0 && (
             <Stat
               icon="☀️"
-              label="Sphère de Dyson"
-              value={`Palier ${user.dyson.stage} / ${DYSON_STAGES}`}
-              detail={`+${Math.round(DYSON_ENERGY_PER_STAGE * 100 * user.dyson.stage)} % d'énergie dans le système d'origine`}
+              label={i18n.t("empire:dyson")}
+              value={i18n.t("empire:dysonStage", { stage: user.dyson.stage, stages: DYSON_STAGES })}
+              detail={i18n.t("empire:dysonDetail", {
+                percent: formatPercent(DYSON_ENERGY_PER_STAGE * user.dyson.stage),
+              })}
             />
           )}
         </div>
@@ -163,37 +172,41 @@ export default function Empire({
                 <span aria-hidden="true">🪐</span> {planet.name}
                 {planet.isHome && (
                   <span className="ml-2 text-[0.7rem] font-bold text-(--gray-600)">
-                    Planète d&apos;origine
+                    {i18n.t("empire:home")}
                   </span>
                 )}
               </h3>
-              <Button onClick={() => onOpenPlanet(planet.id)}>Ouvrir la planète</Button>
+              <Button onClick={() => onOpenPlanet(planet.id)}>{i18n.t("empire:open")}</Button>
             </div>
             <ConstructionStatus construction={planet.construction} now={user.realTimeSettledAt} />
             <div className={grid}>
               <Stat
                 icon={RESOURCE_ICONS.metal}
-                label={RESOURCE_LABELS.metal}
+                label={resourceLabel("metal")}
                 value={`${formatAmount(planet.metal)} / ${formatAmount(planet.storageCapacity.metal)}`}
-                detail={`${formatRate(planet.metalPerHour)}${metalFull ? " · dépôt plein" : ""}`}
+                detail={
+                  metalFull
+                    ? i18n.t("empire:depotFull", { rate: formatRate(planet.metalPerHour) })
+                    : formatRate(planet.metalPerHour)
+                }
                 isAlert={metalFull}
               />
               <Stat
                 icon={RESOURCE_ICONS.food}
-                label={RESOURCE_LABELS.food}
+                label={resourceLabel("food")}
                 value={`${formatAmount(planet.food)} / ${formatAmount(planet.storageCapacity.food)}`}
-                detail={`${formatRate(net)}${foodFull ? " · dépôt plein" : ""}`}
+                detail={foodFull ? i18n.t("empire:depotFull", { rate: formatRate(net) }) : formatRate(net)}
                 isAlert={foodFull || net < 0}
               />
               <Stat
                 icon={ENERGY_ICON}
-                label="Énergie"
+                label={i18n.t("empire:energy")}
                 value={`${energyDeficit ? "−" : ""}${formatAmount(Math.abs(planet.energyBalance))}`}
                 isAlert={energyDeficit}
               />
               <Stat
                 icon={POPULATION_ICON}
-                label="Population"
+                label={i18n.t("empire:population")}
                 value={`${formatAmount(planet.population)} / ${formatAmount(planet.populationMax)}`}
               />
             </div>

@@ -13,8 +13,10 @@ import { OFFLINER_VERSION } from "../../src/utils/constants";
 const note = (version: string): ReleaseNote => ({
   version,
   date: "2027-01-01",
-  title: version,
-  changes: ["Nouveauté"],
+  content: {
+    fr: { title: version, changes: ["Nouveauté"] },
+    en: { title: version, changes: ["New feature"] },
+  },
 });
 
 const NOTES = [note("1.1.0"), note("2.0.0"), note("1.2.0")];
@@ -82,8 +84,18 @@ describe("release notes", () => {
     for (const item of RELEASE_NOTES) {
       expect(isVersion(item.version) && item.version.endsWith(".0")).toBe(true);
       expect(item.date).toMatch(/^\d{4}-\d{2}-\d{2}$/);
-      expect(item.title).not.toBe("");
-      expect(item.changes.length).toBeGreaterThan(0);
+      for (const content of Object.values(item.content)) {
+        expect(content.title).not.toBe("");
+        expect(content.changes.length).toBeGreaterThan(0);
+        expect(content.changes.every((change) => change !== "")).toBe(true);
+      }
+    }
+  });
+
+  it("tells the same changes in every language", () => {
+    for (const item of RELEASE_NOTES) {
+      const counts = Object.values(item.content).map((content) => content.changes.length);
+      expect(new Set(counts).size, `notes of ${item.version}`).toBe(1);
     }
   });
 });

@@ -1,0 +1,45 @@
+{
+  "types": {
+    "metalMine": {
+      "label": "Metal mine",
+      "description": "Extracts metal continuously, in real time."
+    },
+    "farm": {
+      "label": "Farm",
+      "description": "Grows the food that feeds the inhabitants."
+    },
+    "reactor": {
+      "label": "Reactor",
+      "description": "Produces the energy the other buildings need."
+    },
+    "depot": {
+      "label": "Depot",
+      "description": "Stores metal and food. Anything produced beyond its capacity is lost. Offlinium is never capped."
+    },
+    "laboratory": {
+      "label": "Laboratory",
+      "description": "Increases the Offlinium earned offline by 25% per level."
+    },
+    "habitat": {
+      "label": "Habitat",
+      "description": "Houses the inhabitants: each level raises the maximum population."
+    },
+    "spaceport": {
+      "label": "Spaceport",
+      "description": "Opens up the planetary system and launches expeditions: each level reaches 0.5 AU further and adds 2,000 cargo capacity."
+    },
+    "radar": {
+      "label": "Radar",
+      "description": "Sends signals into space and picks up those of other planets: each level allows a longer message. It also guides the explorations that leave from here: they come back empty less often."
+    }
+  },
+  "requirement": "{{building}} lvl {{level}}",
+  "effects": {
+    "production": "+{{amount}} {{icon}}/h",
+    "bonus": "+{{percent}}% {{icon}}",
+    "spaceportRange": "Range {{range}} AU · cargo {{cargo}}",
+    "spaceportNeighbors_one": "Whole system + {{count}} neighbor · cargo {{cargo}}",
+    "spaceportNeighbors_other": "Whole system + {{count}} neighbors · cargo {{cargo}}",
+    "radar": "{{length}}-character messages · {{chance}} empty explorations"
+  }
+}

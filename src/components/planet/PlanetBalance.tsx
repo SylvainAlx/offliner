@@ -3,16 +3,15 @@ import {
   ENERGY_ICON,
   POPULATION_ICON,
   RESOURCE_ICONS,
-  RESOURCE_LABELS,
   formatAmount,
 } from "../../models/resources";
 import { OFFLINIUM_PER_HOUR } from "../../utils/constants";
 import { formatSigned } from "../../utils/format";
 import PlanetSection from "../PlanetSection";
-
-function percent(value: number): string {
-  return `${Math.round(value * 100)} %`;
-}
+import { resourceLabel } from "../../i18n/labels";
+import { useTranslation } from "react-i18next";
+import { formatList, formatPercent } from "../../utils/format";
+import i18n from "i18next";
 
 const headingClass =
   "m-0 text-[0.68rem] font-black tracking-wider text-(--gray-500) uppercase";
@@ -63,7 +62,7 @@ function Production({
       <strong
         className={`shrink-0 font-(--mono) text-[0.95rem] ${isLoss ? "text-(--red-dark)" : "text-(--gray-900)"}`}
       >
-        {value} /h
+        {i18n.t("planet:balance.perHour", { value })}
       </strong>
     </li>
   );
@@ -118,6 +117,7 @@ function Gauge({
 
 /** How the planet is doing: production, running, capacity. */
 export default function PlanetBalance() {
+  const { t } = useTranslation("planet");
   const user = useUser((state) => state.user);
   const colony = user.activeColony;
   const economy = colony.economy;
@@ -128,25 +128,27 @@ export default function PlanetBalance() {
   const warnings: string[] = [];
   if (economy.energyFactor < 1) {
     warnings.push(
-      `Énergie insuffisante : les bâtiments tournent à ${percent(economy.energyFactor)} et la population grandit moins vite. Montez le réacteur.`,
+      t("balance.energyLow", { factor: formatPercent(economy.energyFactor) }),
     );
   }
   if (economy.staffFactor < 1) {
     warnings.push(
-      `Personnel insuffisant : ${population} habitants pour ${economy.staffRequired} postes. Agrandissez l'habitat.`,
+      t("balance.staffLow", { population, jobs: economy.staffRequired }),
     );
   }
   // Food and growth are explained in the Population section.
   const full = (["metal", "food"] as const).filter(isFull);
   if (full.length > 0) {
     warnings.push(
-      `Dépôt plein (${full.map((type) => RESOURCE_LABELS[type].toLowerCase()).join(" et ")}) : ce qui est produit en plus est perdu. Améliorez le dépôt.`,
+      t("balance.depotFull", {
+        resources: formatList(full.map((type) => resourceLabel(type).toLowerCase())),
+      }),
     );
   }
   const isSlowed = economy.productionFactor < 1;
 
   return (
-    <PlanetSection title="Bilan de la planète">
+    <PlanetSection title={t("balance.title")}>
       {warnings.length > 0 && (
         <ul className="m-0 mb-3 flex list-none flex-col gap-1.5 p-0">
           {warnings.map((warning) => (
@@ -160,16 +162,19 @@ export default function PlanetBalance() {
         </ul>
       )}
       <div className="flex flex-col gap-2.5">
-        <Group title="Production">
+        <Group title={t("balance.production")}>
           <Production
             icon={RESOURCE_ICONS.metal}
-            label={RESOURCE_LABELS.metal}
+            label={resourceLabel("metal")}
             value={formatSigned(economy.metalPerHour)}
           />
           <Production
             icon={RESOURCE_ICONS.food}
-            label={RESOURCE_LABELS.food}
-            detail={`${formatAmount(economy.foodPerHour)} produits · ${formatAmount(economy.foodEatenPerHour)} mangés`}
+            label={resourceLabel("food")}
+            detail={t("balance.food", {
+              produced: formatAmount(economy.foodPerHour),
+              eaten: formatAmount(economy.foodEatenPerHour),
+            })}
             value={formatSigned(foodBalance)}
             // Less than one unit short shows as 0: not a loss to point out.
             isLoss={foodBalance <= -1}
@@ -177,46 +182,46 @@ export default function PlanetBalance() {
           {/* Every planet's laboratory counts: this is the player's rate. */}
           <Production
             icon={RESOURCE_ICONS.offlinium}
-            label="Offlinium hors ligne"
-            detail="Toutes vos planètes réunies"
+            label={t("balance.offlinium")}
+            detail={t("balance.allPlanets")}
             value={formatSigned(OFFLINIUM_PER_HOUR * user.offliniumMultiplier)}
           />
         </Group>
 
         <Group
-          title="Fonctionnement"
+          title={t("balance.running")}
           aside={
             <span
               className={`rounded-full px-2 py-0.5 font-(--mono) text-[0.7rem] font-bold ${
                 isSlowed ? "bg-(--red-bg) text-(--red-dark)" : "bg-(--green-bg) text-(--green-dark)"
               }`}
             >
-              Rendement {percent(economy.productionFactor)}
+              {t("balance.yield", { factor: formatPercent(economy.productionFactor) })}
             </span>
           }
         >
           <Gauge
             icon={ENERGY_ICON}
-            label="Énergie produite / consommée"
+            label={t("balance.energy")}
             value={economy.energyProduced}
             max={economy.energyConsumed}
             isAlert={economy.energyFactor < 1}
           />
           <Gauge
             icon={POPULATION_ICON}
-            label="Habitants / postes"
+            label={t("balance.staff")}
             value={population}
             max={economy.staffRequired}
             isAlert={economy.staffFactor < 1}
           />
         </Group>
 
-        <Group title="Capacité">
+        <Group title={t("balance.capacity")}>
           {(["metal", "food"] as const).map((type) => (
             <Gauge
               key={type}
               icon={RESOURCE_ICONS[type]}
-              label={`Dépôt : ${RESOURCE_LABELS[type].toLowerCase()}`}
+              label={t("balance.depot", { resource: resourceLabel(type).toLowerCase() })}
               value={colony.resources[type]}
               max={economy.storageCapacity[type]}
               isAlert={isFull(type)}
@@ -224,7 +229,7 @@ export default function PlanetBalance() {
           ))}
           <Gauge
             icon="🪐"
-            label="Cases occupées"
+            label={t("balance.fields")}
             value={colony.planet.usedFields}
             max={colony.planet.fields}
             isAlert={colony.planet.freeFields <= 0}

@@ -1,0 +1,90 @@
+{
+  "pillarsAria": "Offliner's two ideas",
+  "pillarOffline": "⬡ Play by unplugging",
+  "pillarSignals": "📡 Signals between players",
+  "titleTop": "Disconnect,",
+  "titleBottom": "Build your planet.",
+  "intro": "Offliner is a planet management game: mines, reactor, farms and habitats are built in real time. Your offline time produces Offlinium, the resource that makes everything move faster. And thanks to the radar, your planets exchange messages with your friends' planets, without any server.",
+  "play": "Play",
+  "aboutAria": "About Offliner",
+  "breakTitle": "A break that counts",
+  "breakText": "Every screen-free period brings in Offlinium to build and speed up your planet's development.",
+  "mobileTitle": "Made for mobile",
+  "mobileText": "Offliner installs on your phone like an app, without going through a store. We guide you at the next step.",
+  "footer": "Free · No account · No server · Your data stays on your device",
+  "anotherAria": "Show another planet",
+  "another": "Another planet",
+  "samples": {
+    "farms": "{{planet}} here! Our farms are overflowing: who wants to trade for metal? 🌾",
+    "ship": "Hello, star neighbors! {{planet}} has just launched its first colony ship. 🚀",
+    "population": "{{planet}} calling all planets: who has already passed 1,000 inhabitants? 🌆",
+    "night": "A fine offline night on {{planet}}. The reactor hums, the colony sleeps. 🌙"
+  },
+  "guide": {
+    "howTitle": "How to play Offliner",
+    "howIntro": "Offliner is a planet management game in the browser, in the spirit of OGame, played solo. What sets it apart: instead of keeping you in front of the screen, it rewards the moments you put it down. A playful way to reduce your screen time.",
+    "steps": {
+      "build": {
+        "title": "Build your planet",
+        "text": "Metal mine, farm, reactor, habitat: constructions and production move forward in real time, even with the app closed."
+      },
+      "disconnect": {
+        "title": "Disconnect",
+        "text": "Your offline time earns Offlinium, {{perHour}} per hour at first. It pays for your buildings and speeds up construction."
+      },
+      "stars": {
+        "title": "Head for the stars",
+        "text": "With a spaceport, found colonies and explore the unknown. With a radar, exchange signals with other players."
+      }
+    },
+    "faqTitle": "Frequently asked questions",
+    "faq": {
+      "free": {
+        "question": "Is Offliner free?",
+        "answer": "Yes, the game is free and has no ads. A donation to its author is possible, with nothing in return in the game."
+      },
+      "account": {
+        "question": "Do I need an account?",
+        "answer": "No. You tap “Play” and your game starts, with no sign-up and no game server."
+      },
+      "offline": {
+        "question": "How is offline time counted?",
+        "answer": "Offliner follows your device's connection state: airplane mode, Wi-Fi and mobile data turned off. After an absence it could not observe, it asks whether you stayed offline and counts {{cap}} h at most. At night, between midnight and {{nightEnd}} a.m., {{nightCap}} h at most are counted."
+      },
+      "noConnection": {
+        "question": "Can I play without a connection?",
+        "answer": "Yes. After a first visit online, Offliner works offline."
+      },
+      "install": {
+        "question": "How do I install it on my phone?",
+        "answer": "Offliner is added to the home screen from your browser, without going through a store. The game guides you after the “Play” button."
+      },
+      "data": {
+        "question": "Where is my data stored?",
+        "answer": "On your device only. You can export your game to a file to back it up or move it. Only anonymous visit statistics, without cookies, are counted, and you can turn them off in the Account tab."
+      }
+    }
+  },
+  "radar": {
+    "badge": "📡 The radar",
+    "titleTop": "Talk to other planets,",
+    "titleBottom": "without a server.",
+    "intro": "Build a radar and exchange signals with your friends' planets. No account, no server: you choose how the message travels.",
+    "steps": {
+      "write": {
+        "title": "Write",
+        "text": "Choose the sending planet and write your message: its planetary leader signs it."
+      },
+      "send": {
+        "title": "Pass it on",
+        "text": "The radar turns it into a code and a QR code: send them by message, email, social network, or show your screen."
+      },
+      "receive": {
+        "title": "Pick it up",
+        "text": "Your friends paste the code or take a photo of the QR code: the signal arrives on their planet, with its author's portrait."
+      }
+    },
+    "realSignal": "A real signal",
+    "caption": "Once your radar is built, take a photo of this QR code in the Communications tab: {{author}} is writing to you from {{planet}}."
+  }
+}

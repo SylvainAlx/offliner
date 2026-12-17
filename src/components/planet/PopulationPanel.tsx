@@ -10,10 +10,13 @@ import {
 } from "../../utils/constants";
 import { formatLength } from "../../utils/format";
 import PlanetSection from "../PlanetSection";
+import { getLanguage } from "../../i18n/locale";
+import { Trans, useTranslation } from "react-i18next";
+import { formatPercent } from "../../utils/format";
 
 function formatRate(perHour: number): string {
   const rounded = Math.round(Math.abs(perHour) * 10) / 10;
-  return rounded.toLocaleString("fr-FR", { maximumFractionDigits: 1 });
+  return rounded.toLocaleString(getLanguage(), { maximumFractionDigits: 1 });
 }
 
 const noteClass = "m-0 rounded-lg border px-2.5 py-2 text-[0.76rem] leading-snug";
@@ -23,6 +26,7 @@ const dangerNote = `${noteClass} border-(--red-border) bg-(--red-bg) text-(--red
 
 /** Where the population stands, where it is heading, and why. */
 export default function PopulationPanel() {
+  const { t } = useTranslation("planet");
   const colony = useActiveColony();
   const economy = colony.economy;
   const habitatLevel = colony.planet.levels.habitat;
@@ -36,8 +40,8 @@ export default function PopulationPanel() {
 
   return (
     <PlanetSection
-      title="Population"
-      subtitle="Les habitants font tourner les bâtiments."
+      title={t("population.title")}
+      subtitle={t("population.subtitle")}
     >
       <div className="flex flex-col gap-2.5">
         <div className="flex items-baseline justify-between gap-2">
@@ -45,15 +49,17 @@ export default function PopulationPanel() {
             {POPULATION_ICON} {population} / {formatAmount(max)}
           </strong>
           <span className="font-(--mono) text-[0.78rem] text-(--gray-600)">
-            {trend.status === "growing" && `+${formatRate(trend.perHour)} /h`}
-            {trend.status === "starving" && `−${formatRate(trend.perHour)} /h`}
-            {trend.status === "full" && "maximum atteint"}
+            {trend.status === "growing" &&
+              t("population.rate", { sign: "+", rate: formatRate(trend.perHour) })}
+            {trend.status === "starving" &&
+              t("population.rate", { sign: "−", rate: formatRate(trend.perHour) })}
+            {trend.status === "full" && t("population.full")}
           </span>
         </div>
         <span
           className="block h-2 w-full overflow-hidden rounded-full bg-(--gray-200)"
           role="progressbar"
-          aria-label="Population par rapport au maximum"
+          aria-label={t("population.progress")}
           aria-valuemin={0}
           aria-valuemax={max}
           aria-valuenow={population}
@@ -68,36 +74,43 @@ export default function PopulationPanel() {
 
         {trend.status === "growing" && (
           <p className={infoNote}>
-            La population grandit de <strong>{formatRate(trend.perHour)} habitant
-            {trend.perHour >= 2 ? "s" : ""} par heure</strong>
-            {trend.timeToFullMs !== null &&
-              ` : maximum atteint dans ${formatLength(trend.timeToFullMs)}`}
-            .
+            <Trans
+              t={t}
+              i18nKey={
+                trend.timeToFullMs !== null ? "population.growingUntil" : "population.growing"
+              }
+              // The plural rules of each language decide: "1,5 habitant", "1.5 inhabitants".
+              count={Math.round(Math.abs(trend.perHour) * 10) / 10}
+              values={{
+                rate: formatRate(trend.perHour),
+                time: trend.timeToFullMs !== null ? formatLength(trend.timeToFullMs) : "",
+              }}
+              components={{ strong: <strong /> }}
+            />
             {economy.energyFactor < 1 &&
-              ` Le manque d'énergie la ralentit : elle irait à ${formatRate(trend.fullEnergyPerHour)} /h avec assez d'énergie.`}
+              t("population.slowedByEnergy", { rate: formatRate(trend.fullEnergyPerHour) })}
           </p>
         )}
         {trend.status === "full" && (
           <p className={infoNote}>
-            L&apos;habitat est plein. Pour accueillir plus d&apos;habitants,
-            améliorez-le : au niveau {habitatLevel + 1}, le maximum passe à{" "}
-            {formatAmount(getPopulationMax(habitatLevel + 1))}.
+            {t("population.habitatFull", {
+              level: habitatLevel + 1,
+              max: formatAmount(getPopulationMax(habitatLevel + 1)),
+            })}
           </p>
         )}
         {trend.status === "starving" && (
           <p className={dangerNote}>
-            Famine : il n&apos;y a plus d&apos;alimentation et la ferme ne suffit
-            pas. La population perd {Math.round(STARVATION_LOSS_PER_HOUR * 100)} %
-            par heure jusqu&apos;à ce que la production couvre ce que mangent les
-            habitants.
+            {t("population.starving", { loss: formatPercent(STARVATION_LOSS_PER_HOUR) })}
           </p>
         )}
         {foodRunsOutInMs !== null && (
           <p className={warningNote}>
-            Les habitants mangent plus que ce qui est produit (
-            {formatAmount(Math.abs(foodBalance))} {RESOURCE_ICONS.food}/h de
-            déficit) : réserves épuisées dans {formatLength(foodRunsOutInMs)},
-            puis famine. Améliorez la ferme.
+            {t("population.foodDeficit", {
+              deficit: formatAmount(Math.abs(foodBalance)),
+              icon: RESOURCE_ICONS.food,
+              time: formatLength(foodRunsOutInMs),
+            })}
           </p>
         )}
 
@@ -105,34 +118,40 @@ export default function PopulationPanel() {
 
         <details className="rounded-lg border border-(--gray-200) bg-(--surface) px-2.5 py-2 text-[0.76rem] text-(--gray-700)">
           <summary className="cursor-pointer font-bold text-(--gray-900)">
-            Comment la population évolue
+            {t("population.howTitle")}
           </summary>
           <ul className="mt-2 mb-0 flex list-disc flex-col gap-1 pl-4 leading-snug">
             <li>
-              Le <strong>maximum</strong> dépend de l&apos;habitat : 10 au
-              départ, puis il augmente à chaque niveau.
+              <Trans t={t} i18nKey="population.howMax" components={{ strong: <strong /> }} />
             </li>
             <li>
-              Tant que le maximum n&apos;est pas atteint, la population{" "}
-              <strong>grandit en temps réel</strong> de{" "}
-              {Math.round(POPULATION_GROWTH_PER_HOUR * 100)} % du maximum par
-              heure (au moins 1 habitant), même application fermée.
+              <Trans
+                t={t}
+                i18nKey="population.howGrowth"
+                values={{ growth: formatPercent(POPULATION_GROWTH_PER_HOUR) }}
+                components={{ strong: <strong /> }}
+              />
+            </li>
+            <li>{t("population.howEnergy")}</li>
+            <li>
+              <Trans
+                t={t}
+                i18nKey="population.howFood"
+                values={{
+                  food: FOOD_PER_INHABITANT_PER_HOUR,
+                  icon: RESOURCE_ICONS.food,
+                  loss: formatPercent(STARVATION_LOSS_PER_HOUR),
+                }}
+                components={{ strong: <strong /> }}
+              />
             </li>
             <li>
-              Les habitats consomment de l&apos;énergie : s&apos;il en manque, la
-              croissance ralentit dans la même proportion.
-            </li>
-            <li>
-              Chaque habitant <strong>mange {FOOD_PER_INHABITANT_PER_HOUR}{" "}
-              {RESOURCE_ICONS.food} par heure</strong>. Sans réserves et sans
-              production suffisante, c&apos;est la famine : −
-              {Math.round(STARVATION_LOSS_PER_HOUR * 100)} % d&apos;habitants
-              par heure.
-            </li>
-            <li>
-              Les habitants servent de <strong>personnel</strong> : il en faut{" "}
-              {economy.staffRequired} pour vos bâtiments actuels. S&apos;il en
-              manque, les bâtiments tournent au ralenti.
+              <Trans
+                t={t}
+                i18nKey="population.howStaff"
+                values={{ staff: economy.staffRequired }}
+                components={{ strong: <strong /> }}
+              />
             </li>
           </ul>
         </details>

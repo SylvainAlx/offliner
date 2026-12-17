@@ -7,6 +7,7 @@ import {
   REPOSITORY_URL,
 } from "../utils/constants";
 import { getFeedbackUrl } from "../utils/contact";
+import i18n from "i18next";
 
 const text = "m-0 text-[0.86rem] leading-normal text-(--gray-600)";
 const action =
@@ -34,28 +35,28 @@ export default function Support() {
   return (
     <>
       <Card
-        ariaLabel="Votre avis"
-        title="Votre avis"
-        subtitle="Une idée, un bug, une remarque : écrivez-moi."
+        ariaLabel={i18n.t("account:support.feedbackTitle")}
+        title={i18n.t("account:support.feedbackTitle")}
+        subtitle={i18n.t("account:support.feedbackSubtitle")}
       >
         <div className="grid w-full gap-3">
           <a className={primary} href={getFeedbackUrl()}>
-            Envoyer un retour
+            {i18n.t("account:support.send")}
           </a>
           <button
             type="button"
             className={`${secondary} cursor-pointer`}
             onClick={() => void copyEmail()}
           >
-            Copier l&apos;adresse
+            {i18n.t("account:support.copy")}
           </button>
           <p className={`${text} text-center wrap-anywhere select-all`}>
             {CONTACT_EMAIL}
           </p>
           <p className={`${text} text-center`} role="status">
-            {copyState === "copied" && "Adresse copiée."}
+            {copyState === "copied" && i18n.t("account:support.copied")}
             {copyState === "failed" &&
-              "Copie impossible : sélectionnez l'adresse ci-dessus."}
+              i18n.t("account:support.copyFailed")}
           </p>
           <a
             className={secondary}
@@ -63,17 +64,15 @@ export default function Support() {
             target="_blank"
             rel="noopener noreferrer"
           >
-            Voir le code sur GitHub ↗
+            {i18n.t("account:support.code")}
           </a>
         </div>
       </Card>
 
-      <Card ariaLabel="Soutenir Offliner" title="Soutenir Offliner">
+      <Card ariaLabel={i18n.t("account:support.supportTitle")} title={i18n.t("account:support.supportTitle")}>
         <div className="grid w-full gap-3">
           <p className={text}>
-            Offliner vous plaît ? Vous pouvez soutenir son développement par un
-            don sur PayPal. Il est entièrement facultatif et ne donne aucun
-            avantage dans le jeu.
+            {i18n.t("account:support.donationText")}
           </p>
           {isOnline ? (
             <a
@@ -82,16 +81,15 @@ export default function Support() {
               target="_blank"
               rel="noopener noreferrer"
             >
-              Faire un don avec PayPal ↗
+              {i18n.t("account:support.donate")}
             </a>
           ) : (
             <>
               <button type="button" className={`${primary} border-0 opacity-40`} disabled>
-                Faire un don avec PayPal
+                {i18n.t("account:support.donateOffline")}
               </button>
               <p className={`${text} text-center`}>
-                Vous êtes hors ligne, profitez-en : ce lien sera disponible à
-                votre prochaine connexion.
+                {i18n.t("account:support.offline")}
               </p>
             </>
           )}

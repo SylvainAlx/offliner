@@ -15,6 +15,8 @@ import { formatDuration } from "../../utils/format";
 import BuildingActions from "./BuildingActions";
 import { useUser } from "../../stores/userStore";
 import DemolishBuilding from "./DemolishBuilding";
+import { buildingDescription, buildingLabel } from "../../i18n/labels";
+import { useTranslation } from "react-i18next";
 
 /** How many upcoming levels the table shows. */
 const LEVELS_SHOWN = 5;
@@ -32,6 +34,7 @@ export default function BuildingDetailModal({
   level,
   onClose,
 }: BuildingDetailModalProps) {
+  const { t } = useTranslation(["planet", "common"]);
   const colony = useUser((state) => state.user.activeColony);
   const definition = type ? BUILDINGS[type] : null;
   const levels = Array.from({ length: LEVELS_SHOWN }, (_, index) => level + 1 + index);
@@ -39,8 +42,8 @@ export default function BuildingDetailModal({
   return (
     <Modal
       isOpen={type !== null}
-      title={definition ? `${definition.icon} ${definition.label}` : ""}
-      message={definition?.description ?? ""}
+      title={definition ? `${definition.icon} ${buildingLabel(definition.type)}` : ""}
+      message={definition ? buildingDescription(definition.type) : ""}
       onClose={onClose}
       size="lg"
     >
@@ -50,17 +53,17 @@ export default function BuildingDetailModal({
             <BuildingActions type={type} />
           </div>
           <dl className="mt-4 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-[0.8rem]">
-            <dt className="text-(--gray-500)">Niveau actuel</dt>
+            <dt className="text-(--gray-500)">{t("detail.currentLevel")}</dt>
             <dd className="m-0 font-bold text-(--gray-900)">
-              {level > 0 ? level : "Pas encore construit"}
+              {level > 0 ? level : t("detail.notBuilt")}
             </dd>
-            <dt className="text-(--gray-500)">Effet actuel</dt>
+            <dt className="text-(--gray-500)">{t("detail.currentEffect")}</dt>
             <dd className="m-0 text-(--gray-900)">
               {describeBuildingEffect(type, level)}
             </dd>
-            <dt className="text-(--gray-500)">Énergie consommée</dt>
+            <dt className="text-(--gray-500)">{t("detail.energyUsed")}</dt>
             <dd className="m-0 text-(--gray-900)">{describeEnergyUse(type, level)}</dd>
-            <dt className="text-(--gray-500)">Personnel requis</dt>
+            <dt className="text-(--gray-500)">{t("detail.staff")}</dt>
             <dd className="m-0 text-(--gray-900)">{describeStaff(type, level)}</dd>
           </dl>
 
@@ -68,14 +71,14 @@ export default function BuildingDetailModal({
             <table className="w-full border-collapse font-(--mono) text-[0.72rem] text-(--gray-600)">
               <thead className="bg-(--gray-50)">
                 <tr>
-                  {["Niv.", "Coût", "Durée", "Effet", "Énergie", "Personnel"].map(
+                  {(["level", "cost", "duration", "effect", "energy", "staff"] as const).map(
                     (header) => (
                       <th
                         key={header}
                         scope="col"
                         className={`${cellClass} font-bold text-(--gray-700)`}
                       >
-                        {header}
+                        {t(`detail.columns.${header}`)}
                       </th>
                     ),
                   )}
@@ -99,8 +102,7 @@ export default function BuildingDetailModal({
             </table>
           </div>
           <p className="mt-2 text-[0.72rem] text-(--gray-500)">
-            Chaque niveau occupe une case et porte aussi des panneaux solaires :
-            +{SOLAR_ENERGY_PER_LEVEL} {ENERGY_ICON}.
+            {t("detail.solar", { energy: SOLAR_ENERGY_PER_LEVEL, icon: ENERGY_ICON })}
           </p>
           <DemolishBuilding key={type} type={type} />
         </>
@@ -112,7 +114,7 @@ export default function BuildingDetailModal({
           onClick={onClose}
           autoFocus
         >
-          Fermer
+          {t("common:close")}
         </button>
       </div>
     </Modal>

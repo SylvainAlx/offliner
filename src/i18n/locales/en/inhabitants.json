@@ -1,0 +1,106 @@
+{
+  "specialties": {
+    "geologist": {
+      "label": "Geologist",
+      "effect": "+{{percent}}% metal"
+    },
+    "agronomist": {
+      "label": "Agronomist",
+      "effect": "+{{percent}}% food"
+    },
+    "physicist": {
+      "label": "Physicist",
+      "effect": "+{{percent}}% energy"
+    },
+    "engineer": {
+      "label": "Engineer",
+      "effect": "construction {{percent}}% faster"
+    },
+    "logistician": {
+      "label": "Logistician",
+      "effect": "+{{percent}}% depot and cargo capacity"
+    },
+    "medic": {
+      "label": "Doctor",
+      "effect": "+{{percent}}% population growth"
+    },
+    "pilot": {
+      "label": "Pilot",
+      "effect": "flights from this planet {{percent}}% faster"
+    },
+    "researcher": {
+      "label": "Researcher",
+      "effect": "+{{percent}}% Offlinium, for the whole empire"
+    }
+  },
+  "titles": {
+    "leader": "Planetary leader",
+    "rescued": "Came from the stars",
+    "weekly": {
+      "figure": "Colony figure",
+      "soul": "Soul of the district",
+      "inventive": "Inventive mind",
+      "memory": "Colony's memory",
+      "brave": "Brave heart",
+      "greenThumb": "Green thumb",
+      "stargazer": "Stargazer",
+      "voice": "Voice of the people",
+      "builder": "Unsung builder",
+      "keeper": "Keeper of the stores"
+    }
+  },
+  "leaderStory": "Has led the colony of {{planet}} since day one.",
+  "ui": {
+    "new": "New",
+    "leaderAria": "Planetary leader",
+    "noStory": "Their story is yet to be written.",
+    "leadingSince": "Leading the colony since {{date}}",
+    "signs": "📡 Signs their planet's signals",
+    "edit": "✏️ Edit",
+    "customize": "✨ Customize",
+    "waitingTitle": "An inhabitant is waiting for a slot",
+    "fullTitle": "All slots are taken",
+    "waitingText": "A week has passed, but there is no room left to welcome them: they will arrive as soon as a slot is freed.",
+    "fullText": "The next inhabitants of the week will wait for a slot to be freed.",
+    "freeOne": "Free one with the food of {{planet}}.",
+    "missing": "You are missing {{missing}}.",
+    "unlockSlot": "Unlock slot #{{slot}} · {{cost}}",
+    "nextIn": "Next inhabitant in {{time}}",
+    "nextOn": "Each week, an inhabitant stands out. The next one: {{date}}.",
+    "weekProgress": "Current week",
+    "tileAria": "{{name}}, {{title}}, {{label}}",
+    "tileSigns": ", signs their planet's signals",
+    "tileToCustomize": ", to customize",
+    "communicates": "📡 Communicates",
+    "tellStory": "Tap to tell their story.",
+    "aria": "Inhabitants",
+    "title": "Famous inhabitants",
+    "subtitle_one": "{{count}} inhabitant on {{planet}} · a new one in the spotlight each week",
+    "subtitle_other": "{{count}} inhabitants on {{planet}} · a new one in the spotlight each week",
+    "toCustomize_one": "<strong>{{count}} inhabitant to customize</strong>: tap those marked “New”, then “Save” (even without changing anything) to remove the badge.",
+    "toCustomize_other": "<strong>{{count}} inhabitants to customize</strong>: tap those marked “New”, then “Save” (even without changing anything) to remove the badge.",
+    "weekly": "Inhabitants of the week",
+    "noWeekly": "None yet. After your first week on the planet, an inhabitant will stand out: you can give them a name, a title and a story.",
+    "week": "Week {{week}}",
+    "rescued": "Survivors of explorations",
+    "rescuedLabel": "Survivor",
+    "otherLeaders": "Leaders of your other planets"
+  },
+  "edit": {
+    "leaderTitle": "Your planetary leader",
+    "rescuedTitle": "Rescued inhabitant",
+    "weeklyTitle": "Inhabitant of the week",
+    "message": "Give them the name, title and story you want.",
+    "leaderNote": "<strong>📡 Communications</strong>: no specialty, but the leader is the only one who signs their planet's signals.",
+    "specialty": "<strong>{{icon}} {{specialty}}</strong>: {{bonus}}.",
+    "specialtyLocal": "<strong>{{icon}} {{specialty}}</strong>: {{bonus}}, on the planet where they live.",
+    "planet": "Planet where they live",
+    "moveNote": "The move is immediate: their bonus follows the inhabitant.",
+    "name": "Name",
+    "titleLabel": "Title",
+    "description": "Description",
+    "leaderPlaceholder": "How do they lead the colony?",
+    "rescuedPlaceholder": "Where do they come from, and how were they found?",
+    "weeklyPlaceholder": "What remarkable thing did they do this week?"
+  }
+}

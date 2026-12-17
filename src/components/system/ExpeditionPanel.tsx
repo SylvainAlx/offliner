@@ -5,7 +5,6 @@ import type { SystemPlanet } from "../../models/starSystem";
 import type { ExpeditionCargo, TravelKind } from "../../models/expedition";
 import {
   RESOURCE_ICONS,
-  RESOURCE_LABELS,
   formatAmount,
   formatResources,
   missingResources,
@@ -14,10 +13,14 @@ import {
 import { COLONISTS_PER_SHIP } from "../../utils/constants";
 import { formatWait } from "../../utils/format";
 import type { Travel } from "../../models/expedition";
+import { getLanguage } from "../../i18n/locale";
+import { resourceLabel } from "../../i18n/labels";
+import i18n from "i18next";
 
 /** "0,8 UA" within a system, "2,3 al" between systems. */
 function formatDistance(travel: Travel): string {
-  return `${travel.distance.toLocaleString("fr-FR", { maximumFractionDigits: 1 })} ${travel.unit}`;
+  const value = travel.distance.toLocaleString(getLanguage(), { maximumFractionDigits: 1 });
+  return i18n.t(travel.unit === "UA" ? "space:units.au" : "space:units.ly", { value });
 }
 
 function describeBlocker(plan: ExpeditionPlan, user: User): string | null {
@@ -26,25 +29,33 @@ function describeBlocker(plan: ExpeditionPlan, user: User): string | null {
     case null:
       return null;
     case "noSpaceport":
-      return `Construisez un spatioport sur ${from} pour lancer des expéditions d'ici.`;
     case "spaceportBusy":
-      return `Le spatioport de ${from} est en chantier : attendez la fin des travaux ou partez d'une autre planète.`;
     case "samePlanet":
-      return "C'est le point de départ.";
     case "occupied":
-      return "Cette planète est déjà colonisée, ou une expédition est en route vers elle.";
     case "notOwned":
-      return "Le cargo ne livre que vos propres planètes.";
-    case "outOfRange":
-      return `Hors de portée : ${formatDistance(plan.travel)}${plan.travel.isInterstellar ? `, dans le système ${plan.targetSystem.star.name}` : ""}. Il faut un spatioport de niveau ${plan.travel.requiredLevel} sur ${from} (niveau ${plan.level} aujourd'hui).`;
-    case "colonists":
-      return `Il faut plus de ${COLONISTS_PER_SHIP} habitants sur ${from} : ${COLONISTS_PER_SHIP} partent, au moins un reste.`;
     case "emptyCargo":
-      return "Choisissez ce que le cargo emporte.";
+      return i18n.t(`space:expedition.blockers.${plan.blocker}`, { from });
+    case "outOfRange":
+      return i18n.t(
+        plan.travel.isInterstellar
+          ? "space:expedition.blockers.outOfRangeSystem"
+          : "space:expedition.blockers.outOfRange",
+        {
+          distance: formatDistance(plan.travel),
+          star: plan.targetSystem.star.name,
+          required: plan.travel.requiredLevel,
+          from,
+          level: plan.level,
+        },
+      );
+    case "colonists":
+      return i18n.t("space:expedition.blockers.colonists", { colonists: COLONISTS_PER_SHIP, from });
     case "capacity":
-      return `Le cargo emporte au plus ${formatAmount(plan.capacity)} unités.`;
+      return i18n.t("space:expedition.blockers.capacity", { capacity: formatAmount(plan.capacity) });
     case "resources":
-      return `Il vous manque ${formatResources(missingResources(user.getResources(plan.from), plan.cost))}.`;
+      return i18n.t("space:expedition.blockers.resources", {
+        missing: formatResources(missingResources(user.getResources(plan.from), plan.cost)),
+      });
   }
 }
 
@@ -70,7 +81,7 @@ function CargoInputs({
         return (
           <label key={type} className="flex flex-col gap-1 text-[0.72rem] font-bold text-(--gray-700)">
             <span>
-              {RESOURCE_ICONS[type]} {RESOURCE_LABELS[type]}
+              {RESOURCE_ICONS[type]} {resourceLabel(type)}
             </span>
             <span className="flex gap-1">
               <input
@@ -89,9 +100,9 @@ function CargoInputs({
                 type="button"
                 className="min-h-10 shrink-0 cursor-pointer rounded-[10px] border border-(--gray-200) bg-(--gray-50) px-2 text-[0.7rem] font-bold text-(--gray-700) hover:bg-(--gray-100)"
                 onClick={() => onChange({ ...cargo, [type]: max })}
-                aria-label={`Charger le maximum de ${RESOURCE_LABELS[type].toLowerCase()}`}
+                aria-label={i18n.t("space:expedition.loadMax", { resource: resourceLabel(type).toLowerCase() })}
               >
-                max
+                {i18n.t("space:expedition.max")}
               </button>
             </span>
           </label>
@@ -151,7 +162,7 @@ export default function ExpeditionPanel({
   }
   const available = user.getResources(plan.from);
   const missing = missingResources(available, plan.cost);
-  const title = kind === "colonization" ? "🚀 Coloniser cette planète" : "📦 Envoyer un cargo";
+  const title = i18n.t(kind === "colonization" ? "space:expedition.colonize" : "space:expedition.sendCargo");
 
   function launch() {
     if (!plan) return;
@@ -160,8 +171,8 @@ export default function ExpeditionPanel({
         targetId: target.id,
         message:
           kind === "colonization"
-            ? `Le vaisseau colonial est parti : arrivée dans ${formatWait(plan.travel.flightMs)}.`
-            : `Le cargo est parti : livraison dans ${formatWait(plan.travel.flightMs)}.`,
+            ? i18n.t("space:expedition.colonyShipLeft", { time: formatWait(plan.travel.flightMs) })
+            : i18n.t("space:expedition.cargoLeft", { time: formatWait(plan.travel.flightMs) }),
       });
       setCargo({ metal: 0, food: 0 });
     }
@@ -175,7 +186,7 @@ export default function ExpeditionPanel({
 
       {!departure && ports.length > 1 && (
         <label className="flex flex-col gap-1 text-[0.72rem] font-bold text-(--gray-700)">
-          Départ
+          {i18n.t("space:departure")}
           <select
             className={inputClass}
             value={plan.from.id}
@@ -183,7 +194,10 @@ export default function ExpeditionPanel({
           >
             {ports.map((colony) => (
               <option key={colony.id} value={colony.id}>
-                {colony.planet.name} (spatioport niv. {colony.planet.levels.spaceport})
+                {i18n.t("space:portOption", {
+                  planet: colony.planet.name,
+                  level: colony.planet.levels.spaceport,
+                })}
               </option>
             ))}
           </select>
@@ -205,25 +219,26 @@ export default function ExpeditionPanel({
       <dl className="m-0 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-[0.76rem]">
         {!departure && (
           <>
-            <dt className="text-(--gray-500)">Départ</dt>
+            <dt className="text-(--gray-500)">{i18n.t("space:departure")}</dt>
             <dd className="m-0 text-(--gray-900)">{plan.from.planet.name}</dd>
           </>
         )}
-        <dt className="text-(--gray-500)">Distance</dt>
+        <dt className="text-(--gray-500)">{i18n.t("space:expedition.distance")}</dt>
         <dd className="m-0 font-(--mono) text-(--gray-900)">
-          {formatDistance(plan.travel)}
-          {plan.travel.isInterstellar ? " · vol interstellaire" : ""} · spatioport niv.{" "}
-          {plan.travel.requiredLevel}
+          {i18n.t(
+            plan.travel.isInterstellar ? "space:expedition.rangeInterstellar" : "space:expedition.range",
+            { distance: formatDistance(plan.travel), level: plan.travel.requiredLevel },
+          )}
         </dd>
-        <dt className="text-(--gray-500)">Vol</dt>
+        <dt className="text-(--gray-500)">{i18n.t("space:expedition.flight")}</dt>
         <dd className="m-0 font-(--mono) text-(--gray-900)">⏱️ {formatWait(plan.travel.flightMs)}</dd>
-        <dt className="text-(--gray-500)">Coût</dt>
+        <dt className="text-(--gray-500)">{i18n.t("space:expedition.cost")}</dt>
         <dd className="m-0 flex flex-wrap gap-x-2 font-(--mono)">
           {nonZeroResources(plan.cost).map(([resource, value]) => (
             <span
               key={resource}
               className={missing[resource] ? "text-(--red-dark)" : "text-(--gray-900)"}
-              title={resource === "offlinium" ? "Carburant" : RESOURCE_LABELS[resource]}
+              title={resource === "offlinium" ? i18n.t("space:expedition.fuel") : resourceLabel(resource)}
             >
               {formatAmount(value)} {RESOURCE_ICONS[resource]}
             </span>
@@ -232,15 +247,18 @@ export default function ExpeditionPanel({
         </dd>
         {kind === "colonization" && (
           <>
-            <dt className="text-(--gray-500)">À l&apos;arrivée</dt>
+            <dt className="text-(--gray-500)">{i18n.t("space:expedition.onArrival")}</dt>
             <dd className="m-0 text-(--gray-900)">
-              {plan.colonists} colons, {formatResources(plan.cargo)} et un gouverneur
+              {i18n.t("space:expedition.arrivalContent", {
+                colonists: plan.colonists,
+                cargo: formatResources(plan.cargo),
+              })}
             </dd>
           </>
         )}
         {kind === "cargo" && (
           <>
-            <dt className="text-(--gray-500)">Capacité</dt>
+            <dt className="text-(--gray-500)">{i18n.t("space:expedition.capacityLabel")}</dt>
             <dd className="m-0 font-(--mono) text-(--gray-900)">
               {formatAmount(cargo.metal + cargo.food)} / {formatAmount(plan.capacity)}
             </dd>
@@ -262,7 +280,9 @@ export default function ExpeditionPanel({
         disabled={plan.blocker !== null}
         onClick={launch}
       >
-        {kind === "colonization" ? "Lancer la colonisation" : "Envoyer le cargo"}
+        {kind === "colonization"
+          ? i18n.t("space:expedition.launchColonization")
+          : i18n.t("space:expedition.launchCargo")}
       </button>
     </div>
   );

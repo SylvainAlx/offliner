@@ -2,7 +2,6 @@ import { useState } from "react";
 import { useUser } from "../../stores/userStore";
 import {
   RESOURCE_ICONS,
-  RESOURCE_LABELS,
   formatAmount,
 } from "../../models/resources";
 import {
@@ -10,12 +9,15 @@ import {
   type ExchangeResource,
 } from "../../models/exchange";
 import PlanetSection from "../PlanetSection";
+import { resourceLabel } from "../../i18n/labels";
+import { useTranslation } from "react-i18next";
 
 /**
  * Exchanges Offlinium for metal or food on the planet shown: one hour of
  * Offlinium is worth one hour of the planet's production.
  */
 export default function OffliniumExchange() {
+  const { t } = useTranslation("planet");
   const user = useUser((state) => state.user);
   const exchangeOfflinium = useUser((state) => state.exchangeOfflinium);
   const [resource, setResource] = useState<ExchangeResource>("metal");
@@ -37,14 +39,20 @@ export default function OffliniumExchange() {
 
   return (
     <PlanetSection
-      title="Comptoir d'échange"
-      subtitle={`1 h d'Offlinium (${formatAmount(quote.offliniumPerHour)} ${RESOURCE_ICONS.offlinium}) vaut 1 h de production de ${user.activeColony.planet.name} (${formatAmount(quote.resourcePerHour)} ${icon}).`}
+      title={t("exchange.title")}
+      subtitle={t("exchange.subtitle", {
+        offlinium: formatAmount(quote.offliniumPerHour),
+        offliniumIcon: RESOURCE_ICONS.offlinium,
+        planet: user.activeColony.planet.name,
+        resource: formatAmount(quote.resourcePerHour),
+        icon,
+      })}
     >
       <div className="flex flex-col gap-3">
         <div
           className="grid grid-cols-2 gap-1 rounded-xl bg-(--gray-50) p-1"
           role="radiogroup"
-          aria-label="Ressource à obtenir"
+          aria-label={t("exchange.resourceGroup")}
         >
           {(["metal", "food"] as const).map((type) => (
             <button
@@ -64,14 +72,13 @@ export default function OffliniumExchange() {
                 setDone(null);
               }}
             >
-              {RESOURCE_ICONS[type]} {RESOURCE_LABELS[type]}
+              {RESOURCE_ICONS[type]} {resourceLabel(type)}
             </button>
           ))}
         </div>
 
         <label className="flex flex-col gap-1 text-[0.74rem] font-bold text-(--gray-700)">
-          Offlinium à échanger (solde : {formatAmount(balance)}{" "}
-          {RESOURCE_ICONS.offlinium})
+          {t("exchange.amount", { balance: formatAmount(balance), icon: RESOURCE_ICONS.offlinium })}
           <input
             type="number"
             inputMode="numeric"
@@ -94,16 +101,17 @@ export default function OffliniumExchange() {
 
         {isDepotFull ? (
           <p className="m-0 text-[0.74rem] text-(--warning-text)">
-            Le dépôt est plein pour {RESOURCE_LABELS[resource].toLowerCase()} :
-            améliorez-le pour en stocker davantage.
+            {t("exchange.depotFull", { resource: resourceLabel(resource).toLowerCase() })}
           </p>
         ) : (
           limitedByDepot && (
             <p className="m-0 text-[0.72rem] text-(--gray-500)">
-              Le dépôt n&apos;a de place que pour{" "}
-              {formatAmount(quote.freeCapacity)} {icon} : au plus{" "}
-              {formatAmount(quote.maxOfflinium)} {RESOURCE_ICONS.offlinium}{" "}
-              peuvent être échangés.
+              {t("exchange.limited", {
+                capacity: formatAmount(quote.freeCapacity),
+                icon,
+                max: formatAmount(quote.maxOfflinium),
+                offliniumIcon: RESOURCE_ICONS.offlinium,
+              })}
             </p>
           )
         )}
@@ -123,13 +131,18 @@ export default function OffliniumExchange() {
             const got = exchangeOfflinium(resource, offlinium);
             if (got > 0) {
               setDone(
-                `Échange fait : ${formatAmount(offlinium)} ${RESOURCE_ICONS.offlinium} contre ${formatAmount(got)} ${icon}.`,
+                t("exchange.done", {
+                  offlinium: formatAmount(offlinium),
+                  offliniumIcon: RESOURCE_ICONS.offlinium,
+                  received: formatAmount(got),
+                  icon,
+                }),
               );
               setAmount(0);
             }
           }}
         >
-          Échanger
+          {t("exchange.button")}
         </button>
       </div>
     </PlanetSection>

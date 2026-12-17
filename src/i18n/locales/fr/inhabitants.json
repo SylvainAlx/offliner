@@ -1,0 +1,106 @@
+{
+  "specialties": {
+    "geologist": {
+      "label": "Géologue",
+      "effect": "+{{percent}} % de métal"
+    },
+    "agronomist": {
+      "label": "Agronome",
+      "effect": "+{{percent}} % d'aliments"
+    },
+    "physicist": {
+      "label": "Physicien·ne",
+      "effect": "+{{percent}} % d'énergie"
+    },
+    "engineer": {
+      "label": "Ingénieur·e",
+      "effect": "chantiers {{percent}} % plus rapides"
+    },
+    "logistician": {
+      "label": "Logisticien·ne",
+      "effect": "+{{percent}} % de capacité du dépôt et des cargos"
+    },
+    "medic": {
+      "label": "Médecin",
+      "effect": "+{{percent}} % de croissance de la population"
+    },
+    "pilot": {
+      "label": "Pilote",
+      "effect": "vols {{percent}} % plus rapides au départ de la planète"
+    },
+    "researcher": {
+      "label": "Chercheur·se",
+      "effect": "+{{percent}} % d'Offlinium, pour tout l'empire"
+    }
+  },
+  "titles": {
+    "leader": "Chef planétaire",
+    "rescued": "Venu des étoiles",
+    "weekly": {
+      "figure": "Figure de la colonie",
+      "soul": "Âme du quartier",
+      "inventive": "Esprit inventif",
+      "memory": "Mémoire de la colonie",
+      "brave": "Cœur vaillant",
+      "greenThumb": "Main verte",
+      "stargazer": "Regard vers les étoiles",
+      "voice": "Voix du peuple",
+      "builder": "Bâtisseur de l'ombre",
+      "keeper": "Gardien des réserves"
+    }
+  },
+  "leaderStory": "Guide la colonie {{planet, of}} depuis le premier jour.",
+  "ui": {
+    "new": "Nouveau",
+    "leaderAria": "Chef planétaire",
+    "noStory": "Son histoire reste à écrire.",
+    "leadingSince": "À la tête de la colonie depuis le {{date}}",
+    "signs": "📡 Signe les signaux de sa planète",
+    "edit": "✏️ Modifier",
+    "customize": "✨ Personnaliser",
+    "waitingTitle": "Un habitant attend une place",
+    "fullTitle": "Tous les emplacements sont occupés",
+    "waitingText": "Une semaine est passée, mais il n'y a plus de place pour l'accueillir : il arrivera dès qu'un emplacement sera libéré.",
+    "fullText": "Les prochains habitants de la semaine attendront qu'un emplacement soit libéré.",
+    "freeOne": "Libérez-en un avec l'alimentation de {{planet}}.",
+    "missing": "Il vous manque {{missing}}.",
+    "unlockSlot": "Débloquer un {{slot}}ᵉ emplacement · {{cost}}",
+    "nextIn": "Prochain habitant dans {{time}}",
+    "nextOn": "Chaque semaine, un habitant se distingue. Le prochain : le {{date}}.",
+    "weekProgress": "Semaine en cours",
+    "tileAria": "{{name}}, {{title}}, {{label}}",
+    "tileSigns": ", signe les signaux de sa planète",
+    "tileToCustomize": ", à personnaliser",
+    "communicates": "📡 Communique",
+    "tellStory": "Touchez pour raconter son histoire.",
+    "aria": "Habitants",
+    "title": "Habitants célèbres",
+    "subtitle_one": "{{count}} habitant sur {{planet}} · un nouveau mis en avant chaque semaine",
+    "subtitle_other": "{{count}} habitants sur {{planet}} · un nouveau mis en avant chaque semaine",
+    "toCustomize_one": "<strong>{{count}} habitant à personnaliser</strong> : touchez ceux marqués « Nouveau », puis « Enregistrer » (même sans rien changer) pour retirer la pastille.",
+    "toCustomize_other": "<strong>{{count}} habitants à personnaliser</strong> : touchez ceux marqués « Nouveau », puis « Enregistrer » (même sans rien changer) pour retirer la pastille.",
+    "weekly": "Habitants de la semaine",
+    "noWeekly": "Aucun pour l'instant. Au bout de votre première semaine sur la planète, un habitant se distinguera : vous pourrez lui donner un nom, un titre et une histoire.",
+    "week": "Semaine {{week}}",
+    "rescued": "Rescapés des explorations",
+    "rescuedLabel": "Rescapé",
+    "otherLeaders": "Chefs de vos autres planètes"
+  },
+  "edit": {
+    "leaderTitle": "Votre chef planétaire",
+    "rescuedTitle": "Habitant rescapé",
+    "weeklyTitle": "Habitant de la semaine",
+    "message": "Donnez-lui le nom, le titre et l'histoire que vous voulez.",
+    "leaderNote": "<strong>📡 Communications</strong> : sans spécialité, mais le chef est le seul à signer les signaux de sa planète.",
+    "specialty": "<strong>{{icon}} {{specialty}}</strong> : {{bonus}}.",
+    "specialtyLocal": "<strong>{{icon}} {{specialty}}</strong> : {{bonus}}, sur la planète où il vit.",
+    "planet": "Planète où il vit",
+    "moveNote": "Le déménagement est immédiat : son bonus suit l'habitant.",
+    "name": "Nom",
+    "titleLabel": "Titre",
+    "description": "Description",
+    "leaderPlaceholder": "Comment guide-t-il la colonie ?",
+    "rescuedPlaceholder": "D'où vient-il, et comment a-t-il été retrouvé ?",
+    "weeklyPlaceholder": "Qu'a-t-il fait de remarquable cette semaine ?"
+  }
+}

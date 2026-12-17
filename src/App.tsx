@@ -6,6 +6,7 @@ import Header from "./components/layouts/Header";
 import Footer from "./components/layouts/Footer";
 import Profile from "./components/Profile";
 import ThemeSettings from "./components/ThemeSettings";
+import LanguageSettings from "./components/LanguageSettings";
 import Tracking from "./components/Tracking";
 import Status from "./components/Status";
 import Planet from "./components/Planet";
@@ -29,6 +30,7 @@ import {
   hasDismissedWelcome,
   rememberWelcomeDismissed,
 } from "./services/welcome";
+import { useTranslation } from "react-i18next";
 
 // Screens opened on demand: kept out of the initial bundle. They are still
 // precached by the service worker, so they work offline.
@@ -41,6 +43,7 @@ const Achievements = lazy(() => import("./components/Achievements"));
 const Support = lazy(() => import("./components/Support"));
 
 function AppContent() {
+  const { t } = useTranslation("layout");
   const isOnline = useOnlineStatus((state) => state.isOnline);
   // The open tab lives in the address, so that "back" returns to the last one.
   const [activeSection, setActiveSection] = useSectionRoute();
@@ -118,9 +121,9 @@ function AppContent() {
         ) : (
           <BuildingLocked
             type="radar"
-            title="Communications"
-            subtitle="Construisez le radar pour échanger des signaux avec d'autres joueurs."
-            purpose="Le radar émet des signaux vers l'espace et capte ceux des planètes d'autres joueurs, sans serveur."
+            title={t("sections.radar.label")}
+            subtitle={t("radarLocked.subtitle")}
+            purpose={t("radarLocked.purpose")}
             onGoToPlanet={() => setActiveSection("planet")}
           />
         );
@@ -133,6 +136,7 @@ function AppContent() {
         return (
           <>
             <Profile />
+            <LanguageSettings />
             <ThemeSettings />
             <Status />
             <Tracking />

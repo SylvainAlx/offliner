@@ -1,0 +1,113 @@
+{
+  "profile": {
+    "aria": "User profile",
+    "memberSince": "Member since {{date}}",
+    "nameLabel": "Change your name",
+    "saved": "Name saved."
+  },
+  "status": {
+    "aria": "Connection status",
+    "online": "Online",
+    "offline": "Offline",
+    "onlineHint": "Your device is connected to the Internet.",
+    "offlineHint": "Your device is not connected to the Internet.",
+    "lastCheck": "Last check",
+    "totalOffline": "Total time offline",
+    "nightCapReached": "Tonight's {{cap}} h have been counted: offline time will count again at {{endHour}}:00.",
+    "nightUsed": "Tonight: {{used}} counted out of {{cap}} h at most, until {{endHour}}:00."
+  },
+  "tracking": {
+    "aria": "Offline period history",
+    "title": "History",
+    "subtitle": "Follow your offline periods and the Offlinium they bring.",
+    "days_one": "{{count}} day recorded",
+    "days_other": "{{count}} days recorded",
+    "months_one": " · {{count}} month",
+    "months_other": " · {{count}} months",
+    "collapseAll": "Collapse all",
+    "expandAll": "Expand all",
+    "empty": "No offline period recorded yet.",
+    "emptyHint": "Go offline to start tracking.",
+    "periods_one": "{{count}} period",
+    "periods_other": "{{count}} periods",
+    "dayCount_one": "{{count}} day",
+    "dayCount_other": "{{count}} days",
+    "ongoing": "Ongoing…",
+    "ended": "Ended",
+    "startedAt": "Started {{date}}"
+  },
+  "data": {
+    "title": "Account data",
+    "subtitle": "Export, import or erase your Offliner data.",
+    "intro": "Save your account to a file to keep your progress or move it to another device. Keep it outside the browser: clearing the browser's data also erases the game.",
+    "export": "Export my data",
+    "import": "Import a backup",
+    "clear": "Erase all data",
+    "fileLabel": "Choose a JSON backup",
+    "clearConfirm": {
+      "title": "Erase all data?",
+      "message": "This will delete all your Offliner data. Continue?",
+      "confirm": "Erase"
+    },
+    "importConfirm": {
+      "title": "Import a backup?",
+      "message": "This will replace the current account with the selected backup. Continue?",
+      "confirm": "Import"
+    },
+    "exportConfirm": {
+      "title": "Export the data?",
+      "message": "This will export your Offliner data as JSON. Continue?",
+      "confirm": "Export"
+    },
+    "feedback": {
+      "readError": "Could not read the account data.",
+      "exported": "Backup exported. Keep this file somewhere safe.",
+      "tooLarge": "This file is too large to be an Offliner backup.",
+      "restored": "Account restored.",
+      "notBackup": "This file does not look like an Offliner backup.",
+      "importError": "Import failed. Check the file and try again.",
+      "cleared": "Account erased."
+    }
+  },
+  "protection": {
+    "protected": "<strong>🛡️ Data protected.</strong> The browser will not erase it to free up space. Only a manual deletion can still remove it.",
+    "unprotectedInstalled": "<strong>⚠️ Protection not guaranteed.</strong> The browser may erase your data if it runs out of space. Export a backup regularly.",
+    "unprotectedBrowser": "<strong>⚠️ Protection not guaranteed.</strong> The browser may erase your data if it runs out of space, or on iPhone after 7 days without playing. Install the app and export a backup regularly.",
+    "request": "Ask the browser for protection",
+    "refused": "The browser refused for now: it decides based on how you use it (installed app, regular visits). Try again later.",
+    "unsupported": "<strong>⚠️ Protection unavailable.</strong> This browser cannot protect your data: export a backup regularly.",
+    "lastBackup": "💾 Last backup: {{when}}",
+    "never": "never on this device",
+    "due": " — consider making one."
+  },
+  "analytics": {
+    "title": "Audience measurement",
+    "subtitle": "Offliner anonymously counts the tabs opened and the external links clicked, to learn what is useful.",
+    "details": "No cookie, no identifier, and nothing from your game: only the page opened, the external links you click (GitHub, donation…), the type of device and an approximate location. A browser asking not to be tracked is respected.",
+    "enabled": "Audience measurement on",
+    "disabled": "Audience measurement off"
+  },
+  "backupReminder": {
+    "aria": "Back up the game",
+    "never": "Your game has no backup: a copy keeps it safe if the browser erases its data.",
+    "old": "Last backup {{when}}: consider putting your game somewhere safe.",
+    "useExport": " Use “Export my data” below.",
+    "goToExport": "Go to export",
+    "snooze": "Remind me in 3 days"
+  },
+  "support": {
+    "feedbackTitle": "Your feedback",
+    "feedbackSubtitle": "An idea, a bug, a comment: write to me.",
+    "send": "Send feedback",
+    "copy": "Copy the address",
+    "copied": "Address copied.",
+    "copyFailed": "Copying is not possible: select the address above.",
+    "code": "See the code on GitHub ↗",
+    "supportTitle": "Support Offliner",
+    "donationText": "Enjoying Offliner? You can support its development with a donation on PayPal. It is entirely optional and gives no advantage in the game.",
+    "donate": "Donate with PayPal ↗",
+    "donateOffline": "Donate with PayPal",
+    "offline": "You are offline, enjoy it: this link will be available next time you connect.",
+    "mailSubject": "Offliner v{{version}}: my feedback"
+  }
+}

@@ -1,0 +1,177 @@
+{
+  "stars": {
+    "yellow": "Naine jaune",
+    "orange": "Naine orange",
+    "red": "Naine rouge",
+    "white": "Étoile blanche"
+  },
+  "planetKinds": {
+    "ocean": "Planète océanique",
+    "desert": "Planète désertique",
+    "ice": "Planète glacée",
+    "lava": "Planète volcanique",
+    "gas": "Géante gazeuse",
+    "toxic": "Planète acide"
+  },
+  "signalErrors": {
+    "format": "Ce n'est pas un signal Offliner : vérifiez que le code est complet.",
+    "version": "Ce signal vient d'une version d'Offliner que ce jeu ne sait pas lire.",
+    "checksum": "Le signal est abîmé : il manque ou il y a en trop des caractères.",
+    "content": "Le signal est illisible : son contenu n'est pas valide."
+  },
+  "reports": {
+    "founded": "{{target}} colonisée par {{colonists}} colons.",
+    "delivered": "Cargo livré sur {{target}} : {{cargo}}.",
+    "returned": "Impossible de se poser sur {{target}} : tout est revenu au point de départ.",
+    "exploration": {
+      "metal": "Exploration de retour sur {{target}} avec un gisement à la dérive : {{gains}}.",
+      "offlinium": "Exploration de retour sur {{target}} avec une poche d'Offlinium : {{gains}}.",
+      "wreck": "Exploration de retour sur {{target}} : une épave a été récupérée, {{gains}}.",
+      "survivor": "Exploration de retour sur {{target}} avec une personne rescapée à bord : {{name}}. Rendez-vous dans la section Habitants.",
+      "nothing": "Exploration de retour sur {{target}} : vos explorateurs n'ont trouvé que du vide."
+    }
+  },
+  "units": {
+    "au": "{{value}} UA",
+    "lightYears": "{{value}} années-lumière",
+    "ly": "{{value}} al",
+    "celsius": "{{value}} °C"
+  },
+  "portOption": "{{planet}} (spatioport niv. {{level}})",
+  "departure": "Départ",
+  "destination": "Destination",
+  "system": {
+    "aria": "Système",
+    "title": "Système",
+    "subtitle": "Votre système et ses {{count}} voisins.",
+    "subtitleInRange": "Votre système et ses {{count}} voisins ({{inRange}} à portée).",
+    "tabs": {
+      "map": "🗺️ Carte",
+      "flights": "🚀 Vols",
+      "dyson": "🔆 Dyson"
+    },
+    "hint": "Touchez un système, puis une planète pour la coloniser.",
+    "sectionAria": "Système {{star}}",
+    "heading": "Système {{star}}",
+    "headingDetail": "{{type}} · {{count}} planètes",
+    "renameStar": "Renommer l'étoile",
+    "planetsAria": "Planètes du système",
+    "mapAria": "Carte du système {{star}}",
+    "lockedAria": "Système {{star}}, verrouillé",
+    "lockedText": "{{type}}, à {{distance}} années-lumière de votre système. Montez un spatioport au niveau {{level}} pour l'atteindre et découvrir ses planètes."
+  },
+  "marker": {
+    "home": "{{name}} (votre planète)",
+    "colony": "{{name}} (votre colonie)",
+    "enRoute": "{{name}} (colonisation en route)",
+    "outOfRange": "{{name}} (hors de portée)",
+    "you": "Vous",
+    "colonyShort": "Colonie",
+    "enRouteShort": "En route"
+  },
+  "details": {
+    "aria": "Fiche de {{planet}}",
+    "orbit": "Orbite {{orbit}} autour de {{star}}",
+    "yourPlanet": "Votre planète",
+    "yourColony": "Votre colonie",
+    "colonistsEnRoute": "Colons en route",
+    "type": "Type",
+    "size": "Taille",
+    "fields": "{{count}} cases",
+    "starDistance": "Distance à l'étoile",
+    "homeDistance": "Distance depuis votre planète",
+    "systemDistance": "Distance de votre système",
+    "temperature": "Température moyenne",
+    "manage": "🪐 Gérer cette planète",
+    "sendCargo": "📦 Envoyer un cargo ici"
+  },
+  "stellarMap": {
+    "aria": "Carte stellaire : votre système et ses voisins",
+    "yourSystem": "Votre système",
+    "distance": "{{distance}} années-lumière",
+    "locked": "verrouillé : spatioport niveau {{level}}",
+    "colonies_one": "{{count}} planète à vous",
+    "colonies_other": "{{count}} planètes à vous",
+    "planets": "{{count}} planètes",
+    "lockedShort": "spatioport niv. {{level}}"
+  },
+  "locked": {
+    "title": "Système planétaire",
+    "subtitle": "Construisez le spatioport pour découvrir les planètes voisines.",
+    "purpose": "Le spatioport ouvre l'accès à votre système planétaire et lance les expéditions."
+  },
+  "flights": {
+    "title": "Expéditions",
+    "unknown": "l'inconnu",
+    "progress": "Vol vers {{target}}"
+  },
+  "expedition": {
+    "blockers": {
+      "noSpaceport": "Construisez un spatioport sur {{from}} pour lancer des expéditions d'ici.",
+      "spaceportBusy": "Le spatioport de {{from}} est en chantier : attendez la fin des travaux ou partez d'une autre planète.",
+      "samePlanet": "C'est le point de départ.",
+      "occupied": "Cette planète est déjà colonisée, ou une expédition est en route vers elle.",
+      "notOwned": "Le cargo ne livre que vos propres planètes.",
+      "outOfRange": "Hors de portée : {{distance}}. Il faut un spatioport de niveau {{required}} sur {{from}} (niveau {{level}} aujourd'hui).",
+      "outOfRangeSystem": "Hors de portée : {{distance}}, dans le système {{star}}. Il faut un spatioport de niveau {{required}} sur {{from}} (niveau {{level}} aujourd'hui).",
+      "colonists": "Il faut plus de {{colonists}} habitants sur {{from}} : {{colonists}} partent, au moins un reste.",
+      "emptyCargo": "Choisissez ce que le cargo emporte.",
+      "capacity": "Le cargo emporte au plus {{capacity}} unités.",
+      "resources": "Il vous manque {{missing}}."
+    },
+    "loadMax": "Charger le maximum de {{resource}}",
+    "max": "max",
+    "colonize": "🚀 Coloniser cette planète",
+    "sendCargo": "📦 Envoyer un cargo",
+    "colonyShipLeft": "Le vaisseau colonial est parti : arrivée dans {{time}}.",
+    "cargoLeft": "Le cargo est parti : livraison dans {{time}}.",
+    "distance": "Distance",
+    "range": "{{distance}} · spatioport niv. {{level}}",
+    "rangeInterstellar": "{{distance}} · vol interstellaire · spatioport niv. {{level}}",
+    "flight": "Vol",
+    "cost": "Coût",
+    "fuel": "Carburant",
+    "onArrival": "À l'arrivée",
+    "arrivalContent": "{{colonists}} colons, {{cargo}} et un gouverneur",
+    "capacityLabel": "Capacité",
+    "launchColonization": "Lancer la colonisation",
+    "launchCargo": "Envoyer le cargo"
+  },
+  "exploration": {
+    "blockers": {
+      "noSpaceport": "Construisez un spatioport sur {{from}} pour explorer.",
+      "spaceportBusy": "Le spatioport de {{from}} est en chantier : attendez la fin des travaux ou partez d'une autre planète.",
+      "busy": "Un vaisseau explore déjà l'inconnu : attendez son retour.",
+      "resources": "Il vous manque {{missing}}."
+    },
+    "slotsFull": "Tous les emplacements de rescapés sont occupés : un rescapé trouvé deviendrait une épave. Libérez-en un de plus avec l'alimentation de {{planet}}.",
+    "missing": "Il vous manque {{missing}}.",
+    "unlockSlot": "Débloquer un {{slot}}ᵉ emplacement · {{cost}}",
+    "title": "Explorer l'inconnu",
+    "heading": "🌌 Explorer l'inconnu",
+    "intro": "Un vaisseau part au-delà des cartes et rapporte ce qu'il trouve : du métal, de l'Offlinium, une épave, un rescapé… ou rien du tout. Une seule exploration à la fois. Le radar de la planète de départ guide le vaisseau : chaque niveau rend les retours à vide plus rares.",
+    "return": "Retour",
+    "emptyReturn": "Retour à vide",
+    "radar": "(radar niv. {{level}})",
+    "noRadar": "(sans radar)",
+    "survivors": "Rescapés",
+    "launch": "Lancer l'exploration"
+  },
+  "dyson": {
+    "given": "{{amount}} {{icon}} versés à la sphère.",
+    "title": "Sphère de Dyson",
+    "intro": "Autour {{star, of}}, l'étoile de votre planète d'origine. Chaque palier ajoute {{percent}} d'énergie aux planètes de ce système.",
+    "locked": "Montez un spatioport au niveau {{level}} sur l'une de vos planètes pour ouvrir le chantier.",
+    "complete": "Sphère achevée · Civilisation de type II",
+    "stage": "Palier {{stage}} / {{stages}}",
+    "nextStage": "Palier {{stage}}",
+    "energy": "+{{percent}} d'énergie",
+    "otherSystem": "{{planet}} est dans un autre système : son métal compte, mais elle ne reçoit pas l'énergie de la sphère.",
+    "amount": "Métal {{planet, of}} à verser (disponible : {{max}} {{icon}})",
+    "all": "Tout",
+    "give": "Verser",
+    "confirmTitle": "Verser à la sphère ?",
+    "confirmMessage": "{{amount}} métal {{planet, of}} partent vers la sphère de Dyson. Ce métal ne pourra pas être repris."
+  },
+  "cargoNoColony": "Un cargo livre vos propres planètes : fondez d'abord une colonie depuis la carte."
+}

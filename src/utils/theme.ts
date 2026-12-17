@@ -8,12 +8,6 @@ export type Theme = "light" | "dark";
 
 export const THEME_PREFERENCES: ThemePreference[] = ["system", "light", "dark"];
 
-export const THEME_LABELS: Record<ThemePreference, string> = {
-  system: "Système",
-  light: "Clair",
-  dark: "Sombre",
-};
-
 const STORAGE_KEY = "offliner:theme";
 const DARK_QUERY = "(prefers-color-scheme: dark)";
 

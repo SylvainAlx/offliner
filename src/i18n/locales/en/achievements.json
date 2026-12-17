@@ -1,0 +1,265 @@
+{
+  "categories": {
+    "score": {
+      "name": "Score",
+      "description": "1 point per 1,000 resources invested"
+    },
+    "planet": {
+      "name": "Planet",
+      "description": "Buildings and population"
+    },
+    "space": {
+      "name": "Space exploration",
+      "description": "Expeditions, colonies and cargo"
+    },
+    "inhabitants": {
+      "name": "Inhabitants",
+      "description": "The leader and the inhabitants of the week"
+    },
+    "community": {
+      "name": "Community",
+      "description": "Signals exchanged with other players"
+    },
+    "offline": {
+      "name": "Offline time",
+      "description": "Time spent disconnected"
+    },
+    "streak": {
+      "name": "Consistency",
+      "description": "Disconnecting day after day"
+    }
+  },
+  "tiers": {
+    "bronze": "Bronze",
+    "silver": "Silver",
+    "gold": "Gold",
+    "legendary": "Legendary"
+  },
+  "items": {
+    "score-ten": {
+      "title": "First points",
+      "description": "Reach 10 score points."
+    },
+    "score-hundred": {
+      "title": "Budding empire",
+      "description": "Reach 100 score points."
+    },
+    "score-thousand": {
+      "title": "Planetary power",
+      "description": "Reach 1,000 score points."
+    },
+    "score-ten-thousand": {
+      "title": "Legend of the stars",
+      "description": "Reach 10,000 score points."
+    },
+    "score-hundred-thousand": {
+      "title": "Galactic hegemony",
+      "description": "Reach 100,000 score points."
+    },
+    "dyson-first": {
+      "title": "First panels",
+      "description": "Complete the first stage of the Dyson sphere."
+    },
+    "dyson-half": {
+      "title": "Half-veiled star",
+      "description": "Reach stage 5 of the Dyson sphere."
+    },
+    "dyson-complete": {
+      "title": "Type II civilization",
+      "description": "Complete the Dyson sphere: your civilization harnesses all the energy of its star (type II on the Kardashev scale)."
+    },
+    "first-building": {
+      "title": "First foundations",
+      "description": "Complete your first building."
+    },
+    "village": {
+      "title": "First homes",
+      "description": "Build the habitat to house your colonists."
+    },
+    "laboratory": {
+      "title": "Scientific mind",
+      "description": "Build the laboratory."
+    },
+    "city": {
+      "title": "Lively districts",
+      "description": "Raise the habitat to level 6."
+    },
+    "population-hundred": {
+      "title": "A hundred strong",
+      "description": "Reach 100 inhabitants across all planets."
+    },
+    "mine-ten": {
+      "title": "Deep vein",
+      "description": "Raise the metal mine to level 10."
+    },
+    "farm-ten": {
+      "title": "Full granaries",
+      "description": "Raise the farm to level 10."
+    },
+    "reactor-ten": {
+      "title": "Nuclear heart",
+      "description": "Raise the reactor to level 10."
+    },
+    "builder": {
+      "title": "Builder",
+      "description": "Total 50 building levels across your planets."
+    },
+    "population-five-hundred": {
+      "title": "Thriving city",
+      "description": "Reach 500 inhabitants across all planets."
+    },
+    "academy": {
+      "title": "Academy of sciences",
+      "description": "Raise the laboratory to level 5."
+    },
+    "metropolis": {
+      "title": "Urban skyline",
+      "description": "Raise the habitat to level 11."
+    },
+    "population-thousand": {
+      "title": "A thousand souls",
+      "description": "Reach 1,000 inhabitants across all planets."
+    },
+    "mine-twenty": {
+      "title": "Planetary core",
+      "description": "Raise the metal mine to level 20."
+    },
+    "architect": {
+      "title": "Planetary architect",
+      "description": "Total 150 building levels across your planets."
+    },
+    "spaceport": {
+      "title": "To the stars",
+      "description": "Build the spaceport and discover your planetary system."
+    },
+    "first-expedition": {
+      "title": "First flight",
+      "description": "Launch your first expedition."
+    },
+    "first-colony": {
+      "title": "New world",
+      "description": "Found your first colony."
+    },
+    "first-cargo": {
+      "title": "Trade route",
+      "description": "Deliver a first cargo to one of your planets."
+    },
+    "distant-city": {
+      "title": "Prosperous colony",
+      "description": "Raise a colony's habitat to level 6."
+    },
+    "expeditions-twenty-five": {
+      "title": "Seasoned fleet",
+      "description": "Launch 25 expeditions."
+    },
+    "space-bridge": {
+      "title": "Space bridge",
+      "description": "Deliver 50,000 units of metal and food by cargo."
+    },
+    "full-range": {
+      "title": "Maximum range",
+      "description": "Raise a spaceport to level 6: the whole system is in range."
+    },
+    "interstellar-colony": {
+      "title": "Beyond the star",
+      "description": "Found a colony in a neighboring system."
+    },
+    "galaxy-wide": {
+      "title": "Masters of the map",
+      "description": "Own a planet in each of the 5 systems of the star map."
+    },
+    "star-empire": {
+      "title": "Star empire",
+      "description": "Own 3 colonies besides your home planet."
+    },
+    "radar": {
+      "title": "Listening in",
+      "description": "Build the radar."
+    },
+    "first-signal": {
+      "title": "First signal",
+      "description": "Send a signal into space."
+    },
+    "first-contact": {
+      "title": "Contact made",
+      "description": "Pick up the signal of another player's planet."
+    },
+    "galactic-network": {
+      "title": "Galactic network",
+      "description": "Pick up 10 signals from other planets."
+    },
+    "voice-of-the-stars": {
+      "title": "Voice of the stars",
+      "description": "Send 25 signals."
+    },
+    "leader-story": {
+      "title": "Biographer",
+      "description": "Give your planetary leader a name, a title and a story."
+    },
+    "first-notable": {
+      "title": "Inhabitant of the week",
+      "description": "Welcome your first inhabitant of the week."
+    },
+    "chronicler": {
+      "title": "Chronicler",
+      "description": "Tell the story of 10 inhabitants of the week."
+    },
+    "colony-memory": {
+      "title": "Colony's memory",
+      "description": "Welcome 12 inhabitants of the week."
+    },
+    "offline-hour": {
+      "title": "First hour",
+      "description": "Spend a total of one hour offline."
+    },
+    "offline-day": {
+      "title": "Unplugged day",
+      "description": "Spend a total of 24 hours offline."
+    },
+    "offline-week": {
+      "title": "Master of time",
+      "description": "Spend a total of one week offline."
+    },
+    "offline-month": {
+      "title": "Digital hermit",
+      "description": "Spend a total of 30 days offline."
+    },
+    "offline-hundred-days": {
+      "title": "Offline legend",
+      "description": "Spend a total of 100 days offline."
+    },
+    "offline-days-three": {
+      "title": "Regular",
+      "description": "Go offline on three different days."
+    },
+    "offline-streak-seven": {
+      "title": "Daily ritual",
+      "description": "Go offline at least once a day for seven days in a row."
+    },
+    "offline-days-thirty": {
+      "title": "Old hand",
+      "description": "Go offline on 30 different days."
+    },
+    "offline-streak-thirty": {
+      "title": "A flawless month",
+      "description": "Go offline at least once a day for 30 days in a row."
+    },
+    "offline-days-hundred": {
+      "title": "Centenarian",
+      "description": "Go offline on 100 different days."
+    }
+  },
+  "ui": {
+    "title": "Achievements",
+    "subtitle": "Each milestone reached is a new reason to stay disconnected.",
+    "unlocked_one": "{{count}} achievement unlocked out of {{total}}",
+    "unlocked_other": "{{count}} achievements unlocked out of {{total}}",
+    "claimAll": "Claim all: +{{amount}} {{icon}}",
+    "rewardReceived": " · reward received",
+    "done": "Unlocked",
+    "inProgress": "In progress",
+    "progress": "Progress: {{progress}}",
+    "claimAria": "Claim {{amount}} Offlinium for “{{title}}”",
+    "claim": "Claim +{{amount}} {{icon}}"
+  }
+}

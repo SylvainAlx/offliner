@@ -1,0 +1,113 @@
+{
+  "profile": {
+    "aria": "Profil de l'utilisateur",
+    "memberSince": "Membre depuis le {{date}}",
+    "nameLabel": "Modifier votre nom",
+    "saved": "Nom enregistré."
+  },
+  "status": {
+    "aria": "Statut de la connexion",
+    "online": "En ligne",
+    "offline": "Hors ligne",
+    "onlineHint": "Votre appareil est connecté à Internet.",
+    "offlineHint": "Votre appareil n'est pas connecté à Internet.",
+    "lastCheck": "Dernier contrôle",
+    "totalOffline": "Temps total hors ligne",
+    "nightCapReached": "Les {{cap}} h de cette nuit sont comptées : le temps hors ligne reprendra à {{endHour}} h.",
+    "nightUsed": "Cette nuit : {{used}} comptées sur {{cap}} h au maximum, jusqu'à {{endHour}} h."
+  },
+  "tracking": {
+    "aria": "Historique des périodes hors ligne",
+    "title": "Historique",
+    "subtitle": "Suivez vos périodes hors ligne et l'Offlinium qu'elles rapportent.",
+    "days_one": "{{count}} journée enregistrée",
+    "days_other": "{{count}} journées enregistrées",
+    "months_one": " · {{count}} mois",
+    "months_other": " · {{count}} mois",
+    "collapseAll": "Tout replier",
+    "expandAll": "Tout déplier",
+    "empty": "Aucune période hors ligne enregistrée.",
+    "emptyHint": "Déconnectez-vous pour commencer le suivi.",
+    "periods_one": "{{count}} période",
+    "periods_other": "{{count}} périodes",
+    "dayCount_one": "{{count}} jour",
+    "dayCount_other": "{{count}} jours",
+    "ongoing": "En cours…",
+    "ended": "Terminé",
+    "startedAt": "Débuté le {{date}}"
+  },
+  "data": {
+    "title": "Données du compte",
+    "subtitle": "Exportez, importez ou effacez vos données Offliner.",
+    "intro": "Enregistrez votre compte dans un fichier pour conserver votre progression ou la transférer sur un autre appareil. Gardez-le hors du navigateur : effacer ses données efface aussi la partie.",
+    "export": "Exporter mes données",
+    "import": "Importer une sauvegarde",
+    "clear": "Effacer toutes les données",
+    "fileLabel": "Choisir une sauvegarde JSON",
+    "clearConfirm": {
+      "title": "Effacer toutes les données ?",
+      "message": "Cette action supprimera toutes vos données Offliner. Continuer ?",
+      "confirm": "Effacer"
+    },
+    "importConfirm": {
+      "title": "Importer une sauvegarde ?",
+      "message": "Cette action remplacera le compte actuel par la sauvegarde sélectionnée. Continuer ?",
+      "confirm": "Importer"
+    },
+    "exportConfirm": {
+      "title": "Exporter les données ?",
+      "message": "Cette action exportera vos données Offliner au format JSON. Continuer ?",
+      "confirm": "Exporter"
+    },
+    "feedback": {
+      "readError": "Impossible de lire les données du compte.",
+      "exported": "Sauvegarde exportée. Conservez ce fichier précieusement.",
+      "tooLarge": "Ce fichier est trop volumineux pour être une sauvegarde Offliner.",
+      "restored": "Compte restauré avec succès.",
+      "notBackup": "Ce fichier ne ressemble pas à une sauvegarde Offliner.",
+      "importError": "Import impossible. Vérifiez le fichier et réessayez.",
+      "cleared": "Compte effacé avec succès."
+    }
+  },
+  "protection": {
+    "protected": "<strong>🛡️ Données protégées.</strong> Le navigateur ne les effacera pas pour libérer de la place. Seul un effacement manuel peut encore les supprimer.",
+    "unprotectedInstalled": "<strong>⚠️ Protection non garantie.</strong> Le navigateur peut effacer vos données s'il manque de place. Exportez régulièrement une sauvegarde.",
+    "unprotectedBrowser": "<strong>⚠️ Protection non garantie.</strong> Le navigateur peut effacer vos données s'il manque de place, ou sur iPhone après 7 jours sans jouer. Installez l'app et exportez régulièrement une sauvegarde.",
+    "request": "Demander la protection au navigateur",
+    "refused": "Le navigateur a refusé pour l'instant : il en décide selon votre usage (app installée, visites régulières). Réessayez plus tard.",
+    "unsupported": "<strong>⚠️ Protection indisponible.</strong> Ce navigateur ne permet pas de protéger vos données : exportez régulièrement une sauvegarde.",
+    "lastBackup": "💾 Dernière sauvegarde : {{when}}",
+    "never": "jamais sur cet appareil",
+    "due": " — pensez à en faire une."
+  },
+  "analytics": {
+    "title": "Mesure d'audience",
+    "subtitle": "Offliner compte anonymement les onglets ouverts et les liens externes cliqués, pour savoir ce qui sert.",
+    "details": "Sans cookie ni identifiant, et sans rien de votre partie : seulement la page ouverte, les liens externes sur lesquels vous cliquez (GitHub, don…), le type d'appareil et une localisation approximative. Le navigateur qui demande de ne pas être suivi est respecté.",
+    "enabled": "Mesure d'audience activée",
+    "disabled": "Mesure d'audience désactivée"
+  },
+  "backupReminder": {
+    "aria": "Sauvegarder la partie",
+    "never": "Aucune sauvegarde de votre partie : une copie la met à l'abri si le navigateur efface ses données.",
+    "old": "Dernière sauvegarde {{when}} : pensez à mettre votre partie à l'abri.",
+    "useExport": " Utilisez « Exporter mes données » plus bas.",
+    "goToExport": "Aller à l'export",
+    "snooze": "Me le rappeler dans 3 jours"
+  },
+  "support": {
+    "feedbackTitle": "Votre avis",
+    "feedbackSubtitle": "Une idée, un bug, une remarque : écrivez-moi.",
+    "send": "Envoyer un retour",
+    "copy": "Copier l'adresse",
+    "copied": "Adresse copiée.",
+    "copyFailed": "Copie impossible : sélectionnez l'adresse ci-dessus.",
+    "code": "Voir le code sur GitHub ↗",
+    "supportTitle": "Soutenir Offliner",
+    "donationText": "Offliner vous plaît ? Vous pouvez soutenir son développement par un don sur PayPal. Il est entièrement facultatif et ne donne aucun avantage dans le jeu.",
+    "donate": "Faire un don avec PayPal ↗",
+    "donateOffline": "Faire un don avec PayPal",
+    "offline": "Vous êtes hors ligne, profitez-en : ce lien sera disponible à votre prochaine connexion.",
+    "mailSubject": "Offliner v{{version}} : mon retour"
+  }
+}

@@ -1,6 +1,6 @@
 import type { ExpeditionReport, User } from "./user";
 import { BUILDING_TYPES, type BuildingType } from "./buildings";
-import { ACHIEVEMENT_DEFINITIONS } from "./achievement";
+import { ACHIEVEMENT_DEFINITIONS, type AchievementId } from "./achievement";
 import { RESOURCE_TYPES, type ResourceAmounts } from "./resources";
 import { ABSENCE_REPORT_MIN_MS } from "../utils/constants";
 
@@ -33,8 +33,8 @@ export interface AbsenceReport {
   /** Expeditions that reached their destination, newest first. */
   flights: ExpeditionReport[];
   inhabitants: AbsenceInhabitant[];
-  /** Titles of the achievements unlocked. */
-  achievements: string[];
+  /** The achievements unlocked. */
+  achievements: AchievementId[];
 }
 
 /**
@@ -84,7 +84,7 @@ export function buildAbsenceReport(before: User, after: User): AbsenceReport | n
 
   const achievements = ACHIEVEMENT_DEFINITIONS.filter(
     (definition) => definition.id in after.achievements && !(definition.id in before.achievements),
-  ).map((definition) => definition.title);
+  ).map((definition) => definition.id);
 
   const isEmpty =
     Object.keys(gains).length === 0 &&

@@ -1,8 +1,9 @@
 import type { PlanetView } from "./planetView";
+import { useTranslation } from "react-i18next";
 
-const OPTIONS: Array<{ view: PlanetView; label: string; icon: string }> = [
-  { view: "surface", label: "Surface", icon: "🪐" },
-  { view: "list", label: "Liste", icon: "☰" },
+const OPTIONS: Array<{ view: PlanetView; icon: string }> = [
+  { view: "surface", icon: "🪐" },
+  { view: "list", icon: "☰" },
 ];
 
 export default function PlanetViewToggle({
@@ -12,11 +13,12 @@ export default function PlanetViewToggle({
   view: PlanetView;
   onChange: (view: PlanetView) => void;
 }) {
+  const { t } = useTranslation("planet");
   return (
     <div
       className="ml-auto inline-flex rounded-full border border-(--gray-200) bg-(--surface) p-0.5"
       role="radiogroup"
-      aria-label="Affichage des bâtiments"
+      aria-label={t("view.group")}
     >
       {OPTIONS.map((option) => {
         const selected = option.view === view;
@@ -33,7 +35,7 @@ export default function PlanetViewToggle({
             }`}
             onClick={() => onChange(option.view)}
           >
-            <span aria-hidden="true">{option.icon}</span> {option.label}
+            <span aria-hidden="true">{option.icon}</span> {t(`view.${option.view}`)}
           </button>
         );
       })}

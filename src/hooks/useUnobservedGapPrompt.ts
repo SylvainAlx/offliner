@@ -1,37 +1,33 @@
 import { useUser } from "../stores/userStore";
 import { useOnlineStatus } from "../stores/onlineStatusStore";
 import { UNOBSERVED_OFFLINE_CREDIT_CAP_MS } from "../utils/constants";
+import { getLanguage } from "../i18n/locale";
+import i18n from "i18next";
+import { formatLength } from "../utils/format";
 
 const HOUR_MS = 60 * 60 * 1000;
 
 function formatSince(timestamp: number, now: number): string {
   const date = new Date(timestamp);
-  const time = new Intl.DateTimeFormat("fr-FR", {
+  const time = new Intl.DateTimeFormat(getLanguage(), {
     hour: "2-digit",
     minute: "2-digit",
   }).format(date);
   const sameDay = new Date(now).toDateString() === date.toDateString();
-  if (sameDay) return `aujourd'hui à ${time}`;
+  if (sameDay) return i18n.t("common:gap.today", { time });
 
   const yesterday = new Date(now);
   yesterday.setDate(yesterday.getDate() - 1);
-  if (yesterday.toDateString() === date.toDateString()) return `hier à ${time}`;
+  if (yesterday.toDateString() === date.toDateString()) {
+    return i18n.t("common:gap.yesterday", { time });
+  }
 
-  const day = new Intl.DateTimeFormat("fr-FR", {
+  const day = new Intl.DateTimeFormat(getLanguage(), {
     weekday: "long",
     day: "numeric",
     month: "long",
   }).format(date);
-  return `le ${day} à ${time}`;
-}
-
-function formatLength(ms: number): string {
-  const totalMinutes = Math.round(ms / 60_000);
-  const hours = Math.floor(totalMinutes / 60);
-  const minutes = totalMinutes % 60;
-  if (hours === 0) return `${minutes} min`;
-  if (minutes === 0) return `${hours} h`;
-  return `${hours} h ${String(minutes).padStart(2, "0")}`;
+  return i18n.t("common:gap.onDay", { day, time });
 }
 
 export function useUnobservedGapPrompt() {
@@ -57,7 +53,7 @@ export function useUnobservedGapPrompt() {
     isOpen,
     sinceLabel: isOpen ? formatSince(since, detectedAt) : "",
     durationLabel: formatLength(totalMs),
-    capLabel: `${UNOBSERVED_OFFLINE_CREDIT_CAP_MS / HOUR_MS} h`,
+    capLabel: i18n.t("format:hours", { hours: UNOBSERVED_OFFLINE_CREDIT_CAP_MS / HOUR_MS }),
     isCapped: gaps.some(
       (gap) => gap.end - gap.start > UNOBSERVED_OFFLINE_CREDIT_CAP_MS,
     ),

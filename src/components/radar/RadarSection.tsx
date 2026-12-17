@@ -6,9 +6,12 @@ import SignalCard from "./SignalCard";
 import SignalShare from "./SignalShare";
 import { useUser } from "../../stores/userStore";
 import { getRadarMessageLength } from "../../models/buildings";
-import { SIGNAL_ERROR_MESSAGES, type SentSignal } from "../../models/signal";
+import { type SentSignal } from "../../models/signal";
 import type { SignalReception } from "../../models/user";
 import { readQrCodeFromImage } from "../../utils/qrImage";
+import { signalErrorMessage } from "../../i18n/labels";
+import { notableTitle } from "../../i18n/notableTexts";
+import i18n from "i18next";
 
 type Tab = "emit" | "receive" | "journal";
 
@@ -40,11 +43,11 @@ function EmitPanel() {
     return (
       <div className="flex flex-col gap-3">
         <p className="m-0 text-center text-[0.84rem] font-bold text-(--green-dark)" role="status">
-          📡 Signal émis ! Transmettez ce code ou ce QR code par le moyen de votre choix.
+          {i18n.t("radar:emit.sent")}
         </p>
         <SignalShare code={sent.code} planetName={sent.planetName} />
         <button type="button" className={secondaryClass} onClick={() => setSent(null)}>
-          Émettre un autre signal
+          {i18n.t("radar:emit.another")}
         </button>
       </div>
     );
@@ -64,11 +67,11 @@ function EmitPanel() {
       }}
     >
       <label className={labelClass}>
-        Planète émettrice
+        {i18n.t("radar:emit.planet")}
         <select className={fieldClass} value={colony?.id} onChange={(event) => setColonyId(event.target.value)}>
           {radars.map((item) => (
             <option key={item.id} value={item.id}>
-              {item.planet.name} (radar niv. {item.planet.levels.radar})
+              {i18n.t("radar:emit.option", { planet: item.planet.name, level: item.planet.levels.radar })}
             </option>
           ))}
         </select>
@@ -83,20 +86,20 @@ function EmitPanel() {
           </div>
           <div className="min-w-0 [overflow-wrap:anywhere]" aria-live="polite">
             <strong className="block text-[0.85rem] text-(--gray-900)">{author.name}</strong>
-            <span className="block text-[0.72rem] font-bold text-(--accent)">{author.title}</span>
+            <span className="block text-[0.72rem] font-bold text-(--accent)">{notableTitle(author.title)}</span>
             <span className="block text-[0.68rem] text-(--gray-500)">
-              Seul le chef d&apos;une planète signe ses signaux.
+              {i18n.t("radar:emit.leaderOnly")}
             </span>
           </div>
         </div>
       )}
       <label className={labelClass}>
-        Message
+        {i18n.t("radar:emit.message")}
         <textarea
           className={`${fieldClass} min-h-28 resize-y`}
           value={message}
           maxLength={maxLength}
-          placeholder="Que voulez-vous dire aux autres planètes ?"
+          placeholder={i18n.t("radar:emit.placeholder")}
           onChange={(event) => setMessage(event.target.value)}
         />
         <span className="text-right font-(--mono) text-[0.68rem] font-normal text-(--gray-500)">
@@ -104,11 +107,10 @@ function EmitPanel() {
         </span>
       </label>
       <p className="m-0 text-[0.72rem] leading-snug text-(--gray-500)">
-        Le signal est encodé, pas chiffré : toute personne qui reçoit le code peut lire le
-        message. Chaque niveau de radar permet {getRadarMessageLength(1)} caractères de plus.
+        {i18n.t("radar:emit.notice", { count: getRadarMessageLength(1) })}
       </p>
       <button type="submit" className={primaryClass} disabled={!canEmit}>
-        📡 Émettre le signal
+        {i18n.t("radar:emit.button")}
       </button>
     </form>
   );
@@ -117,15 +119,15 @@ function EmitPanel() {
 function describeReception(reception: SignalReception): { text: string; tone: "ok" | "info" | "error" } {
   switch (reception.status) {
     case "received":
-      return { text: "Signal capté ! Il est rangé dans le journal.", tone: "ok" };
+      return { text: i18n.t("radar:receive.received"), tone: "ok" };
     case "duplicate":
-      return { text: "Ce signal a déjà été capté : il est dans votre journal.", tone: "info" };
+      return { text: i18n.t("radar:receive.duplicate"), tone: "info" };
     case "own":
-      return { text: "C'est votre propre signal : il a bien été décodé, mais n'est pas ajouté au journal.", tone: "info" };
+      return { text: i18n.t("radar:receive.own"), tone: "info" };
     case "noRadar":
-      return { text: "Il faut un radar pour capter les signaux.", tone: "error" };
+      return { text: i18n.t("radar:receive.noRadar"), tone: "error" };
     case "error":
-      return { text: SIGNAL_ERROR_MESSAGES[reception.error], tone: "error" };
+      return { text: signalErrorMessage(reception.error), tone: "error" };
   }
 }
 
@@ -152,12 +154,10 @@ function ReceivePanel() {
         setCode(value);
         receive(value);
       } else {
-        setScanError(
-          "Aucun QR code lisible sur cette image. Cadrez-le bien en entier, net et bien éclairé, puis réessayez.",
-        );
+        setScanError(i18n.t("radar:receive.noQr"));
       }
     } catch {
-      setScanError("Impossible de lire cette image. Essayez avec une autre photo.");
+      setScanError(i18n.t("radar:receive.unreadable"));
     } finally {
       setIsScanning(false);
     }
@@ -180,7 +180,7 @@ function ReceivePanel() {
         }}
       >
         <label className={labelClass}>
-          Code reçu
+          {i18n.t("radar:receive.code")}
           <textarea
             className={`${fieldClass} min-h-24 resize-y font-(--mono) text-[0.74rem] break-all`}
             value={code}
@@ -192,12 +192,12 @@ function ReceivePanel() {
           />
         </label>
         <button type="submit" className={primaryClass} disabled={!code.trim()}>
-          Décoder le signal
+          {i18n.t("radar:receive.decode")}
         </button>
       </form>
 
       <div className="flex items-center gap-2 text-[0.72rem] text-(--gray-500)" aria-hidden="true">
-        <span className="h-px flex-1 bg-(--gray-200)" /> ou <span className="h-px flex-1 bg-(--gray-200)" />
+        <span className="h-px flex-1 bg-(--gray-200)" /> {i18n.t("radar:receive.or")} <span className="h-px flex-1 bg-(--gray-200)" />
       </div>
 
       <input
@@ -218,7 +218,7 @@ function ReceivePanel() {
         disabled={isScanning}
         onClick={() => fileInput.current?.click()}
       >
-        {isScanning ? "Lecture du QR code…" : "📷 Photographier ou choisir un QR code"}
+        {isScanning ? i18n.t("radar:receive.scanning") : i18n.t("radar:receive.scan")}
       </button>
 
       {scanError && (
@@ -244,14 +244,13 @@ function JournalPanel() {
 
   return (
     <div className="flex flex-col gap-4">
-      <section className="flex flex-col gap-2" aria-label="Signaux captés">
+      <section className="flex flex-col gap-2" aria-label={i18n.t("radar:journal.received")}>
         <h3 className="m-0 text-[0.9rem] font-extrabold text-(--gray-900)">
-          Signaux captés <span className="text-(--gray-500)">({received.length})</span>
+          {i18n.t("radar:journal.received")} <span className="text-(--gray-500)">({received.length})</span>
         </h3>
         {received.length === 0 ? (
           <p className="m-0 rounded-xl bg-(--gray-50) p-3 text-[0.8rem] text-(--gray-600)">
-            Aucun signal pour l&apos;instant. Demandez à un autre joueur son code ou son QR code,
-            puis captez-le dans l&apos;onglet Recevoir.
+            {i18n.t("radar:journal.noneReceived")}
           </p>
         ) : (
           received.map((signal) => (
@@ -263,9 +262,9 @@ function JournalPanel() {
                   type="button"
                   className={`${secondaryClass} self-end`}
                   onClick={() => deleteReceivedSignal(signal.id)}
-                  aria-label={`Supprimer le signal de ${signal.authorName}`}
+                  aria-label={i18n.t("radar:journal.deleteAria", { author: signal.authorName })}
                 >
-                  🗑️ Supprimer
+                  {i18n.t("radar:journal.delete")}
                 </button>
               }
             />
@@ -273,13 +272,13 @@ function JournalPanel() {
         )}
       </section>
 
-      <section className="flex flex-col gap-2" aria-label="Signaux émis">
+      <section className="flex flex-col gap-2" aria-label={i18n.t("radar:journal.sent")}>
         <h3 className="m-0 text-[0.9rem] font-extrabold text-(--gray-900)">
-          Signaux émis <span className="text-(--gray-500)">({sent.length})</span>
+          {i18n.t("radar:journal.sent")} <span className="text-(--gray-500)">({sent.length})</span>
         </h3>
         {sent.length === 0 ? (
           <p className="m-0 rounded-xl bg-(--gray-50) p-3 text-[0.8rem] text-(--gray-600)">
-            Vous n&apos;avez encore émis aucun signal.
+            {i18n.t("radar:journal.noneSent")}
           </p>
         ) : (
           sent.map((signal) => (
@@ -295,7 +294,7 @@ function JournalPanel() {
                     className={`${secondaryClass} self-end`}
                     onClick={() => setShownCode(signal.code)}
                   >
-                    Afficher le code et le QR code
+                    {i18n.t("radar:journal.showCode")}
                   </button>
                 )
               }
@@ -307,11 +306,7 @@ function JournalPanel() {
   );
 }
 
-const TABS: Array<{ id: Tab; label: string }> = [
-  { id: "emit", label: "📡 Émettre" },
-  { id: "receive", label: "📥 Recevoir" },
-  { id: "journal", label: "📒 Journal" },
-];
+const TABS: Tab[] = ["emit", "receive", "journal"];
 
 /**
  * The radar: signals between players' planets without any server. A signal
@@ -323,14 +318,16 @@ export default function RadarSection() {
 
   return (
     <Card
-      ariaLabel="Communications"
-      title="Communications"
-      subtitle="Échangez des signaux avec les planètes d'autres joueurs, sans serveur."
+      ariaLabel={i18n.t("radar:title")}
+      title={i18n.t("radar:title")}
+      subtitle={i18n.t("radar:subtitle")}
     >
       <Tabs
-        items={TABS.map((item) =>
-          item.id === "journal" ? { ...item, count: receivedCount } : item,
-        )}
+        items={TABS.map((id) => ({
+          id,
+          label: i18n.t(`radar:tabs.${id}`),
+          ...(id === "journal" ? { count: receivedCount } : {}),
+        }))}
         active={tab}
         onChange={setTab}
       />

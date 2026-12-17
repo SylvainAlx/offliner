@@ -1,0 +1,60 @@
+{
+  "banner": {
+    "aria": "Installer Offliner",
+    "desktop": "Offliner est fait pour votre téléphone.",
+    "browser": "Vous jouez dans le navigateur : installez Offliner comme une app.",
+    "openOnMobile": "Ouvrir sur mobile",
+    "install": "Installer",
+    "dismiss": "Masquer ce rappel",
+    "desktopTitle": "Ouvrir Offliner sur votre téléphone",
+    "installTitle": "Installer Offliner",
+    "quick": "Quelques secondes suffisent."
+  },
+  "guide": {
+    "titles": {
+      "ios": "Ajoutez Offliner à votre écran d'accueil",
+      "android": "Installez Offliner sur votre téléphone",
+      "in-app": "Ouvrez Offliner dans votre navigateur",
+      "desktop": "Offliner se vit sur votre téléphone"
+    },
+    "intro": "Offliner est conçu pour être installé comme une application : votre planète vous accompagne chaque fois que vous posez votre téléphone.",
+    "benefits": {
+      "oneTap": "S'ouvre en un geste depuis l'écran d'accueil, en plein écran.",
+      "offline": "Fonctionne sans connexion, même en mode avion.",
+      "tabs": "Ne se perd plus au milieu de vos onglets."
+    },
+    "stepsAria": "Étapes d'installation",
+    "continueHere": "Continuer ici pour l'instant",
+    "continueBrowser": "Continuer dans le navigateur"
+  },
+  "steps": {
+    "installed": "Offliner est installé.",
+    "openFromHome": "Ouvrez-le désormais depuis votre écran d'accueil ou la liste de vos applications.",
+    "install": "Installer Offliner",
+    "free": "Gratuit, sans passer par un store, en quelques secondes.",
+    "android1": "Touchez le menu <menu/> du navigateur, en haut à droite.",
+    "android2": "Choisissez <key>Installer l'application</key> ou <key>Ajouter à l'écran d'accueil</key>.",
+    "android3": "Confirmez, puis ouvrez Offliner depuis votre écran d'accueil.",
+    "ios1": "Touchez <share/>. Sur iOS 26, il se trouve dans le menu <more/> à côté de la barre d'adresse.",
+    "iosShare": "Partager",
+    "ios2": "Faites défiler et touchez <home/>.",
+    "iosHome": "Sur l'écran d'accueil",
+    "ios3": "Laissez <key>Ouvrir comme app web</key> activé, puis touchez <key>Ajouter</key>.",
+    "inApp": "Vous êtes dans le navigateur intégré d'une autre application, qui ne permet pas d'installer Offliner.",
+    "inApp1": "Touchez le menu <more/> ou <menu/> de cette application.",
+    "inApp2": "Choisissez <key>Ouvrir dans le navigateur</key> (Safari ou Chrome).",
+    "inApp3": "Suivez ensuite le guide d'installation.",
+    "copyLink": "Copier le lien",
+    "scan": "Scannez ce code avec l'appareil photo de votre téléphone pour y ouvrir Offliner : le guide d'installation s'affichera.",
+    "installDesktop": "Installer aussi sur cet ordinateur",
+    "iosProgress": "Sur iPhone, l'app installée peut ne pas retrouver la progression faite dans le navigateur. Exportez-la maintenant, puis importez-la dans l'app (Compte › Données du compte).",
+    "exportProgress": "Exporter ma progression"
+  },
+  "feedback": {
+    "dismissed": "Installation annulée. Vous pouvez réessayer à tout moment.",
+    "copied": "Lien copié.",
+    "copyThis": "Copiez ce lien : {{url}}",
+    "nothing": "Aucune progression à exporter.",
+    "exported": "Sauvegarde exportée. Importez-la ensuite dans l'app installée (Compte › Données du compte)."
+  }
+}

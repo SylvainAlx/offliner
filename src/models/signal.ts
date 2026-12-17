@@ -51,13 +51,6 @@ export type DecodedSignal =
   | { ok: true; signal: RadarSignal }
   | { ok: false; error: SignalError };
 
-export const SIGNAL_ERROR_MESSAGES: Record<SignalError, string> = {
-  format: "Ce n'est pas un signal Offliner : vérifiez que le code est complet.",
-  version: "Ce signal vient d'une version d'Offliner que ce jeu ne sait pas lire.",
-  checksum: "Le signal est abîmé : il manque ou il y a en trop des caractères.",
-  content: "Le signal est illisible : son contenu n'est pas valide.",
-};
-
 const PREFIX = "OFFLINER";
 const VERSION = 1;
 

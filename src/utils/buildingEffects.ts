@@ -1,3 +1,4 @@
+import i18n from "i18next";
 import {
   BUILDINGS,
   LABORATORY_BONUS_PER_LEVEL,
@@ -18,6 +19,7 @@ import {
   formatAmount,
   formatResources,
 } from "../models/resources";
+import { getLanguage } from "../i18n/locale";
 
 /** What a building gives at a level, at full production. */
 export function describeBuildingEffect(type: BuildingType, level: number): string {
@@ -25,21 +27,41 @@ export function describeBuildingEffect(type: BuildingType, level: number): strin
   const definition = BUILDINGS[type];
   switch (type) {
     case "metalMine":
-      return `+${formatAmount(definition.production(level).metal ?? 0)} ${RESOURCE_ICONS.metal}/h`;
+      return i18n.t("buildings:effects.production", {
+        amount: formatAmount(definition.production(level).metal ?? 0),
+        icon: RESOURCE_ICONS.metal,
+      });
     case "farm":
-      return `+${formatAmount(definition.production(level).food ?? 0)} ${RESOURCE_ICONS.food}/h`;
+      return i18n.t("buildings:effects.production", {
+        amount: formatAmount(definition.production(level).food ?? 0),
+        icon: RESOURCE_ICONS.food,
+      });
     case "reactor":
       return `+${formatAmount(definition.energyProduced(level))} ${ENERGY_ICON}`;
     case "laboratory":
-      return `+${Math.round(LABORATORY_BONUS_PER_LEVEL * level * 100)} % ${RESOURCE_ICONS.offlinium}`;
+      return i18n.t("buildings:effects.bonus", {
+        percent: Math.round(LABORATORY_BONUS_PER_LEVEL * level * 100),
+        icon: RESOURCE_ICONS.offlinium,
+      });
     case "depot":
       return `${formatResources(getStorageCapacity(level))} max`;
-    case "spaceport":
+    case "spaceport": {
+      const cargo = formatAmount(getCargoCapacity(level));
       return level <= INTERSTELLAR_BASE_LEVEL
-        ? `Portée ${getSpaceportRange(level).toLocaleString("fr-FR")} UA · cargo ${formatAmount(getCargoCapacity(level))}`
-        : `Tout le système + ${Math.min(NEIGHBOR_SYSTEMS, level - INTERSTELLAR_BASE_LEVEL)} voisin${level - INTERSTELLAR_BASE_LEVEL > 1 ? "s" : ""} · cargo ${formatAmount(getCargoCapacity(level))}`;
+        ? i18n.t("buildings:effects.spaceportRange", {
+            range: getSpaceportRange(level).toLocaleString(getLanguage()),
+            cargo,
+          })
+        : i18n.t("buildings:effects.spaceportNeighbors", {
+            count: Math.min(NEIGHBOR_SYSTEMS, level - INTERSTELLAR_BASE_LEVEL),
+            cargo,
+          });
+    }
     case "radar":
-      return `Messages de ${getRadarMessageLength(level)} caractères · ${formatChance(getExplorationChances(level).nothing)} d'explorations vides`;
+      return i18n.t("buildings:effects.radar", {
+        length: getRadarMessageLength(level),
+        chance: formatChance(getExplorationChances(level).nothing),
+      });
     case "habitat":
       return `${formatAmount(getPopulationMax(level))} ${POPULATION_ICON} max`;
   }

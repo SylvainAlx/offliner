@@ -2,6 +2,7 @@ import { useMemo, type CSSProperties, type KeyboardEvent } from "react";
 import type { SurfaceWalker } from "../../utils/surfaceWalkers";
 import { WALKER_HEIGHT, WALKER_WIDTH, generateWalkerSprite } from "../../utils/walkerSprite";
 import PixelRuns from "./PixelRuns";
+import { notableTitle } from "../../i18n/notableTexts";
 
 function Walker({
   walker,
@@ -61,7 +62,7 @@ function Walker({
       style={style}
       role="button"
       tabIndex={0}
-      aria-label={`${notable.name}, ${notable.title}`}
+      aria-label={`${notable.name}, ${notableTitle(notable.title)}`}
       aria-pressed={isSelected}
       onClick={() => onSelect(walker.id)}
       onKeyDown={handleKeyDown}

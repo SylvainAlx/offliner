@@ -17,7 +17,6 @@ export type StarType = "yellow" | "orange" | "red" | "white";
 export interface Star {
   name: string;
   type: StarType;
-  label: string;
   /** Core and rim colors of its pixel-art disc. */
   colors: { core: string; body: string; rim: string; glow: string };
   /** Warmth compared with the Sun: drives the planets' temperatures. */
@@ -85,22 +84,18 @@ const NUMERALS = ["I", "II", "III", "IV", "V", "VI"];
 
 const STARS: Record<StarType, Omit<Star, "name" | "type">> = {
   yellow: {
-    label: "Naine jaune",
     colors: { core: "#fffbeb", body: "#fde047", rim: "#f59e0b", glow: "rgba(253, 224, 71, 0.35)" },
     warmth: 1,
   },
   orange: {
-    label: "Naine orange",
     colors: { core: "#fff7ed", body: "#fdba74", rim: "#ea580c", glow: "rgba(251, 146, 60, 0.35)" },
     warmth: 0.85,
   },
   red: {
-    label: "Naine rouge",
     colors: { core: "#fee2e2", body: "#f87171", rim: "#b91c1c", glow: "rgba(248, 113, 113, 0.35)" },
     warmth: 0.65,
   },
   white: {
-    label: "Étoile blanche",
     colors: { core: "#ffffff", body: "#e0f2fe", rim: "#60a5fa", glow: "rgba(147, 197, 253, 0.4)" },
     warmth: 1.3,
   },
@@ -109,6 +104,11 @@ const STAR_TYPES: StarType[] = ["yellow", "orange", "red", "white"];
 
 const STAR_STARTS = ["Al", "Bel", "Cor", "Dra", "Eri", "Hel", "Ix", "Lyr", "Mira", "Nor", "Pol", "Rig", "Syr", "Tau", "Vel", "Zan"];
 const STAR_ENDS = ["deris", "gol", "ion", "kar", "lis", "nar", "on", "phae", "ris", "tar", "ux", "vane"];
+
+/** "Mirakar", "Helion"… */
+export function generateStarName(random: () => number = Math.random): string {
+  return `${pick(STAR_STARTS, random)}${pick(STAR_ENDS, random)}`;
+}
 
 /**
  * Kinds that make sense at a given equilibrium temperature (°C, from the
@@ -181,7 +181,7 @@ export function generateStarSystem(
   const type = placement.starType;
   const homeOrbit = placement.orbit;
   const star: Star = {
-    name: `${pick(STAR_STARTS, random)}${pick(STAR_ENDS, random)}`,
+    name: generateStarName(random),
     type,
     ...STARS[type],
   };
@@ -220,7 +220,7 @@ function generateNeighborSystem(seed: string, systemId: string): StarSystem {
   const count = MIN_PLANETS + Math.floor(random() * (MAX_PLANETS - MIN_PLANETS + 1));
   const type = pick(STAR_TYPES, random);
   const star: Star = {
-    name: `${pick(STAR_STARTS, random)}${pick(STAR_ENDS, random)}`,
+    name: generateStarName(random),
     type,
     ...STARS[type],
   };

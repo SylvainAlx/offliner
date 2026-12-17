@@ -1,0 +1,177 @@
+{
+  "stars": {
+    "yellow": "Yellow dwarf",
+    "orange": "Orange dwarf",
+    "red": "Red dwarf",
+    "white": "White star"
+  },
+  "planetKinds": {
+    "ocean": "Ocean planet",
+    "desert": "Desert planet",
+    "ice": "Ice planet",
+    "lava": "Volcanic planet",
+    "gas": "Gas giant",
+    "toxic": "Acid planet"
+  },
+  "signalErrors": {
+    "format": "This is not an Offliner signal: check that the code is complete.",
+    "version": "This signal comes from a version of Offliner this game cannot read.",
+    "checksum": "The signal is damaged: characters are missing or extra.",
+    "content": "The signal is unreadable: its content is not valid."
+  },
+  "reports": {
+    "founded": "{{target}} colonized by {{colonists}} colonists.",
+    "delivered": "Cargo delivered to {{target}}: {{cargo}}.",
+    "returned": "Could not land on {{target}}: everything returned to the starting point.",
+    "exploration": {
+      "metal": "Exploration back from {{target}} with a drifting deposit: {{gains}}.",
+      "offlinium": "Exploration back from {{target}} with a pocket of Offlinium: {{gains}}.",
+      "wreck": "Exploration back from {{target}}: a wreck was salvaged, {{gains}}.",
+      "survivor": "Exploration back from {{target}} with a survivor on board: {{name}}. Head to the Inhabitants section.",
+      "nothing": "Exploration back from {{target}}: your explorers found nothing but empty space."
+    }
+  },
+  "units": {
+    "au": "{{value}} AU",
+    "lightYears": "{{value}} light-years",
+    "ly": "{{value}} ly",
+    "celsius": "{{value}} °C"
+  },
+  "portOption": "{{planet}} (spaceport lvl {{level}})",
+  "departure": "Departure",
+  "destination": "Destination",
+  "system": {
+    "aria": "System",
+    "title": "System",
+    "subtitle": "Your system and its {{count}} neighbors.",
+    "subtitleInRange": "Your system and its {{count}} neighbors ({{inRange}} in range).",
+    "tabs": {
+      "map": "🗺️ Map",
+      "flights": "🚀 Flights",
+      "dyson": "🔆 Dyson"
+    },
+    "hint": "Tap a system, then a planet to colonize it.",
+    "sectionAria": "{{star}} system",
+    "heading": "{{star}} system",
+    "headingDetail": "{{type}} · {{count}} planets",
+    "renameStar": "Rename the star",
+    "planetsAria": "Planets of the system",
+    "mapAria": "Map of the {{star}} system",
+    "lockedAria": "{{star}} system, locked",
+    "lockedText": "{{type}}, {{distance}} light-years from your system. Upgrade a spaceport to level {{level}} to reach it and discover its planets."
+  },
+  "marker": {
+    "home": "{{name}} (your planet)",
+    "colony": "{{name}} (your colony)",
+    "enRoute": "{{name}} (colonization on the way)",
+    "outOfRange": "{{name}} (out of range)",
+    "you": "You",
+    "colonyShort": "Colony",
+    "enRouteShort": "On the way"
+  },
+  "details": {
+    "aria": "{{planet}} sheet",
+    "orbit": "Orbit {{orbit}} around {{star}}",
+    "yourPlanet": "Your planet",
+    "yourColony": "Your colony",
+    "colonistsEnRoute": "Colonists on the way",
+    "type": "Type",
+    "size": "Size",
+    "fields": "{{count}} fields",
+    "starDistance": "Distance to the star",
+    "homeDistance": "Distance from your planet",
+    "systemDistance": "Distance from your system",
+    "temperature": "Average temperature",
+    "manage": "🪐 Manage this planet",
+    "sendCargo": "📦 Send a cargo here"
+  },
+  "stellarMap": {
+    "aria": "Star map: your system and its neighbors",
+    "yourSystem": "Your system",
+    "distance": "{{distance}} light-years",
+    "locked": "locked: spaceport level {{level}}",
+    "colonies_one": "{{count}} planet of yours",
+    "colonies_other": "{{count}} planets of yours",
+    "planets": "{{count}} planets",
+    "lockedShort": "spaceport lvl {{level}}"
+  },
+  "locked": {
+    "title": "Planetary system",
+    "subtitle": "Build the spaceport to discover the neighboring planets.",
+    "purpose": "The spaceport opens access to your planetary system and launches expeditions."
+  },
+  "flights": {
+    "title": "Expeditions",
+    "unknown": "the unknown",
+    "progress": "Flight to {{target}}"
+  },
+  "expedition": {
+    "blockers": {
+      "noSpaceport": "Build a spaceport on {{from}} to launch expeditions from here.",
+      "spaceportBusy": "The spaceport of {{from}} is under construction: wait for the work to finish or leave from another planet.",
+      "samePlanet": "This is the starting point.",
+      "occupied": "This planet is already colonized, or an expedition is on its way to it.",
+      "notOwned": "The cargo only delivers to your own planets.",
+      "outOfRange": "Out of range: {{distance}}. A level {{required}} spaceport is needed on {{from}} (level {{level}} today).",
+      "outOfRangeSystem": "Out of range: {{distance}}, in the {{star}} system. A level {{required}} spaceport is needed on {{from}} (level {{level}} today).",
+      "colonists": "More than {{colonists}} inhabitants are needed on {{from}}: {{colonists}} leave, at least one stays.",
+      "emptyCargo": "Choose what the cargo carries.",
+      "capacity": "The cargo carries at most {{capacity}} units.",
+      "resources": "You are missing {{missing}}."
+    },
+    "loadMax": "Load the maximum of {{resource}}",
+    "max": "max",
+    "colonize": "🚀 Colonize this planet",
+    "sendCargo": "📦 Send a cargo",
+    "colonyShipLeft": "The colony ship has left: arrival in {{time}}.",
+    "cargoLeft": "The cargo has left: delivery in {{time}}.",
+    "distance": "Distance",
+    "range": "{{distance}} · spaceport lvl {{level}}",
+    "rangeInterstellar": "{{distance}} · interstellar flight · spaceport lvl {{level}}",
+    "flight": "Flight",
+    "cost": "Cost",
+    "fuel": "Fuel",
+    "onArrival": "On arrival",
+    "arrivalContent": "{{colonists}} colonists, {{cargo}} and a governor",
+    "capacityLabel": "Capacity",
+    "launchColonization": "Launch the colonization",
+    "launchCargo": "Send the cargo"
+  },
+  "exploration": {
+    "blockers": {
+      "noSpaceport": "Build a spaceport on {{from}} to explore.",
+      "spaceportBusy": "The spaceport of {{from}} is under construction: wait for the work to finish or leave from another planet.",
+      "busy": "A ship is already exploring the unknown: wait for its return.",
+      "resources": "You are missing {{missing}}."
+    },
+    "slotsFull": "All survivor slots are taken: a survivor found would become a wreck. Free one more with the food of {{planet}}.",
+    "missing": "You are missing {{missing}}.",
+    "unlockSlot": "Unlock slot #{{slot}} · {{cost}}",
+    "title": "Explore the unknown",
+    "heading": "🌌 Explore the unknown",
+    "intro": "A ship goes beyond the maps and brings back what it finds: metal, Offlinium, a wreck, a survivor… or nothing at all. One exploration at a time. The radar of the departure planet guides the ship: each level makes empty returns rarer.",
+    "return": "Return",
+    "emptyReturn": "Empty return",
+    "radar": "(radar lvl {{level}})",
+    "noRadar": "(no radar)",
+    "survivors": "Survivors",
+    "launch": "Launch the exploration"
+  },
+  "dyson": {
+    "given": "{{amount}} {{icon}} given to the sphere.",
+    "title": "Dyson sphere",
+    "intro": "Around {{star}}, the star of your home planet. Each stage adds {{percent}} energy to the planets of this system.",
+    "locked": "Upgrade a spaceport to level {{level}} on one of your planets to open the construction site.",
+    "complete": "Sphere completed · Type II civilization",
+    "stage": "Stage {{stage}} / {{stages}}",
+    "nextStage": "Stage {{stage}}",
+    "energy": "+{{percent}} energy",
+    "otherSystem": "{{planet}} is in another system: its metal counts, but it does not receive the sphere's energy.",
+    "amount": "Metal from {{planet}} to give (available: {{max}} {{icon}})",
+    "all": "All",
+    "give": "Give",
+    "confirmTitle": "Give to the sphere?",
+    "confirmMessage": "{{amount}} metal from {{planet}} leaves for the Dyson sphere. This metal cannot be taken back."
+  },
+  "cargoNoColony": "A cargo delivers to your own planets: first found a colony from the map."
+}

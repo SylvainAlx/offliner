@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useUser } from "../../stores/userStore";
 import ExpeditionPanel from "./ExpeditionPanel";
+import i18n from "i18next";
 
 const selectClass =
   "min-h-10 w-full rounded-[10px] border border-(--gray-200) bg-(--surface) px-2.5 font-(--mono) text-[0.85rem] text-(--gray-900) outline-offset-1 focus:outline-2 focus:outline-(--accent-border)";
@@ -38,8 +39,7 @@ export default function CargoPanel({
   if (!from || !target) {
     return (
       <p className="m-0 w-full rounded-xl border border-dashed border-(--accent-border) bg-(--accent-bg) p-3 text-[0.78rem] leading-snug text-(--gray-700)">
-        <span aria-hidden="true">📦</span> Un cargo livre vos propres planètes : fondez
-        d&apos;abord une colonie depuis la carte.
+        <span aria-hidden="true">📦</span> {i18n.t("space:cargoNoColony")}
       </p>
     );
   }
@@ -59,7 +59,7 @@ export default function CargoPanel({
         fields: (
           <>
             <label className={labelClass}>
-              Départ
+              {i18n.t("space:departure")}
               <select
                 className={selectClass}
                 value={from.id}
@@ -67,13 +67,16 @@ export default function CargoPanel({
               >
                 {ports.map((colony) => (
                   <option key={colony.id} value={colony.id}>
-                    {colony.planet.name} (spatioport niv. {colony.planet.levels.spaceport})
+                    {i18n.t("space:portOption", {
+                      planet: colony.planet.name,
+                      level: colony.planet.levels.spaceport,
+                    })}
                   </option>
                 ))}
               </select>
             </label>
             <label className={labelClass}>
-              Destination
+              {i18n.t("space:destination")}
               <select
                 className={selectClass}
                 value={target.id}
