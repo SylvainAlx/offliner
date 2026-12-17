@@ -4,8 +4,10 @@ import RadarShowcase from "./home/RadarShowcase";
 import HomeGuide from "./home/HomeGuide";
 import LegalNoticeLink from "./legal/LegalNotice";
 import { useHomePage } from "../hooks/useHomePage";
+import { useTranslation } from "react-i18next";
 
 export default function HomePage({ onPlay }: { onPlay: () => void }) {
+  const { t } = useTranslation("home");
   const { scene, drawAnotherScene } = useHomePage();
 
   return (
@@ -34,37 +36,30 @@ export default function HomePage({ onPlay }: { onPlay: () => void }) {
           <div className="max-w-147.5 max-[760px]:max-w-none">
             <ul
               className="m-0 flex list-none flex-wrap gap-2 p-0"
-              aria-label="Les deux idées d'Offliner"
+              aria-label={t("pillarsAria")}
             >
               <li className="rounded-full bg-(--green-bg) px-3 py-1 text-[0.74rem] font-extrabold text-(--green-dark)">
-                ⬡ Jouez en décrochant
+                {t("pillarOffline")}
               </li>
               <li className="rounded-full bg-(--accent-bg) px-3 py-1 text-[0.74rem] font-extrabold text-(--accent)">
-                📡 Signaux entre joueurs
+                {t("pillarSignals")}
               </li>
             </ul>
             <h1
               className="mt-4.5 mb-4 max-w-162.5 text-[clamp(2.55rem,5.5vw,4.65rem)] font-extrabold leading-[0.98] tracking-[-0.065em] text-(--gray-900) max-[760px]:text-[clamp(2.45rem,12vw,4rem)] max-[430px]:mt-3.75 max-[430px]:text-[clamp(2.35rem,13vw,3.5rem)]"
               id="home-page-title"
             >
-              Déconnectez,
+              {t("titleTop")}
               <br />
               <span className="text-(--green-dark)">
-                Bâtissez votre planète.
+                {t("titleBottom")}
               </span>
             </h1>
             <p className="text-[clamp(0.92rem,1.5vw,1.04rem)] leading-[1.6] text-(--gray-600) max-[760px]:max-w-none">
-              Offliner est un jeu de gestion de planète : mines, réacteur,
-              fermes et habitats se construisent en temps réel. Votre temps
-              hors-ligne produit l'Offlinium, la ressource qui fait tout avancer
-              plus vite. Et grâce au radar, vos planètes échangent des messages
-              avec celles de vos amis, sans aucun serveur.
+              {t("intro")}
             </p>
-            {/* <button type="button" className="home-page-play" onClick={onPlay}>
-              Jouer <span aria-hidden="true">→</span>
-            </button> */}
             <Button className="mt-7" onClick={onPlay}>
-              Jouer
+              {t("play")}
             </Button>
           </div>
 
@@ -77,7 +72,7 @@ export default function HomePage({ onPlay }: { onPlay: () => void }) {
 
         <section
           className="grid grid-cols-[minmax(0,0.78fr)_minmax(0,1.22fr)] gap-3 max-[760px]:grid-cols-1"
-          aria-label="À propos d'Offliner"
+          aria-label={t("aboutAria")}
         >
           <article className="flex items-start gap-3.25 rounded-[17px] border border-(--gray-100) bg-(--surface)/75 p-4.5 shadow-[0_8px_22px_rgba(17,24,39,0.045)]">
             <span
@@ -88,11 +83,10 @@ export default function HomePage({ onPlay }: { onPlay: () => void }) {
             </span>
             <div>
               <h2 className="mt-px mb-1.25 text-[0.92rem] font-extrabold text-(--gray-900)">
-                Une pause qui compte
+                {t("breakTitle")}
               </h2>
               <p className="text-[0.76rem] leading-normal text-(--gray-600)">
-                Chaque période sans écran rapporte de l&apos;Offlinium pour
-                construire et accélérer le développement de votre planète.
+                {t("breakText")}
               </p>
             </div>
           </article>
@@ -106,20 +100,17 @@ export default function HomePage({ onPlay }: { onPlay: () => void }) {
             </span>
             <div>
               <h2 className="mt-px mb-1.25 text-[0.92rem] font-extrabold text-(--gray-900)">
-                À utiliser sur mobile
+                {t("mobileTitle")}
               </h2>
               <p className="text-[0.76rem] leading-normal text-(--gray-600)">
-                Offliner s&apos;installe sur votre téléphone comme une
-                application, sans passer par un store. Nous vous guidons à
-                l&apos;étape suivante.
+                {t("mobileText")}
               </p>
             </div>
           </article>
         </section>
 
         <p className="px-0 pt-4.5 pb-1 text-center text-[0.68rem] text-(--gray-600)">
-          Gratuit · Sans compte · Sans serveur · Vos données restent sur votre
-          appareil
+          {t("footer")}
         </p>
         <p className="m-0 pb-1 text-center text-[0.68rem] text-(--gray-600)">
           <LegalNoticeLink />

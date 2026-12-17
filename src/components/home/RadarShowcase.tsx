@@ -4,24 +4,13 @@ import { decodeSignal, encodeSignal } from "../../models/signal";
 import { generatePlanetSprite, hashSeed } from "../../utils/planetSprite";
 import SignalCard from "../radar/SignalCard";
 import QrCode from "../install/QrCode";
+import { useTranslation } from "react-i18next";
 
 const STEPS = [
-  {
-    icon: "✍️",
-    title: "Écrivez",
-    text: "Choisissez la planète qui émet et écrivez votre message : son chef planétaire le signe.",
-  },
-  {
-    icon: "📤",
-    title: "Transmettez",
-    text: "Le radar en fait un code et un QR code : envoyez-les par message, e-mail, réseau social, ou montrez votre écran.",
-  },
-  {
-    icon: "📡",
-    title: "Captez",
-    text: "Vos amis collent le code ou photographient le QR code : le signal arrive sur leur planète, avec le portrait de son auteur.",
-  },
-];
+  { id: "write", icon: "✍️" },
+  { id: "send", icon: "📤" },
+  { id: "receive", icon: "📡" },
+] as const;
 
 /**
  * The radar, the game's other side: players talk from planet to planet
@@ -29,12 +18,14 @@ const STEPS = [
  * what one looks like; its QR code can be captured in the game.
  */
 export default function RadarShowcase({ scene }: { scene: HomeScene }) {
+  const { t } = useTranslation(["home", "radar"]);
   const sample = useMemo(() => {
     const code = encodeSignal({
       planetName: scene.planetName,
       planetSeed: scene.planetSeed,
       planetKind: generatePlanetSprite(scene.planetSeed).kind,
       authorName: scene.leaderName,
+      // Stored in French like every default title: shown in the player's language.
       authorTitle: "Chef planétaire",
       authorSeed: scene.inhabitantIds[0],
       message: scene.message,
@@ -53,23 +44,22 @@ export default function RadarShowcase({ scene }: { scene: HomeScene }) {
     >
       <div>
         <span className="inline-flex items-center gap-1.5 rounded-full bg-(--accent-bg) px-3 py-1 text-[0.72rem] font-extrabold tracking-wide text-(--accent) uppercase">
-          📡 Le radar
+          {t("radar.badge")}
         </span>
         <h2
           id="home-radar-title"
           className="mt-3 mb-3 text-[clamp(1.6rem,3.4vw,2.4rem)] leading-[1.05] font-extrabold tracking-[-0.04em] text-(--gray-900)"
         >
-          Parlez aux autres planètes,
+          {t("radar.titleTop")}
           <br />
-          <span className="text-(--accent)">sans serveur.</span>
+          <span className="text-(--accent)">{t("radar.titleBottom")}</span>
         </h2>
         <p className="m-0 mb-5 max-w-130 text-[0.92rem] leading-[1.6] text-(--gray-600)">
-          Construisez un radar et échangez des signaux avec les planètes de vos amis. Pas de
-          compte, pas de serveur : c&apos;est vous qui choisissez comment le message voyage.
+          {t("radar.intro")}
         </p>
         <ol className="m-0 flex list-none flex-col gap-3 p-0">
           {STEPS.map((step, index) => (
-            <li key={step.title} className="flex items-start gap-3">
+            <li key={step.id} className="flex items-start gap-3">
               <span
                 className="grid size-9 shrink-0 place-items-center rounded-xl bg-(--gray-50) text-[1.05rem]"
                 aria-hidden="true"
@@ -78,9 +68,11 @@ export default function RadarShowcase({ scene }: { scene: HomeScene }) {
               </span>
               <div>
                 <h3 className="m-0 text-[0.9rem] font-extrabold text-(--gray-900)">
-                  {index + 1}. {step.title}
+                  {index + 1}. {t(`radar.steps.${step.id}.title`)}
                 </h3>
-                <p className="m-0 text-[0.78rem] leading-normal text-(--gray-600)">{step.text}</p>
+                <p className="m-0 text-[0.78rem] leading-normal text-(--gray-600)">
+                  {t(`radar.steps.${step.id}.text`)}
+                </p>
               </div>
             </li>
           ))}
@@ -95,14 +87,15 @@ export default function RadarShowcase({ scene }: { scene: HomeScene }) {
               <QrCode
                 value={sample.code}
                 size={176}
-                label={`QR code du signal de ${sample.signal.planetName}`}
+                label={t("radar:share.qrLabel", { planet: sample.signal.planetName })}
               />
             </div>
             <figcaption className="text-[0.76rem] leading-normal text-(--gray-600)">
-              <strong className="block text-(--gray-900)">Un vrai signal</strong>
-              Une fois votre radar construit, photographiez ce QR code dans l&apos;onglet
-              Communications : {sample.signal.authorName} vous écrit depuis{" "}
-              {sample.signal.planetName}.
+              <strong className="block text-(--gray-900)">{t("radar.realSignal")}</strong>
+              {t("radar.caption", {
+                author: sample.signal.authorName,
+                planet: sample.signal.planetName,
+              })}
             </figcaption>
           </div>
         </figure>

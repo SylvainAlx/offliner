@@ -1,0 +1,90 @@
+{
+  "pillarsAria": "Les deux idées d'Offliner",
+  "pillarOffline": "⬡ Jouez en décrochant",
+  "pillarSignals": "📡 Signaux entre joueurs",
+  "titleTop": "Déconnectez,",
+  "titleBottom": "Bâtissez votre planète.",
+  "intro": "Offliner est un jeu de gestion de planète : mines, réacteur, fermes et habitats se construisent en temps réel. Votre temps hors-ligne produit l'Offlinium, la ressource qui fait tout avancer plus vite. Et grâce au radar, vos planètes échangent des messages avec celles de vos amis, sans aucun serveur.",
+  "play": "Jouer",
+  "aboutAria": "À propos d'Offliner",
+  "breakTitle": "Une pause qui compte",
+  "breakText": "Chaque période sans écran rapporte de l'Offlinium pour construire et accélérer le développement de votre planète.",
+  "mobileTitle": "À utiliser sur mobile",
+  "mobileText": "Offliner s'installe sur votre téléphone comme une application, sans passer par un store. Nous vous guidons à l'étape suivante.",
+  "footer": "Gratuit · Sans compte · Sans serveur · Vos données restent sur votre appareil",
+  "anotherAria": "Afficher une autre planète",
+  "another": "Une autre planète",
+  "samples": {
+    "farms": "Ici {{planet}} ! Nos fermes débordent : qui veut échanger contre du métal ? 🌾",
+    "ship": "Bonjour, voisins des étoiles ! {{planet}} vient de lancer son premier vaisseau colonial. 🚀",
+    "population": "{{planet}} appelle toutes les planètes : qui a déjà dépassé les 1 000 habitants ? 🌆",
+    "night": "Belle nuit hors ligne sur {{planet}}. Le réacteur ronronne, la colonie dort. 🌙"
+  },
+  "guide": {
+    "howTitle": "Comment jouer à Offliner",
+    "howIntro": "Offliner est un jeu de gestion de planète dans le navigateur, dans l'esprit d'OGame, joué en solo. Sa différence : au lieu de vous retenir devant l'écran, il récompense les moments où vous le posez. Une façon ludique de réduire votre temps d'écran.",
+    "steps": {
+      "build": {
+        "title": "Bâtissez votre planète",
+        "text": "Mine de métal, ferme, réacteur, habitat : les constructions et la production avancent en temps réel, même application fermée."
+      },
+      "disconnect": {
+        "title": "Déconnectez-vous",
+        "text": "Votre temps hors ligne rapporte de l'Offlinium, {{perHour}} par heure au départ. Il paie vos bâtiments et accélère les chantiers."
+      },
+      "stars": {
+        "title": "Partez vers les étoiles",
+        "text": "Avec un spatioport, fondez des colonies et explorez l'inconnu. Avec un radar, échangez des signaux avec d'autres joueurs."
+      }
+    },
+    "faqTitle": "Questions fréquentes",
+    "faq": {
+      "free": {
+        "question": "Offliner est-il gratuit ?",
+        "answer": "Oui, le jeu est gratuit et sans publicité. Un don à son auteur est possible, sans contrepartie dans le jeu."
+      },
+      "account": {
+        "question": "Faut-il créer un compte ?",
+        "answer": "Non. Vous appuyez sur « Jouer » et votre partie commence, sans inscription ni serveur de jeu."
+      },
+      "offline": {
+        "question": "Comment le temps hors ligne est-il compté ?",
+        "answer": "Offliner suit l'état de la connexion de votre appareil : mode avion, Wi-Fi et données mobiles coupés. Après une absence qu'il n'a pas pu observer, il vous demande si vous êtes resté hors ligne et compte au plus {{cap}} h. La nuit, entre minuit et {{nightEnd}} h, {{nightCap}} h au maximum sont comptées."
+      },
+      "noConnection": {
+        "question": "Peut-on jouer sans connexion ?",
+        "answer": "Oui. Après une première visite en ligne, Offliner fonctionne hors connexion."
+      },
+      "install": {
+        "question": "Comment l'installer sur mon téléphone ?",
+        "answer": "Offliner s'ajoute à l'écran d'accueil depuis votre navigateur, sans passer par un store. Le jeu vous guide après le bouton « Jouer »."
+      },
+      "data": {
+        "question": "Où sont enregistrées mes données ?",
+        "answer": "Sur votre appareil uniquement. Vous pouvez exporter votre partie dans un fichier pour la sauvegarder ou la transférer. Seules des statistiques de visite anonymes, sans cookie, sont comptées, et vous pouvez les désactiver dans l'onglet Compte."
+      }
+    }
+  },
+  "radar": {
+    "badge": "📡 Le radar",
+    "titleTop": "Parlez aux autres planètes,",
+    "titleBottom": "sans serveur.",
+    "intro": "Construisez un radar et échangez des signaux avec les planètes de vos amis. Pas de compte, pas de serveur : c'est vous qui choisissez comment le message voyage.",
+    "steps": {
+      "write": {
+        "title": "Écrivez",
+        "text": "Choisissez la planète qui émet et écrivez votre message : son chef planétaire le signe."
+      },
+      "send": {
+        "title": "Transmettez",
+        "text": "Le radar en fait un code et un QR code : envoyez-les par message, e-mail, réseau social, ou montrez votre écran."
+      },
+      "receive": {
+        "title": "Captez",
+        "text": "Vos amis collent le code ou photographient le QR code : le signal arrive sur leur planète, avec le portrait de son auteur."
+      }
+    },
+    "realSignal": "Un vrai signal",
+    "caption": "Une fois votre radar construit, photographiez ce QR code dans l'onglet Communications : {{author}} vous écrit depuis {{planet}}."
+  }
+}

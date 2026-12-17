@@ -79,5 +79,10 @@
     "backup": "backup",
     "rawData": "raw-data"
   },
-  "qrLabel": "QR code to open {{url}}"
+  "qrLabel": "QR code to open {{url}}",
+  "legal": {
+    "link": "Legal notice",
+    "title": "Legal notice",
+    "message": "Information about the publisher, the host and your data."
+  }
 }

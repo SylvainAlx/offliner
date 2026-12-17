@@ -79,5 +79,10 @@
     "backup": "sauvegarde",
     "rawData": "donnees-brutes"
   },
-  "qrLabel": "QR code pour ouvrir {{url}}"
+  "qrLabel": "QR code pour ouvrir {{url}}",
+  "legal": {
+    "link": "Mentions légales",
+    "title": "Mentions légales",
+    "message": "Informations sur l'éditeur, l'hébergeur et vos données."
+  }
 }

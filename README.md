@@ -254,8 +254,15 @@ pluriel demandera d’assouplir ce contrôle.
 Le build refuse une clé manquante, et `tests/i18n/` une clé en trop, un texte
 vide ou une variable perdue.
 
-Restent pour l’instant en français seulement : l’aide, les mentions légales,
-la page d’accueil et les notes de version.
+L’aide (`src/components/help/`) et les mentions légales
+(`src/components/legal/`) ne sont pas découpées en clés : ce sont des textes
+suivis, écrits en entier dans chaque langue (`HelpFr.tsx`, `HelpEn.tsx`…). Leurs
+chiffres viennent toujours des constantes du jeu. `Help.tsx` et
+`LegalNotice.tsx` choisissent la version de la langue dans un
+`Record<Language, …>` : une langue ajoutée sans sa version ne compile pas. Les
+mentions légales anglaises précisent que la version française fait foi.
+
+Restent pour l’instant en français seulement : les notes de version.
 
 ## Tests
 
@@ -369,11 +376,12 @@ un test le vérifie.
 ```text
 src/
 ├── components/   Composants React et mise en page
+│   ├── help/     Aide du jeu, une version par langue
 │   ├── home/     Page d’accueil : illustration et guide
 │   ├── inhabitants/ Habitants célèbres
 │   ├── install/  Installation de l’application
 │   ├── layouts/  En-tête, menu, pied de page, sélecteur de planète
-│   ├── legal/    Mentions légales
+│   ├── legal/    Mentions légales, une version par langue
 │   ├── planet/   Écran de la planète : surface, bâtiments, population, bilan
 │   ├── radar/    Signaux entre joueurs
 │   ├── release/  Notes de version

@@ -16,6 +16,7 @@ import {
 } from "../../utils/surfaceScene";
 import type { HomeScene } from "../../hooks/useHomePage";
 import { planetKindLabel } from "../../i18n/labels";
+import i18n from "i18next";
 
 type Run = { x: number; y: number; width: number; color: string };
 
@@ -177,8 +178,8 @@ export default function HomeIllustration({
         type="button"
         className="absolute right-3 bottom-3 z-1 grid size-9 cursor-pointer place-items-center rounded-full border border-white/20 bg-black/40 text-[1rem] backdrop-blur-sm transition-transform hover:rotate-12 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ffffff]"
         onClick={onDrawAnother}
-        aria-label="Afficher une autre planète"
-        title="Une autre planète"
+        aria-label={i18n.t("home:anotherAria")}
+        title={i18n.t("home:another")}
       >
         🎲
       </button>
