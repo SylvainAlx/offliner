@@ -5,6 +5,7 @@ import Tabs from "../ui/Tabs";
 import PlanetSprite from "../PlanetSprite";
 import { useUser } from "../../stores/userStore";
 import type { GalaxySystem, StarSystem, SystemPlanet } from "../../models/starSystem";
+import { generateStarName } from "../../models/starSystem";
 import type { User } from "../../models/user";
 import ExpeditionPanel from "./ExpeditionPanel";
 import CargoPanel from "./CargoPanel";
@@ -475,6 +476,7 @@ function SystemPanel({
           label={i18n.t("space:system.renameStar")}
           currentName={system.star.name}
           onRename={(name) => renameStar(system.id, name)}
+          generateName={generateStarName}
         />
       </div>
       <SystemMap

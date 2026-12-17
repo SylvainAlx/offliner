@@ -227,6 +227,11 @@ export default function HelpEn() {
             tap their badge to open the famous inhabitants. The pencil next to the name
             renames the planet shown.
           </p>
+          <p className={text}>
+            In every rename window (planet, star, famous inhabitant), the 🎲 dice
+            suggests a random name. Roll as often as you like: nothing is saved until
+            you confirm.
+          </p>
         </HelpSection>
 
         <HelpSection icon="🎖️" title="Achievements and rewards">

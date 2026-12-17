@@ -8,6 +8,7 @@ import {
 } from "react";
 import Button from "./Button";
 import Modal from "./Modal";
+import RandomNameButton from "./RandomNameButton";
 import { MAX_NAME_LENGTH } from "../../utils/constants";
 import { useTranslation } from "react-i18next";
 
@@ -18,6 +19,8 @@ interface RenameButtonProps {
   currentName: string;
   /** Returns whether the name was accepted. */
   onRename: (name: string) => boolean;
+  /** Draws a name: when given, a dice fills the field with one. */
+  generateName?: () => string;
 }
 
 function RenameForm({
@@ -26,12 +29,14 @@ function RenameForm({
   onRename,
   onDone,
   onCancel,
+  generateName,
 }: {
   label: string;
   initialName: string;
   onRename: (name: string) => boolean;
   onDone: () => void;
   onCancel: () => void;
+  generateName?: () => string;
 }) {
   const { t } = useTranslation();
   const inputId = useId();
@@ -54,17 +59,26 @@ function RenameForm({
       <label className="sr-only" htmlFor={inputId}>
         {label}
       </label>
-      <input
-        id={inputId}
-        ref={inputRef}
-        className="min-h-11 w-full min-w-0 rounded-[10px] border border-(--gray-200) bg-white px-3 py-2.5 font-inherit text-[0.9rem] text-(--gray-900) outline-offset-1 focus:outline-2 focus:outline-(--accent-border)"
-        type="text"
-        value={name}
-        maxLength={MAX_NAME_LENGTH}
-        onChange={(event) => setName(event.target.value)}
-        autoFocus
-        required
-      />
+      <div className="flex gap-2">
+        <input
+          id={inputId}
+          ref={inputRef}
+          className="min-h-11 w-full min-w-0 rounded-[10px] border border-(--gray-200) bg-white px-3 py-2.5 font-inherit text-[0.9rem] text-(--gray-900) outline-offset-1 focus:outline-2 focus:outline-(--accent-border)"
+          type="text"
+          value={name}
+          maxLength={MAX_NAME_LENGTH}
+          onChange={(event) => setName(event.target.value)}
+          autoFocus
+          required
+        />
+        {generateName && (
+          <RandomNameButton
+            currentName={name}
+            generateName={generateName}
+            onDraw={setName}
+          />
+        )}
+      </div>
       <div className="flex justify-end gap-2">
         <button
           type="button"
@@ -86,6 +100,7 @@ export default function RenameButton({
   label,
   currentName,
   onRename,
+  generateName,
 }: RenameButtonProps) {
   const { t } = useTranslation();
   const [isOpen, setIsOpen] = useState(false);
@@ -122,6 +137,7 @@ export default function RenameButton({
           onRename={onRename}
           onDone={close}
           onCancel={close}
+          generateName={generateName}
         />
       </Modal>
     </>

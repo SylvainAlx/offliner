@@ -244,6 +244,11 @@ export default function HelpFr() {
             planétaire : touchez sa pastille pour ouvrir les habitants célèbres.
             Le crayon à côté du nom permet de renommer la planète affichée.
           </p>
+          <p className={text}>
+            Dans chaque fenêtre de renommage (planète, étoile, habitant
+            célèbre), le dé 🎲 propose un nom au hasard. Relancez autant que
+            vous voulez : rien n&apos;est enregistré avant de valider.
+          </p>
         </HelpSection>
 
         <HelpSection icon="🎖️" title="Succès et récompenses">

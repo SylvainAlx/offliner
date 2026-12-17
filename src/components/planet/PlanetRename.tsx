@@ -1,6 +1,7 @@
 import RenameButton from "../ui/RenameButton";
 import { useUser } from "../../stores/userStore";
 import { useTranslation } from "react-i18next";
+import { generatePlanetName } from "../../models/planet";
 
 /** The pencil next to the planet's name. */
 export default function PlanetRename() {
@@ -12,6 +13,7 @@ export default function PlanetRename() {
       label={t("rename")}
       currentName={planetName}
       onRename={renamePlanet}
+      generateName={generatePlanetName}
     />
   );
 }

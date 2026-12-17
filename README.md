@@ -88,6 +88,11 @@ Les règles chiffrées sont regroupées dans `src/models/buildings.ts` et
   les vues Surface et Liste, avec sous le nom une pastille du chef planétaire
   qui mène à la section Habitants, et un crayon qui ouvre la fenêtre pour
   renommer la planète ;
+- noms au hasard : dans les fenêtres de renommage (planète, étoile, habitant
+  célèbre), un dé tire un nom avec les générateurs du jeu
+  (`generatePlanetName`, `generateStarName`, `generateInhabitantName`), sans
+  jamais redonner le nom actuel (`src/utils/randomName.ts`). Le nom n’est
+  enregistré qu’à la validation ;
 - habitants qui marchent sur la surface, de un à six selon la population ; on
   touche le chef ou un habitant célèbre pour savoir qui c’est ;
 - bâtiments animés, au ralenti quand l’énergie ou le personnel manquent, et

@@ -105,6 +105,11 @@ const STAR_TYPES: StarType[] = ["yellow", "orange", "red", "white"];
 const STAR_STARTS = ["Al", "Bel", "Cor", "Dra", "Eri", "Hel", "Ix", "Lyr", "Mira", "Nor", "Pol", "Rig", "Syr", "Tau", "Vel", "Zan"];
 const STAR_ENDS = ["deris", "gol", "ion", "kar", "lis", "nar", "on", "phae", "ris", "tar", "ux", "vane"];
 
+/** "Mirakar", "Helion"… */
+export function generateStarName(random: () => number = Math.random): string {
+  return `${pick(STAR_STARTS, random)}${pick(STAR_ENDS, random)}`;
+}
+
 /**
  * Kinds that make sense at a given equilibrium temperature (°C, from the
  * star's warmth and the distance): volcanic worlds close to the star, ice and
@@ -176,7 +181,7 @@ export function generateStarSystem(
   const type = placement.starType;
   const homeOrbit = placement.orbit;
   const star: Star = {
-    name: `${pick(STAR_STARTS, random)}${pick(STAR_ENDS, random)}`,
+    name: generateStarName(random),
     type,
     ...STARS[type],
   };
@@ -215,7 +220,7 @@ function generateNeighborSystem(seed: string, systemId: string): StarSystem {
   const count = MIN_PLANETS + Math.floor(random() * (MAX_PLANETS - MIN_PLANETS + 1));
   const type = pick(STAR_TYPES, random);
   const star: Star = {
-    name: `${pick(STAR_STARTS, random)}${pick(STAR_ENDS, random)}`,
+    name: generateStarName(random),
     type,
     ...STARS[type],
   };

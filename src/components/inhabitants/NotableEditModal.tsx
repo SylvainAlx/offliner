@@ -1,16 +1,17 @@
 import { useState, type FormEvent } from "react";
 import { useUser } from "../../stores/userStore";
-import type { Notable } from "../../models/notable";
+import { generateInhabitantName, type Notable } from "../../models/notable";
 import { MAX_DESCRIPTION_LENGTH, MAX_NAME_LENGTH } from "../../utils/constants";
 import { SPECIALTIES, describeSpecialtyBonus, getSpecialty } from "../../models/specialty";
 import CompanionSprite from "../CompanionSprite";
 import Modal from "../ui/Modal";
+import RandomNameButton from "../ui/RandomNameButton";
 import { specialtyLabel } from "../../i18n/labels";
 import { notableDescription, notableTitle, toStoredNotableTexts } from "../../i18n/notableTexts";
 import { Trans, useTranslation } from "react-i18next";
 
 const inputClass =
-  "min-h-11 w-full rounded-[10px] border border-(--gray-200) bg-(--surface) px-3 py-2.5 font-inherit text-[0.9rem] text-(--gray-900) outline-offset-1 focus:outline-2 focus:outline-(--accent-border)";
+  "min-h-11 w-full min-w-0 rounded-[10px] border border-(--gray-200) bg-(--surface) px-3 py-2.5 font-inherit text-[0.9rem] text-(--gray-900) outline-offset-1 focus:outline-2 focus:outline-(--accent-border)";
 const labelClass = "mb-1 block text-[0.78rem] font-bold text-(--gray-700)";
 
 /** Lets the player give an inhabitant the name, title and story they want. */
@@ -110,14 +111,21 @@ export default function NotableEditModal({
           <label className={labelClass} htmlFor={`${idPrefix}-name`}>
             {t("edit.name")}
           </label>
-          <input
-            id={`${idPrefix}-name`}
-            className={inputClass}
-            value={name}
-            maxLength={MAX_NAME_LENGTH}
-            onChange={(event) => setName(event.target.value)}
-            required
-          />
+          <div className="flex gap-2">
+            <input
+              id={`${idPrefix}-name`}
+              className={inputClass}
+              value={name}
+              maxLength={MAX_NAME_LENGTH}
+              onChange={(event) => setName(event.target.value)}
+              required
+            />
+            <RandomNameButton
+              currentName={name}
+              generateName={generateInhabitantName}
+              onDraw={setName}
+            />
+          </div>
         </div>
         <div>
           <label className={labelClass} htmlFor={`${idPrefix}-title`}>
