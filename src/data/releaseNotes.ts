@@ -20,6 +20,26 @@ import type { ReleaseNote } from "../models/release";
  */
 export const RELEASE_NOTES: readonly ReleaseNote[] = [
   {
+    version: "1.6.0",
+    date: "2026-12-17",
+    content: {
+      fr: {
+        title: "Offliner parle anglais, et des noms au hasard",
+        changes: [
+          "Le jeu est désormais disponible en anglais : interface, aide, mentions légales et notes de version. Choisissez la langue dans l'onglet Compte ; au premier lancement, c'est celle de votre appareil.",
+          "Un dé 🎲 dans les fenêtres de renommage tire un nom au hasard pour votre planète, une étoile ou un habitant célèbre. Relancez autant que vous voulez : rien n'est enregistré avant de valider.",
+        ],
+      },
+      en: {
+        title: "Offliner speaks English, and random names",
+        changes: [
+          "The game is now available in English: interface, help, legal notice and release notes. Choose the language in the Account tab; on first launch, it follows your device.",
+          "A 🎲 dice in the rename windows draws a random name for your planet, a star or a famous inhabitant. Roll as often as you like: nothing is saved until you confirm.",
+        ],
+      },
+    },
+  },
+  {
     version: "1.5.0",
     date: "2026-12-12",
     content: {
