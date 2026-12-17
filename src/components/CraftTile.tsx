@@ -6,6 +6,9 @@ import {
 } from "../models/resources";
 import Button from "./ui/Button";
 import { resourceLabel } from "../i18n/labels";
+import { useTranslation } from "react-i18next";
+import i18n from "i18next";
+import { formatList } from "../utils/format";
 
 interface CraftTileProps {
   elementName: string;
@@ -27,9 +30,10 @@ interface CraftTileProps {
 
 function describeCost(cost: ResourceAmounts): string {
   const parts = nonZeroResources(cost).map(
-    ([type, value]) => `${formatAmount(value)} ${resourceLabel(type)}`,
+    ([type, value]) =>
+      i18n.t("planet:tile.costPart", { amount: formatAmount(value), resource: resourceLabel(type) }),
   );
-  return parts.length > 0 ? parts.join(" et ") : "rien";
+  return parts.length > 0 ? formatList(parts) : i18n.t("planet:tile.nothing");
 }
 
 /** A compact tile: the details are in the modal opened by "?". */
@@ -46,6 +50,7 @@ export function CraftTile({
   actionLabel,
   onDetail,
 }: CraftTileProps) {
+  const { t } = useTranslation("planet");
   const costParts = nonZeroResources(cost);
 
   return (
@@ -84,8 +89,8 @@ export function CraftTile({
           type="button"
           className="grid size-9 shrink-0 cursor-pointer place-items-center rounded-[10px] border border-(--gray-200) bg-white text-[0.85rem] font-extrabold text-(--gray-700) hover:bg-(--gray-100) focus-visible:outline-2 focus-visible:outline-(--accent) focus-visible:outline-offset-1"
           onClick={onDetail}
-          aria-label={`Détail : ${elementName}`}
-          title="Détail"
+          aria-label={t("tile.detailAria", { name: elementName })}
+          title={t("tile.detail")}
         >
           ?
         </button>
@@ -95,8 +100,12 @@ export function CraftTile({
           onClick={onClick}
           ariaLabel={
             requirement
-              ? `${elementName} verrouillé. ${requirement}`
-              : `${actionLabel} ${elementName} pour ${describeCost(cost)}`
+              ? t("tile.lockedAria", { name: elementName, requirement })
+              : t("tile.actionAria", {
+                  action: actionLabel,
+                  name: elementName,
+                  cost: describeCost(cost),
+                })
           }
         >
           {actionLabel}

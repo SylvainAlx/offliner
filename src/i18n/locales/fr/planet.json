@@ -1,0 +1,186 @@
+{
+  "aria": "Planète",
+  "subtitle": "{{kind}} · {{used}} / {{fields}} cases",
+  "actions": {
+    "busy": "Le chantier est occupé par : {{building}} (fin dans {{remaining}}).",
+    "noField": "La planète n'a plus de case libre.",
+    "missing": "Il vous manque {{missing}}.",
+    "level": "Niveau {{level}}",
+    "lockedOn": "Bâtiment verrouillé. Sur {{planet}}, il faut d'abord :",
+    "locked": "Verrouillé",
+    "build": "Construire",
+    "upgrade": "Améliorer au niveau {{level}}"
+  },
+  "detail": {
+    "currentLevel": "Niveau actuel",
+    "notBuilt": "Pas encore construit",
+    "currentEffect": "Effet actuel",
+    "energyUsed": "Énergie consommée",
+    "staff": "Personnel requis",
+    "columns": {
+      "level": "Niv.",
+      "cost": "Coût",
+      "duration": "Durée",
+      "effect": "Effet",
+      "energy": "Énergie",
+      "staff": "Personnel"
+    },
+    "solar": "Chaque niveau occupe une case et porte aussi des panneaux solaires : +{{energy}} {{icon}}."
+  },
+  "grid": {
+    "title": "Bâtiments",
+    "subtitle": "Une construction à la fois, en temps réel, même application fermée.",
+    "action": {
+      "underConstruction": "En cours",
+      "locked": "Bloqué",
+      "busy": "Occupé",
+      "full": "Complet",
+      "build": "Bâtir",
+      "level": "Niv. {{level}}"
+    },
+    "status": {
+      "underConstruction": "En construction → {{level}}",
+      "locked": "🔒 Verrouillé",
+      "level": "Niveau {{level}}",
+      "notBuilt": "Non construit"
+    },
+    "requires": "Nécessite : {{requirements}}"
+  },
+  "construction": {
+    "title": "Construction en cours",
+    "subtitle": "L'Offlinium gagné hors ligne permet de la terminer plus tôt.",
+    "heading": "{{icon}} {{building}} · niveau {{level}}",
+    "progress": "Avancement de la construction",
+    "quarter": "−15 min · {{cost}} {{icon}}",
+    "finish": "Terminer · {{cost}} {{icon}}",
+    "refunds": "Rembourse {{cost}}"
+  },
+  "locked": {
+    "aria": "{{title}} verrouillé",
+    "building": "{{building}} en construction : prêt dans {{remaining}}.",
+    "cost": "{{purpose}} Il coûte {{cost}} au niveau 1.",
+    "requirementsOn": "Prérequis sur {{planet}} :",
+    "goToBuildings": "{{icon}} Aller aux bâtiments"
+  },
+  "demolish": {
+    "inhabitantsLeaving_one": "👥 {{count}} habitant sans logement quittera la planète.",
+    "inhabitantsLeaving_other": "👥 {{count}} habitants sans logement quitteront la planète.",
+    "shortageEnergy": "⚙️ Faute d'énergie, les bâtiments tourneront à {{after}} (contre {{before}}).",
+    "shortageStaff": "⚙️ Faute de personnel, les bâtiments tourneront à {{after}} (contre {{before}}).",
+    "foodDeficit": "🌾 La production d'aliments ne suffira plus à nourrir la population.",
+    "storage": "📦 Les stocks au-delà de {{capacity}} sont gardés, mais ne grandiront plus.",
+    "radar": "📡 Plus d'émission ni de réception de signaux. Le journal est conservé.",
+    "spaceportGone": "🚀 Plus d'expéditions depuis cette planète. Celles déjà en vol arriveront.",
+    "spaceportRange": "🚀 La portée des expéditions diminue. Celles déjà en vol arriveront.",
+    "refund": "Démolir le niveau {{level}} rend {{refund}}.",
+    "button": "Démolir un niveau",
+    "underConstruction": "Le niveau suivant est en chantier : annulez-le d'abord pour démolir.",
+    "heading": "{{icon}} {{building}} : niveau {{from}} → {{to}}",
+    "recovered": "Récupéré tout de suite : <strong>{{refund}}</strong>. Une case se libère.",
+    "effectAfter": "Effet après démolition : {{effect}}",
+    "confirm": "Démolir",
+    "done": "Niveau {{level}} démoli : {{refund}} récupérés."
+  },
+  "exchange": {
+    "title": "Comptoir d'échange",
+    "subtitle": "1 h d'Offlinium ({{offlinium}} {{offliniumIcon}}) vaut 1 h de production de {{planet}} ({{resource}} {{icon}}).",
+    "resourceGroup": "Ressource à obtenir",
+    "amount": "Offlinium à échanger (solde : {{balance}} {{icon}})",
+    "depotFull": "Le dépôt est plein pour {{resource}} : améliorez-le pour en stocker davantage.",
+    "limited": "Le dépôt n'a de place que pour {{capacity}} {{icon}} : au plus {{max}} {{offliniumIcon}} peuvent être échangés.",
+    "done": "Échange fait : {{offlinium}} {{offliniumIcon}} contre {{received}} {{icon}}.",
+    "button": "Échanger"
+  },
+  "balance": {
+    "title": "Bilan de la planète",
+    "perHour": "{{value}} /h",
+    "energyLow": "Énergie insuffisante : les bâtiments tournent à {{factor}} et la population grandit moins vite. Montez le réacteur.",
+    "staffLow": "Personnel insuffisant : {{population}} habitants pour {{jobs}} postes. Agrandissez l'habitat.",
+    "depotFull": "Dépôt plein ({{resources}}) : ce qui est produit en plus est perdu. Améliorez le dépôt.",
+    "production": "Production",
+    "food": "{{produced}} produits · {{eaten}} mangés",
+    "offlinium": "Offlinium hors ligne",
+    "allPlanets": "Toutes vos planètes réunies",
+    "running": "Fonctionnement",
+    "yield": "Rendement {{factor}}",
+    "energy": "Énergie produite / consommée",
+    "staff": "Habitants / postes",
+    "capacity": "Capacité",
+    "depot": "Dépôt : {{resource}}",
+    "fields": "Cases occupées"
+  },
+  "leader": {
+    "title": "{{label}}. Voir les habitants célèbres",
+    "aria": "{{label}}. Voir les habitants célèbres",
+    "ariaToCustomize": "{{label}}. Voir les habitants célèbres, {{count}} à personnaliser"
+  },
+  "rename": "Renommer la planète",
+  "view": {
+    "group": "Affichage des bâtiments",
+    "surface": "Surface",
+    "list": "Liste"
+  },
+  "surface": {
+    "aria": "Surface de {{planet}} : touchez un bâtiment pour le gérer",
+    "underConstruction": "{{building}}, en construction vers le niveau {{level}}",
+    "locked": "{{building}}, verrouillé, nécessite {{requirements}}",
+    "level": "{{building}}, niveau {{level}}",
+    "notBuilt": "{{building}}, pas encore construit",
+    "upgradable": "{{state}}, amélioration possible",
+    "legend": "Touchez un bâtiment pour le construire ou l'améliorer, un habitant célèbre pour savoir qui c'est. <up/> = amélioration possible · <lock/> = prérequis manquants.",
+    "lock": "cadenas"
+  },
+  "population": {
+    "title": "Population",
+    "subtitle": "Les habitants font tourner les bâtiments.",
+    "rate": "{{sign}}{{rate}} /h",
+    "full": "maximum atteint",
+    "progress": "Population par rapport au maximum",
+    "growing_one": "La population grandit de <strong>{{rate}} habitant par heure</strong>.",
+    "growing_other": "La population grandit de <strong>{{rate}} habitants par heure</strong>.",
+    "growingUntil_one": "La population grandit de <strong>{{rate}} habitant par heure</strong> : maximum atteint dans {{time}}.",
+    "growingUntil_other": "La population grandit de <strong>{{rate}} habitants par heure</strong> : maximum atteint dans {{time}}.",
+    "slowedByEnergy": " Le manque d'énergie la ralentit : elle irait à {{rate}} /h avec assez d'énergie.",
+    "habitatFull": "L'habitat est plein. Pour accueillir plus d'habitants, améliorez-le : au niveau {{level}}, le maximum passe à {{max}}.",
+    "starving": "Famine : il n'y a plus d'alimentation et la ferme ne suffit pas. La population perd {{loss}} par heure jusqu'à ce que la production couvre ce que mangent les habitants.",
+    "foodDeficit": "Les habitants mangent plus que ce qui est produit ({{deficit}} {{icon}}/h de déficit) : réserves épuisées dans {{time}}, puis famine. Améliorez la ferme.",
+    "howTitle": "Comment la population évolue",
+    "howMax": "Le <strong>maximum</strong> dépend de l'habitat : 10 au départ, puis il augmente à chaque niveau.",
+    "howGrowth": "Tant que le maximum n'est pas atteint, la population <strong>grandit en temps réel</strong> de {{growth}} du maximum par heure (au moins 1 habitant), même application fermée.",
+    "howEnergy": "Les habitats consomment de l'énergie : s'il en manque, la croissance ralentit dans la même proportion.",
+    "howFood": "Chaque habitant <strong>mange {{food}} {{icon}} par heure</strong>. Sans réserves et sans production suffisante, c'est la famine : −{{loss}} d'habitants par heure.",
+    "howStaff": "Les habitants servent de <strong>personnel</strong> : il en faut {{staff}} pour vos bâtiments actuels. S'il en manque, les bâtiments tournent au ralenti."
+  },
+  "specialists": {
+    "title": "Spécialistes sur cette planète",
+    "none": "Aucun pour l'instant. Chaque habitant célèbre de la semaine a une spécialité : envoyez-en ici depuis sa fiche pour profiter de son bonus.",
+    "item": "{{icon}} {{specialty}}{{times}} : {{bonus}}"
+  },
+  "tile": {
+    "detailAria": "Détail : {{name}}",
+    "detail": "Détail",
+    "lockedAria": "{{name}} verrouillé. {{requirement}}",
+    "actionAria": "{{action}} {{name}} pour {{cost}}",
+    "nothing": "rien",
+    "costPart": "{{amount}} {{resource}}"
+  },
+  "resourceBar": {
+    "aria": "Ressources",
+    "title": "{{resource}} : {{amount}} / {{capacity}}",
+    "titleFull": "{{resource}} : {{amount}} / {{capacity}} (dépôt plein)",
+    "chipAria": "{{amount}} {{resource}} sur {{capacity}}",
+    "chipAriaFull": "{{amount}} {{resource}} sur {{capacity}}, dépôt plein",
+    "energyTitle": "Énergie disponible (produite − consommée)",
+    "energyAria": "Énergie : {{amount}}",
+    "populationTitle": "Population / maximum",
+    "populationAria": "Population : {{population}} sur {{max}}"
+  },
+  "offlinium": {
+    "online": "{{label}} : produit uniquement hors ligne",
+    "pending": "{{label}} : hors ligne, la production va démarrer",
+    "producing": "{{label}} : production en cours, +{{perHour}} par heure",
+    "night": "{{label}} : le temps de cette nuit est compté, la production reprendra au matin",
+    "aria": "{{amount}} {{label}}",
+    "ariaProducing": "{{amount}} {{label}}, production en cours : +{{perHour}} par heure"
+  }
+}

@@ -7,25 +7,30 @@ import PlanetSection from "../PlanetSection";
 import BuildingDetailModal from "./BuildingDetailModal";
 import BuildingSprite from "../BuildingSprite";
 import { buildingLabel } from "../../i18n/labels";
+import { useTranslation } from "react-i18next";
+import i18n from "i18next";
 
 function actionLabel(tile: BuildingTileData): string {
   // Short labels: the button shares a narrow tile with the "?" button.
-  if (tile.isUnderConstruction) return "En cours";
-  if (tile.blocker === "locked") return "Bloqué";
-  if (tile.blocker === "busy") return "Occupé";
-  if (tile.blocker === "noField") return "Complet";
-  return tile.level === 0 ? "Bâtir" : `Niv. ${tile.nextLevel}`;
+  if (tile.isUnderConstruction) return i18n.t("planet:grid.action.underConstruction");
+  if (tile.blocker === "locked") return i18n.t("planet:grid.action.locked");
+  if (tile.blocker === "busy") return i18n.t("planet:grid.action.busy");
+  if (tile.blocker === "noField") return i18n.t("planet:grid.action.full");
+  return tile.level === 0
+    ? i18n.t("planet:grid.action.build")
+    : i18n.t("planet:grid.action.level", { level: tile.nextLevel });
 }
 
 export default function BuildingGrid() {
+  const { t } = useTranslation("planet");
   const { planet, planetKind, buildings, startConstruction } = usePlanet();
   const [detail, setDetail] = useState<BuildingType | null>(null);
   const closeDetail = useCallback(() => setDetail(null), []);
 
   return (
     <PlanetSection
-      title="Bâtiments"
-      subtitle="Une construction à la fois, en temps réel, même application fermée."
+      title={t("grid.title")}
+      subtitle={t("grid.subtitle")}
     >
       <div className="grid w-full grid-cols-2 gap-2 sm:grid-cols-3">
         {buildings.map((tile) => (
@@ -42,16 +47,18 @@ export default function BuildingGrid() {
             }
             status={
               tile.isUnderConstruction
-                ? `En construction → ${tile.nextLevel}`
+                ? t("grid.status.underConstruction", { level: tile.nextLevel })
                 : tile.blocker === "locked"
-                  ? "🔒 Verrouillé"
+                  ? t("grid.status.locked")
                   : tile.level > 0
-                  ? `Niveau ${tile.level}`
-                  : "Non construit"
+                  ? t("grid.status.level", { level: tile.level })
+                  : t("grid.status.notBuilt")
             }
             requirement={
               tile.missingRequirements.length > 0
-                ? `Nécessite : ${tile.missingRequirements.map(describeRequirement).join(", ")}`
+                ? t("grid.requires", {
+                    requirements: tile.missingRequirements.map(describeRequirement).join(", "),
+                  })
                 : undefined
             }
             cost={tile.cost}

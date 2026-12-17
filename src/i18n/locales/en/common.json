@@ -8,5 +8,76 @@
     "colonization": "Colonization",
     "cargo": "Cargo",
     "exploration": "Exploration"
-  }
+  },
+  "close": "Close",
+  "cancel": "Cancel",
+  "save": "Save",
+  "withStatus": "{{label}}: {{status}}",
+  "pending": {
+    "notables_one": "{{count}} inhabitant to customize",
+    "notables_other": "{{count}} inhabitants to customize",
+    "rewards_one": "{{count}} reward to claim",
+    "rewards_other": "{{count}} rewards to claim",
+    "toCustomize": "{{count}} to customize"
+  },
+  "score": {
+    "title": "Score: 1 point per 1,000 resources invested (Offlinium counts double)",
+    "aria": "Score: {{score}} points",
+    "chip": "🏆 {{score}} pts"
+  },
+  "confirm": "Confirm",
+  "gotIt": "Got it",
+  "rename": "Rename",
+  "renameMessage": "Give {{name}} a new name.",
+  "loading": "Loading",
+  "error": {
+    "aria": "Error",
+    "title": "Something went wrong",
+    "dataProblem": "Your local data seems invalid or the app ran into a problem.",
+    "storageProblem": "Could not access the device's local storage.",
+    "reload": "Reload",
+    "exportRaw": "Export my raw data",
+    "confirmReset": "Confirm permanent deletion",
+    "reset": "Erase the data and start over",
+    "nothingToExport": "No data to export.",
+    "exported": "Data exported.",
+    "readError": "Could not read the local data."
+  },
+  "release": {
+    "whatsNew": "What's new?",
+    "updated": "Offliner was updated to version {{version}}.",
+    "versionAria": "Version {{version}}: see the version history",
+    "historyTitle": "Version history",
+    "current": "You are using version {{version}}.",
+    "launch": "Version {{version}}: Offliner launched."
+  },
+  "gap": {
+    "title": "Did you stay offline?",
+    "message": "Offliner last saw you offline {{since}}, then could not check your connection for {{duration}}.",
+    "capped": "If you answer yes, at most {{cap}} will count for this absence.",
+    "honest": "Answer honestly: this time only counts if you stayed disconnected.",
+    "yes": "Yes, I stayed offline",
+    "no": "No, I went back online",
+    "today": "today at {{time}}",
+    "yesterday": "yesterday at {{time}}",
+    "onDay": "on {{day}} at {{time}}"
+  },
+  "absence": {
+    "title": "While you were away",
+    "message": "You were away for {{duration}}, since {{date}}.",
+    "production": "Production",
+    "resource": "{{label}}:",
+    "population": "Population:",
+    "constructions": "Constructions completed",
+    "construction": "{{building}} on {{planet}}",
+    "flights": "Flights arrived",
+    "inhabitants": "New inhabitants",
+    "settled": "{{name}} settled on {{planet}}",
+    "achievements": "Achievements unlocked"
+  },
+  "files": {
+    "backup": "backup",
+    "rawData": "raw-data"
+  },
+  "qrLabel": "QR code to open {{url}}"
 }

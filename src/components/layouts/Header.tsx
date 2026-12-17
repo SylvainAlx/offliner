@@ -5,6 +5,7 @@ import { useOnlineStatus } from "../../stores/onlineStatusStore";
 import { formatAmount } from "../../models/resources";
 import Chip from "../ui/Chip";
 import LoadingLogo from "../ui/LoadingLogo";
+import { useTranslation } from "react-i18next";
 
 export default function Header({
   isMenuOpen,
@@ -13,6 +14,7 @@ export default function Header({
   isMenuOpen: boolean;
   onMenuOpen: () => void;
 }) {
+  const { t } = useTranslation();
   const notablesToCustomize = useUser(
     (state) => state.user.notablesToCustomize,
   );
@@ -30,10 +32,8 @@ export default function Header({
 
   // What is waiting behind the menu button, on small screens.
   const pending = [
-    notablesToCustomize > 0 &&
-      `${notablesToCustomize} habitant${notablesToCustomize > 1 ? "s" : ""} à personnaliser`,
-    claimableCount > 0 &&
-      `${claimableCount} récompense${claimableCount > 1 ? "s" : ""} à réclamer`,
+    notablesToCustomize > 0 && t("common:pending.notables", { count: notablesToCustomize }),
+    claimableCount > 0 && t("common:pending.rewards", { count: claimableCount }),
   ].filter(Boolean);
 
   return (
@@ -43,7 +43,7 @@ export default function Header({
           className="relative hidden max-md:block max-md:mr-auto w-11 h-11 p-0 border border-(--gray-200) rounded-[13px] bg-white/80 text-(--gray-800) cursor-pointer font-[inherit] text-[1.25rem] leading-none"
           type="button"
           onClick={onMenuOpen}
-          aria-label={["Ouvrir le menu", ...pending].join(", ")}
+          aria-label={[t("layout:openMenu"), ...pending].join(", ")}
           aria-haspopup="menu"
           aria-expanded={isMenuOpen}
           aria-controls="app-navigation"
@@ -58,10 +58,10 @@ export default function Header({
         </button>
         <Chip
           tone="gold"
-          title="Score : 1 point pour 1000 ressources investies (l'Offlinium compte double)"
-          aria-label={`Score : ${formatAmount(score)} points`}
+          title={t("common:score.title")}
+          aria-label={t("common:score.aria", { score: formatAmount(score) })}
         >
-          🏆 {formatAmount(score)} pts
+          {t("common:score.chip", { score: formatAmount(score) })}
         </Chip>
         <div className="flex items-center gap-2">
           <h1 className="text-[2rem] max-md:text-[1.7rem] font-extrabold m-0">
@@ -91,12 +91,12 @@ export default function Header({
           role="status"
           aria-live="polite"
         >
-          <span>Enregistrement de la période dans</span>
+          <span>{t("layout:countdown.label")}</span>
           <strong className="min-w-[2.2ch] font-(--mono) text-base tabular-nums">
-            {Math.ceil(offlineCountdownMs / 1000)} s
+            {t("layout:countdown.seconds", { seconds: Math.ceil(offlineCountdownMs / 1000) })}
           </strong>
           <small className="text-(--gray-700) text-[0.74rem] font-medium max-md:basis-full">
-            Restez hors ligne pour la confirmer.
+            {t("layout:countdown.hint")}
           </small>
         </div>
       )}

@@ -1,0 +1,19 @@
+{
+  "title": "Empire",
+  "subtitle": "Les ressources et la production de toutes vos planètes, additionnées.",
+  "siteFree": "Chantier libre",
+  "endsIn": "· fin dans",
+  "total_one": "Total de l'empire · {{count}} planète",
+  "total_other": "Total de l'empire · {{count}} planètes",
+  "food": "{{rate}} ({{produced}} produits, {{eaten}} mangés)",
+  "offline": "{{rate}} hors ligne",
+  "energy": "Énergie",
+  "energyDetail": "produite − consommée",
+  "population": "Population",
+  "dyson": "Sphère de Dyson",
+  "dysonStage": "Palier {{stage}} / {{stages}}",
+  "dysonDetail": "+{{percent}} d'énergie dans le système d'origine",
+  "home": "Planète d'origine",
+  "open": "Ouvrir la planète",
+  "depotFull": "{{rate}} · dépôt plein"
+}

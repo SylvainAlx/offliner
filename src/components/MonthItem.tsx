@@ -2,6 +2,7 @@ import { OFFLINIUM_DELIVERY_INTERVAL } from "../utils/constants";
 import { formatDuration } from "../utils/format";
 import type { MonthSummary } from "../utils/tracking";
 import DayItem from "./DayItem";
+import { useTranslation } from "react-i18next";
 
 interface MonthItemProps {
   month: MonthSummary;
@@ -14,7 +15,8 @@ export default function MonthItem({
   isExpanded,
   onToggle,
 }: MonthItemProps) {
-  const dayCountLabel = `${month.days.length} jour${month.days.length > 1 ? "s" : ""}`;
+  const { t } = useTranslation("account");
+  const dayCountLabel = t("tracking.dayCount", { count: month.days.length });
   const offliniumGain = Math.floor(
     month.totalDurationMs / OFFLINIUM_DELIVERY_INTERVAL,
   );

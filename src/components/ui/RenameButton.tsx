@@ -9,6 +9,7 @@ import {
 import Button from "./Button";
 import Modal from "./Modal";
 import { MAX_NAME_LENGTH } from "../../utils/constants";
+import { useTranslation } from "react-i18next";
 
 interface RenameButtonProps {
   /** What is renamed, as the button and the dialog say it: "Renommer la planète". */
@@ -32,6 +33,7 @@ function RenameForm({
   onDone: () => void;
   onCancel: () => void;
 }) {
+  const { t } = useTranslation();
   const inputId = useId();
   const [name, setName] = useState(initialName);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -69,10 +71,10 @@ function RenameForm({
           className="min-h-11 cursor-pointer rounded-[10px] border border-gray-200 bg-gray-50 px-3.5 py-2 text-[0.8rem] font-bold text-gray-700 transition-colors hover:bg-gray-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--accent)"
           onClick={onCancel}
         >
-          Annuler
+          {t("common:cancel")}
         </button>
         <Button type="submit" disabled={isEmpty} onClick={() => {}}>
-          Renommer
+          {t("common:rename")}
         </Button>
       </div>
     </form>
@@ -85,6 +87,7 @@ export default function RenameButton({
   currentName,
   onRename,
 }: RenameButtonProps) {
+  const { t } = useTranslation();
   const [isOpen, setIsOpen] = useState(false);
   const buttonRef = useRef<HTMLButtonElement>(null);
 
@@ -110,7 +113,7 @@ export default function RenameButton({
       <Modal
         isOpen={isOpen}
         title={label}
-        message={`Donnez un nouveau nom à ${currentName}.`}
+        message={t("common:renameMessage", { name: currentName })}
         onClose={close}
       >
         <RenameForm

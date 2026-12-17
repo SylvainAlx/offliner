@@ -2,6 +2,7 @@ import Card from "./ui/Card";
 import Button from "./ui/Button";
 import { useProfile } from "../hooks/useProfile";
 import { getLanguage } from "../i18n/locale";
+import { useTranslation } from "react-i18next";
 
 function formatCreatedAt(date: Date | number): string {
   return new Intl.DateTimeFormat(getLanguage(), {
@@ -12,21 +13,22 @@ function formatCreatedAt(date: Date | number): string {
 }
 
 export default function Profile() {
+  const { t } = useTranslation(["account", "common"]);
   const { createdAt, handleSubmit, name, setName, isSaved, setIsSaved } =
     useProfile();
 
   return (
     <Card
-      ariaLabel="Profil de l'utilisateur"
+      ariaLabel={t("profile.aria")}
       title={name}
-      subtitle={`Membre depuis le ${formatCreatedAt(createdAt)}`}
+      subtitle={t("profile.memberSince", { date: formatCreatedAt(createdAt) })}
     >
       <form className="mt-4 w-full" onSubmit={handleSubmit}>
         <label
           className="mb-1.5 block text-[0.8rem] font-semibold text-(--gray-700)"
           htmlFor="profile-name-input"
         >
-          Modifier votre nom
+          {t("profile.nameLabel")}
         </label>
         <div className="flex flex-col gap-2">
           <input
@@ -42,12 +44,12 @@ export default function Profile() {
             required
           />
           <Button onClick={() => {}} type="submit">
-            Enregistrer
+            {t("common:save")}
           </Button>
         </div>
         {isSaved && (
           <p className="mt-1.5 text-[0.8rem] text-(--green-dark)">
-            Nom enregistré.
+            {t("profile.saved")}
           </p>
         )}
       </form>

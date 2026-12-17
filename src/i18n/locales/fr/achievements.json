@@ -248,5 +248,18 @@
       "title": "Centenaire",
       "description": "Passez hors ligne pendant 100 jours différents."
     }
+  },
+  "ui": {
+    "title": "Succès",
+    "subtitle": "Chaque étape franchie donne une nouvelle raison de rester déconnecté.",
+    "unlocked_one": "{{count}} succès débloqué sur {{total}}",
+    "unlocked_other": "{{count}} succès débloqués sur {{total}}",
+    "claimAll": "Tout réclamer : +{{amount}} {{icon}}",
+    "rewardReceived": " · récompense reçue",
+    "done": "Débloqué",
+    "inProgress": "En cours",
+    "progress": "Progression : {{progress}}",
+    "claimAria": "Réclamer {{amount}} Offlinium pour « {{title}} »",
+    "claim": "Réclamer +{{amount}} {{icon}}"
   }
 }

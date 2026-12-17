@@ -1,69 +1,21 @@
 import { useSideBar } from "../../hooks/useSideBar";
 import { useUser } from "../../stores/userStore";
 import type { AppSection } from "../../utils/sectionRoute";
+import { useTranslation } from "react-i18next";
 
 export type { AppSection };
 
-const menuItems: Array<{
-  id: AppSection;
-  label: string;
-  description: string;
-  icon: string;
-}> = [
-  {
-    id: "planet",
-    label: "Planète",
-    description: "Bâtiments et ressources",
-    icon: "🪐",
-  },
-  {
-    id: "empire",
-    label: "Empire",
-    description: "Toutes vos planètes en un coup d'œil",
-    icon: "🗺️",
-  },
-  {
-    id: "inhabitants",
-    label: "Habitants",
-    description: "Chef et célébrités",
-    icon: "👑",
-  },
-  {
-    id: "system",
-    label: "Système",
-    description: "Votre système et ses voisins",
-    icon: "☀️",
-  },
-  {
-    id: "radar",
-    label: "Communications",
-    description: "Signaux entre joueurs",
-    icon: "📡",
-  },
-  {
-    id: "achievements",
-    label: "Succès",
-    description: "Vos étapes et records",
-    icon: "🏆",
-  },
-  {
-    id: "account",
-    label: "Compte",
-    description: "Profil, statut et suivi",
-    icon: "👤​",
-  },
-  {
-    id: "help",
-    label: "Aide",
-    description: "Les règles d'Offliner",
-    icon: "?",
-  },
-  {
-    id: "support",
-    label: "Contact et soutien",
-    description: "Votre avis et vos dons",
-    icon: "❤️",
-  },
+/** The menu, in order; names and descriptions: locales/<language>/layout.json. */
+const menuItems: Array<{ id: AppSection; icon: string }> = [
+  { id: "planet", icon: "🪐" },
+  { id: "empire", icon: "🗺️" },
+  { id: "inhabitants", icon: "👑" },
+  { id: "system", icon: "☀️" },
+  { id: "radar", icon: "📡" },
+  { id: "achievements", icon: "🏆" },
+  { id: "account", icon: "👤​" },
+  { id: "help", icon: "?" },
+  { id: "support", icon: "❤️" },
 ];
 
 type SidebarProps = {
@@ -79,6 +31,7 @@ export default function Sidebar({
   onClose,
   onSelect,
 }: SidebarProps) {
+  const { t } = useTranslation(["layout", "common"]);
   // The star system opens once the spaceport is built.
   const isSystemUnlocked = useUser((state) => state.user.isSystemUnlocked);
   const isRadarBuilt = useUser((state) => state.user.isRadarBuilt);
@@ -129,19 +82,19 @@ export default function Sidebar({
           "max-md:transition-transform max-md:duration-240 max-md:ease-[ease]",
           isOpen ? "max-md:translate-x-0" : "max-md:translate-x-[-105%]",
         ].join(" ")}
-        aria-label="Navigation principale"
+        aria-label={t("mainNavigation")}
       >
         {/* Heading row */}
         <div className="flex items-start justify-between gap-3 px-2 pb-4.5">
           <h2 className="block mb-0.5 text-(--green-dark) text-[0.68rem] font-black tracking-widest uppercase m-0">
-            Navigation
+            {t("navigation")}
           </h2>
           <button
             ref={closeButtonRef}
             className="hidden max-md:block w-10 h-10 border-0 rounded-xl bg-(--gray-50) text-(--gray-700) cursor-pointer font-[inherit] text-[1.65rem] leading-none"
             type="button"
             onClick={onClose}
-            aria-label="Fermer le menu"
+            aria-label={t("closeMenu")}
           >
             ×
           </button>
@@ -151,20 +104,18 @@ export default function Sidebar({
         <nav className="grid gap-1.75">
           {menuItems.map((menuItem) => {
             // A section opens once the building it needs exists.
-            const lockedBy =
-              menuItem.id === "system" && !isSystemUnlocked
-                ? "le spatioport"
-                : menuItem.id === "radar" && !isRadarBuilt
-                  ? "le radar"
-                  : null;
-            const isLocked = lockedBy !== null;
-            const item = isLocked
-              ? {
-                  ...menuItem,
-                  icon: "🔒",
-                  description: `Construisez ${lockedBy}`,
-                }
-              : menuItem;
+            const isLocked =
+              (menuItem.id === "system" && !isSystemUnlocked) ||
+              (menuItem.id === "radar" && !isRadarBuilt);
+            const label = t(`sections.${menuItem.id}.label`);
+            const item = {
+              id: menuItem.id,
+              icon: isLocked ? "🔒" : menuItem.icon,
+              label,
+              description: isLocked
+                ? t(`sections.${menuItem.id as "system" | "radar"}.locked`)
+                : t(`sections.${menuItem.id}.description`),
+            };
             const isActive = activeSection === item.id;
             const badge =
               item.id === "inhabitants"
@@ -174,8 +125,8 @@ export default function Sidebar({
                   : 0;
             const badgeLabel =
               item.id === "achievements"
-                ? `${badge} récompense${badge > 1 ? "s" : ""} à réclamer`
-                : `${badge} à personnaliser`;
+                ? t("common:pending.rewards", { count: badge })
+                : t("common:pending.toCustomize", { count: badge });
             return (
               <button
                 className={[
@@ -192,9 +143,12 @@ export default function Sidebar({
                 aria-current={isActive ? "page" : undefined}
                 aria-label={
                   isLocked
-                    ? `${item.label} : verrouillé, construisez ${lockedBy}`
+                    ? t("common:withStatus", {
+                        label,
+                        status: t(`sections.${item.id as "system" | "radar"}.lockedStatus`),
+                      })
                     : badge > 0
-                      ? `${item.label} : ${badgeLabel}`
+                      ? t("common:withStatus", { label, status: badgeLabel })
                       : undefined
                 }
                 key={item.id}

@@ -1,9 +1,15 @@
+import account from "./account.json";
 import achievements from "./achievements.json";
 import buildings from "./buildings.json";
 import common from "./common.json";
+import empire from "./empire.json";
 import format from "./format.json";
 import inhabitants from "./inhabitants.json";
+import install from "./install.json";
+import layout from "./layout.json";
+import planet from "./planet.json";
+import radar from "./radar.json";
 import settings from "./settings.json";
 import space from "./space.json";
 
-export default { achievements, buildings, common, format, inhabitants, settings, space };
+export default { account, achievements, buildings, common, empire, format, inhabitants, install, layout, planet, radar, settings, space };

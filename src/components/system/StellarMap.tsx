@@ -5,6 +5,7 @@ import { INTERSTELLAR_BASE_LEVEL } from "../../utils/constants";
 import { STAR_SPRITE_SIZE, generateStarSprite } from "../../utils/starSprite";
 import { createRandom, hashSeed } from "../../utils/planetSprite";
 import { getLanguage } from "../../i18n/locale";
+import i18n from "i18next";
 
 const WIDTH = 360;
 const HEIGHT = 340;
@@ -54,7 +55,7 @@ function SystemStar({
   const runs = useMemo(() => generateStarSprite(system.star), [system.star]);
   const { x, y } = mapPosition(system);
   const size = system.isHome ? STAR_SIZE + 6 : STAR_SIZE;
-  const label = system.isHome ? "Votre système" : system.star.name;
+  const label = system.isHome ? i18n.t("space:stellarMap.yourSystem") : system.star.name;
 
   function handleKeyDown(event: KeyboardEvent<SVGGElement>) {
     if (event.key === "Enter" || event.key === " ") {
@@ -68,11 +69,20 @@ function SystemStar({
       role="button"
       tabIndex={0}
       aria-pressed={isSelected}
-      aria-label={`${label}${
-        system.isHome ? "" : `, ${system.distanceLy.toLocaleString(getLanguage())} années-lumière`
-      }${marker.isOpen ? "" : `, verrouillé : spatioport niveau ${marker.levelToReach}`}${
-        marker.colonies > 0 ? `, ${marker.colonies} planète${marker.colonies > 1 ? "s" : ""} à vous` : ""
-      }`}
+      aria-label={[
+        label,
+        system.isHome
+          ? null
+          : i18n.t("space:stellarMap.distance", {
+              distance: system.distanceLy.toLocaleString(getLanguage()),
+            }),
+        marker.isOpen ? null : i18n.t("space:stellarMap.locked", { level: marker.levelToReach }),
+        marker.colonies > 0
+          ? i18n.t("space:stellarMap.colonies", { count: marker.colonies })
+          : null,
+      ]
+        .filter(Boolean)
+        .join(", ")}
       className="cursor-pointer outline-none [&:focus-visible>circle]:stroke-(--accent)"
       opacity={marker.isOpen || isSelected ? 1 : 0.55}
       onClick={onSelect}
@@ -112,10 +122,10 @@ function SystemStar({
       </text>
       <text x={x} y={y + size * 0.78 + 24} textAnchor="middle" fontSize="9" fill="#94a3b8">
         {system.isHome
-          ? `${system.planets.length} planètes`
+          ? i18n.t("space:stellarMap.planets", { count: system.planets.length })
           : marker.isOpen
-            ? `${system.distanceLy.toLocaleString(getLanguage())} al${marker.colonies > 0 ? ` · ${marker.colonies} 🏳️` : ""}`
-            : `spatioport niv. ${marker.levelToReach}`}
+            ? `${i18n.t("space:units.ly", { value: system.distanceLy.toLocaleString(getLanguage()) })}${marker.colonies > 0 ? ` · ${marker.colonies} 🏳️` : ""}`
+            : i18n.t("space:stellarMap.lockedShort", { level: marker.levelToReach })}
       </text>
     </g>
   );
@@ -156,7 +166,7 @@ export default function StellarMap({
       className="block w-full rounded-2xl bg-[radial-gradient(circle_at_50%_50%,#1b2340_0%,#070b16_75%)]"
       viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
       role="group"
-      aria-label="Carte stellaire : votre système et ses voisins"
+      aria-label={i18n.t("space:stellarMap.aria")}
     >
       <g aria-hidden="true">
         {dots.map((dot, index) => (

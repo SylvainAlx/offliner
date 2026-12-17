@@ -1,4 +1,5 @@
 import Modal from "./Modal";
+import { useTranslation } from "react-i18next";
 
 interface ConfirmModalProps {
   isOpen: boolean;
@@ -14,11 +15,12 @@ export default function ConfirmModal({
   isOpen,
   title,
   message,
-  confirmLabel = "Confirmer",
-  cancelLabel = "Annuler",
+  confirmLabel,
+  cancelLabel,
   onConfirm,
   onCancel,
 }: ConfirmModalProps) {
+  const { t } = useTranslation();
   return (
     <Modal isOpen={isOpen} title={title} message={message} onClose={onCancel}>
       <div className="flex justify-end gap-2 mt-5">
@@ -28,14 +30,14 @@ export default function ConfirmModal({
           onClick={onCancel}
           autoFocus
         >
-          {cancelLabel}
+          {cancelLabel ?? t("common:cancel")}
         </button>
         <button
           type="button"
           className="min-h-10 px-3.5 py-2 border border-transparent rounded-[10px] bg-(--red-bg) text-(--red-dark) text-[0.8rem] font-bold cursor-pointer hover:bg-(--red-border) transition-colors focus-visible:outline-2 focus-visible:outline-(--accent) focus-visible:outline-offset-2"
           onClick={onConfirm}
         >
-          {confirmLabel}
+          {confirmLabel ?? t("common:confirm")}
         </button>
       </div>
     </Modal>

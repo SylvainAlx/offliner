@@ -1,14 +1,15 @@
 import { useState } from "react";
 import { useUser } from "../../stores/userStore";
 import { BUILDINGS, type BuildingType } from "../../models/buildings";
-import { formatAmount, formatResources } from "../../models/resources";
+import { formatResources } from "../../models/resources";
 import { describeBuildingEffect } from "../../utils/buildingEffects";
 import { buildingLabel } from "../../i18n/labels";
-
-const percent = (factor: number) => `${Math.round(factor * 100)} %`;
+import { Trans, useTranslation } from "react-i18next";
+import { formatPercent } from "../../utils/format";
 
 /** Takes a building back one level, refunding what that level cost. */
 export default function DemolishBuilding({ type }: { type: BuildingType }) {
+  const { t } = useTranslation(["planet", "common"]);
   const user = useUser((state) => state.user);
   const demolishBuilding = useUser((state) => state.demolishBuilding);
   const [isConfirming, setIsConfirming] = useState(false);
@@ -32,30 +33,33 @@ export default function DemolishBuilding({ type }: { type: BuildingType }) {
   const consequences: string[] = [];
   if (preview.inhabitantsLeaving > 0) {
     consequences.push(
-      `👥 ${formatAmount(preview.inhabitantsLeaving)} habitant${preview.inhabitantsLeaving > 1 ? "s" : ""} sans logement quitteront la planète.`,
+      t("demolish.inhabitantsLeaving", { count: preview.inhabitantsLeaving }),
     );
   }
   if (preview.shortage) {
     consequences.push(
-      `⚙️ Faute ${preview.shortage === "energy" ? "d'énergie" : "de personnel"}, les bâtiments tourneront à ${percent(preview.productionFactorAfter)} (contre ${percent(preview.productionFactorBefore)}).`,
+      t(preview.shortage === "energy" ? "demolish.shortageEnergy" : "demolish.shortageStaff", {
+        after: formatPercent(preview.productionFactorAfter),
+        before: formatPercent(preview.productionFactorBefore),
+      }),
     );
   }
   if (preview.startsFoodDeficit) {
-    consequences.push("🌾 La production d'aliments ne suffira plus à nourrir la population.");
+    consequences.push(t("demolish.foodDeficit"));
   }
   if (preview.storageCapacityExceeded !== null) {
     consequences.push(
-      `📦 Les stocks au-delà de ${formatResources(preview.storageCapacityExceeded)} sont gardés, mais ne grandiront plus.`,
+      t("demolish.storage", { capacity: formatResources(preview.storageCapacityExceeded) }),
     );
   }
   if (type === "radar" && preview.level === 0) {
-    consequences.push("📡 Plus d'émission ni de réception de signaux. Le journal est conservé.");
+    consequences.push(t("demolish.radar"));
   }
   if (type === "spaceport") {
     consequences.push(
       preview.level === 0
-        ? "🚀 Plus d'expéditions depuis cette planète. Celles déjà en vol arriveront."
-        : "🚀 La portée des expéditions diminue. Celles déjà en vol arriveront.",
+        ? t("demolish.spaceportGone")
+        : t("demolish.spaceportRange"),
     );
   }
 
@@ -64,7 +68,7 @@ export default function DemolishBuilding({ type }: { type: BuildingType }) {
       {!isConfirming ? (
         <div className="flex flex-wrap items-center justify-between gap-2">
           <p className="m-0 text-[0.78rem] text-(--gray-600)">
-            {done ?? `Démolir le niveau ${level} rend ${formatResources(refund)}.`}
+            {done ?? t("demolish.refund", { level, refund: formatResources(refund) })}
           </p>
           <button
             type="button"
@@ -75,11 +79,11 @@ export default function DemolishBuilding({ type }: { type: BuildingType }) {
               setIsConfirming(true);
             }}
           >
-            Démolir un niveau
+            {t("demolish.button")}
           </button>
           {blocker === "underConstruction" && (
             <p className="m-0 basis-full text-[0.74rem] text-(--gray-600)">
-              Le niveau suivant est en chantier : annulez-le d'abord pour démolir.
+              {t("demolish.underConstruction")}
             </p>
           )}
         </div>
@@ -87,15 +91,24 @@ export default function DemolishBuilding({ type }: { type: BuildingType }) {
         <div className="grid gap-2 text-[0.8rem] text-(--gray-800)">
           <p className="m-0">
             <strong>
-              {definition.icon} {buildingLabel(definition.type)} : niveau {level} → {preview.level}
+              {t("demolish.heading", {
+                icon: definition.icon,
+                building: buildingLabel(definition.type),
+                from: level,
+                to: preview.level,
+              })}
             </strong>
           </p>
           <p className="m-0">
-            Récupéré tout de suite : <strong>{formatResources(refund)}</strong>. Une case
-            se libère.
+            <Trans
+              t={t}
+              i18nKey="demolish.recovered"
+              values={{ refund: formatResources(refund) }}
+              components={{ strong: <strong /> }}
+            />
           </p>
           <p className="m-0 text-(--gray-600)">
-            Effet après démolition : {describeBuildingEffect(type, preview.level)}
+            {t("demolish.effectAfter", { effect: describeBuildingEffect(type, preview.level) })}
           </p>
           {consequences.length > 0 && (
             <ul className="m-0 grid list-none gap-1 rounded-[10px] bg-(--red-bg) p-2.5 text-[0.76rem] text-(--red-dark)">
@@ -110,7 +123,7 @@ export default function DemolishBuilding({ type }: { type: BuildingType }) {
               className="min-h-10 cursor-pointer rounded-[10px] border border-(--gray-200) bg-(--gray-50) px-3.5 text-[0.8rem] font-bold text-(--gray-700)"
               onClick={() => setIsConfirming(false)}
             >
-              Annuler
+              {t("common:cancel")}
             </button>
             <button
               type="button"
@@ -118,12 +131,12 @@ export default function DemolishBuilding({ type }: { type: BuildingType }) {
               disabled={blocker !== null}
               onClick={() => {
                 if (demolishBuilding(type)) {
-                  setDone(`Niveau ${level} démoli : ${formatResources(refund)} récupérés.`);
+                  setDone(t("demolish.done", { level, refund: formatResources(refund) }));
                 }
                 setIsConfirming(false);
               }}
             >
-              Démolir
+              {t("demolish.confirm")}
             </button>
           </div>
         </div>

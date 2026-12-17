@@ -8,5 +8,76 @@
     "colonization": "Colonisation",
     "cargo": "Cargo",
     "exploration": "Exploration"
-  }
+  },
+  "close": "Fermer",
+  "cancel": "Annuler",
+  "save": "Enregistrer",
+  "withStatus": "{{label}} : {{status}}",
+  "pending": {
+    "notables_one": "{{count}} habitant à personnaliser",
+    "notables_other": "{{count}} habitants à personnaliser",
+    "rewards_one": "{{count}} récompense à réclamer",
+    "rewards_other": "{{count}} récompenses à réclamer",
+    "toCustomize": "{{count}} à personnaliser"
+  },
+  "score": {
+    "title": "Score : 1 point pour 1000 ressources investies (l'Offlinium compte double)",
+    "aria": "Score : {{score}} points",
+    "chip": "🏆 {{score}} pts"
+  },
+  "confirm": "Confirmer",
+  "gotIt": "Compris",
+  "rename": "Renommer",
+  "renameMessage": "Donnez un nouveau nom à {{name}}.",
+  "loading": "Chargement",
+  "error": {
+    "aria": "Erreur",
+    "title": "Une erreur est survenue",
+    "dataProblem": "Vos données locales semblent invalides ou l'application a rencontré un problème.",
+    "storageProblem": "Impossible d'accéder au stockage local de l'appareil.",
+    "reload": "Recharger",
+    "exportRaw": "Exporter mes données brutes",
+    "confirmReset": "Confirmer l'effacement définitif",
+    "reset": "Effacer les données et repartir de zéro",
+    "nothingToExport": "Aucune donnée à exporter.",
+    "exported": "Données exportées.",
+    "readError": "Impossible de lire les données locales."
+  },
+  "release": {
+    "whatsNew": "Quoi de neuf ?",
+    "updated": "Offliner a été mis à jour en version {{version}}.",
+    "versionAria": "Version {{version}} : voir l'historique des versions",
+    "historyTitle": "Historique des versions",
+    "current": "Vous utilisez la version {{version}}.",
+    "launch": "Version {{version}} : lancement d'Offliner."
+  },
+  "gap": {
+    "title": "Êtes-vous resté hors ligne ?",
+    "message": "Offliner vous a vu hors ligne pour la dernière fois {{since}}, puis n'a pas pu vérifier votre connexion pendant {{duration}}.",
+    "capped": "Si vous répondez oui, {{cap}} au maximum seront comptées pour cette absence.",
+    "honest": "Répondez honnêtement : ce temps ne compte que si vous êtes resté déconnecté.",
+    "yes": "Oui, je suis resté hors ligne",
+    "no": "Non, je me suis reconnecté",
+    "today": "aujourd'hui à {{time}}",
+    "yesterday": "hier à {{time}}",
+    "onDay": "le {{day}} à {{time}}"
+  },
+  "absence": {
+    "title": "Pendant votre absence",
+    "message": "Vous étiez absent {{duration}}, depuis le {{date}}.",
+    "production": "Production",
+    "resource": "{{label}} :",
+    "population": "Population :",
+    "constructions": "Chantiers terminés",
+    "construction": "{{building}} sur {{planet}}",
+    "flights": "Vols arrivés",
+    "inhabitants": "Nouveaux habitants",
+    "settled": "{{name}} s'est installé sur {{planet}}",
+    "achievements": "Succès débloqués"
+  },
+  "files": {
+    "backup": "sauvegarde",
+    "rawData": "donnees-brutes"
+  },
+  "qrLabel": "QR code pour ouvrir {{url}}"
 }

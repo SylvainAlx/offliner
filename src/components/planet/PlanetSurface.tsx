@@ -26,18 +26,29 @@ import SurfaceWalkers from "./SurfaceWalkers";
 import DysonSphere from "../DysonSphere";
 import { buildingLabel } from "../../i18n/labels";
 import { notableTitle } from "../../i18n/notableTexts";
+import i18n from "i18next";
+import { formatList } from "../../utils/format";
+import { Trans } from "react-i18next";
 
 /** Middle of the star in the sky of the scene. */
 const SKY_STAR = { x: 118, y: 13 };
 
 function describeTile(tile: BuildingTileData): string {
   const name = buildingLabel(tile.definition.type);
-  if (tile.isUnderConstruction) return `${name}, en construction vers le niveau ${tile.nextLevel}`;
-  if (tile.blocker === "locked") {
-    return `${name}, verrouillé, nécessite ${tile.missingRequirements.map(describeRequirement).join(" et ")}`;
+  if (tile.isUnderConstruction) {
+    return i18n.t("planet:surface.underConstruction", { building: name, level: tile.nextLevel });
   }
-  const state = tile.level > 0 ? `niveau ${tile.level}` : "pas encore construit";
-  return `${name}, ${state}${tile.blocker === null ? ", amélioration possible" : ""}`;
+  if (tile.blocker === "locked") {
+    return i18n.t("planet:surface.locked", {
+      building: name,
+      requirements: formatList(tile.missingRequirements.map(describeRequirement)),
+    });
+  }
+  const state =
+    tile.level > 0
+      ? i18n.t("planet:surface.level", { building: name, level: tile.level })
+      : i18n.t("planet:surface.notBuilt", { building: name });
+  return tile.blocker === null ? i18n.t("planet:surface.upgradable", { state }) : state;
 }
 
 function SurfaceBuilding({
@@ -210,7 +221,7 @@ export default function PlanetSurface() {
           preserveAspectRatio="xMidYMax meet"
           shapeRendering="crispEdges"
           role="group"
-          aria-label={`Surface de ${name} : touchez un bâtiment pour le gérer`}
+          aria-label={i18n.t("planet:surface.aria", { planet: name })}
         >
           <defs>
             <filter id="surface-unbuilt">
@@ -268,7 +279,7 @@ export default function PlanetSurface() {
               type="button"
               className="pointer-events-auto max-w-full cursor-pointer rounded-full border border-white/20 bg-black/70 px-3 py-1 text-[0.75rem] wrap-anywhere text-[#ffffff]"
               onClick={() => setSelectedId(null)}
-              title="Fermer"
+              title={i18n.t("common:close")}
             >
               <strong>{selected.name}</strong> · {notableTitle(selected.title)}
             </button>
@@ -276,10 +287,18 @@ export default function PlanetSurface() {
         </div>
       </div>
       <p className="m-0 text-center text-[0.72rem] text-(--gray-500)">
-        Touchez un bâtiment pour le construire ou l&apos;améliorer, un habitant célèbre pour savoir qui c&apos;est.{" "}
-        <span aria-hidden="true">⬆</span> = amélioration possible ·{" "}
-        <span aria-hidden="true">🔒</span>
-        <span className="sr-only">cadenas</span> = prérequis manquants.
+        <Trans
+          i18nKey="planet:surface.legend"
+          components={{
+            up: <span aria-hidden="true">⬆</span>,
+            lock: (
+              <>
+                <span aria-hidden="true">🔒</span>
+                <span className="sr-only">{i18n.t("planet:surface.lock")}</span>
+              </>
+            ),
+          }}
+        />
       </p>
       <BuildingDetailModal
         type={detail}

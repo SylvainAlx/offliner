@@ -248,5 +248,18 @@
       "title": "Centenarian",
       "description": "Go offline on 100 different days."
     }
+  },
+  "ui": {
+    "title": "Achievements",
+    "subtitle": "Each milestone reached is a new reason to stay disconnected.",
+    "unlocked_one": "{{count}} achievement unlocked out of {{total}}",
+    "unlocked_other": "{{count}} achievements unlocked out of {{total}}",
+    "claimAll": "Claim all: +{{amount}} {{icon}}",
+    "rewardReceived": " · reward received",
+    "done": "Unlocked",
+    "inProgress": "In progress",
+    "progress": "Progress: {{progress}}",
+    "claimAria": "Claim {{amount}} Offlinium for “{{title}}”",
+    "claim": "Claim +{{amount}} {{icon}}"
   }
 }

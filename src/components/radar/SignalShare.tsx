@@ -1,6 +1,7 @@
 import { useState } from "react";
 import QrCode from "../install/QrCode";
 import { renderQrCodePng } from "../../utils/qrImage";
+import i18n from "i18next";
 
 const actionClass =
   "min-h-10 cursor-pointer rounded-[10px] border border-(--gray-200) bg-(--surface) px-3 text-[0.78rem] font-bold text-(--gray-700) hover:bg-(--gray-100) focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-(--accent)";
@@ -27,9 +28,9 @@ export default function SignalShare({ code, planetName }: { code: string; planet
   async function copy() {
     try {
       await navigator.clipboard.writeText(code);
-      setStatus("Code copié : collez-le où vous voulez.");
+      setStatus(i18n.t("radar:share.copied"));
     } catch {
-      setStatus("Copie impossible ici : sélectionnez le code et copiez-le à la main.");
+      setStatus(i18n.t("radar:share.copyFailed"));
     }
   }
 
@@ -41,7 +42,7 @@ export default function SignalShare({ code, planetName }: { code: string; planet
     link.download = fileName(planetName);
     link.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
-    setStatus("QR code téléchargé.");
+    setStatus(i18n.t("radar:share.downloaded"));
   }
 
   async function share() {
@@ -49,27 +50,28 @@ export default function SignalShare({ code, planetName }: { code: string; planet
       const file = new File([await renderQrCodePng(code)], fileName(planetName), {
         type: "image/png",
       });
-      const text = `Signal radar d'Offliner depuis ${planetName} :\n${code}`;
+      const text = i18n.t("radar:share.text", { planet: planetName, code });
+      const title = i18n.t("radar:share.title");
       if (navigator.canShare?.({ files: [file] })) {
-        await navigator.share({ title: "Signal Offliner", text, files: [file] });
+        await navigator.share({ title, text, files: [file] });
       } else {
-        await navigator.share({ title: "Signal Offliner", text });
+        await navigator.share({ title, text });
       }
       setStatus(null);
     } catch (error) {
       // Closing the share sheet is not an error.
       if (error instanceof DOMException && error.name === "AbortError") return;
-      setStatus("Partage impossible : copiez le code ou téléchargez le QR code.");
+      setStatus(i18n.t("radar:share.shareFailed"));
     }
   }
 
   return (
     <div className="flex w-full flex-col gap-3">
       <div className="mx-auto rounded-2xl bg-white p-2 shadow-(--shadow-sm)">
-        <QrCode value={code} size={220} label={`QR code du signal de ${planetName}`} />
+        <QrCode value={code} size={220} label={i18n.t("radar:share.qrLabel", { planet: planetName })} />
       </div>
       <label className="flex flex-col gap-1 text-[0.72rem] font-bold text-(--gray-700)">
-        Code du signal
+        {i18n.t("radar:share.code")}
         <textarea
           className="min-h-20 w-full resize-y rounded-[10px] border border-(--gray-200) bg-(--gray-50) p-2.5 font-(--mono) text-[0.7rem] break-all text-(--gray-900)"
           value={code}
@@ -79,14 +81,14 @@ export default function SignalShare({ code, planetName }: { code: string; planet
       </label>
       <div className="flex flex-wrap justify-center gap-2">
         <button type="button" className={actionClass} onClick={copy}>
-          📋 Copier le code
+          {i18n.t("radar:share.copy")}
         </button>
         <button type="button" className={actionClass} onClick={download}>
-          ⬇️ Télécharger le QR code
+          {i18n.t("radar:share.download")}
         </button>
         {canShare && (
           <button type="button" className={actionClass} onClick={share}>
-            📤 Partager
+            {i18n.t("radar:share.share")}
           </button>
         )}
       </div>

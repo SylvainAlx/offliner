@@ -18,6 +18,7 @@ import {
   achievementTierLabel,
   achievementTitle,
 } from "../i18n/labels";
+import i18n from "i18next";
 
 const CATEGORY_CLASSES: Record<AchievementCategory, string> = {
   offline: "bg-blue-50 text-blue-700",
@@ -58,18 +59,20 @@ export default function Achievements() {
 
   return (
     <Card
-      ariaLabel="Succès"
-      title="Succès"
-      subtitle="Chaque étape franchie donne une nouvelle raison de rester déconnecté."
+      ariaLabel={i18n.t("achievements:ui.title")}
+      title={i18n.t("achievements:ui.title")}
+      subtitle={i18n.t("achievements:ui.subtitle")}
     >
       <div className="flex w-full flex-wrap items-center justify-between gap-3 border-b border-(--gray-100) pb-3">
         <p className="m-0 text-[0.82rem] font-medium text-(--gray-600)">
-          {unlockedCount} succès débloqué{unlockedCount > 1 ? "s" : ""} sur{" "}
-          {achievements.length}
+          {i18n.t("achievements:ui.unlocked", { count: unlockedCount, total: achievements.length })}
         </p>
         {claimable.length > 1 && (
           <Button onClick={claimAllAchievements}>
-            Tout réclamer : +{formatAmount(claimableOfflinium)} {RESOURCE_ICONS.offlinium}
+            {i18n.t("achievements:ui.claimAll", {
+              amount: formatAmount(claimableOfflinium),
+              icon: RESOURCE_ICONS.offlinium,
+            })}
           </Button>
         )}
       </div>
@@ -145,17 +148,21 @@ export default function Achievements() {
                         {achievementTierLabel(achievement.tier)} · {formatAmount(achievement.reward)}{" "}
                         <span aria-hidden="true">{RESOURCE_ICONS.offlinium}</span>
                         <span className="sr-only">Offlinium</span>
-                        {achievement.claimed && " · récompense reçue"}
+                        {achievement.claimed && i18n.t("achievements:ui.rewardReceived")}
                       </p>
                       <div className="mt-2 flex items-center justify-between gap-2 text-[0.68rem] font-semibold text-(--gray-600)">
-                        <span>{achievement.unlocked ? "Débloqué" : "En cours"}</span>
+                        <span>
+                          {achievement.unlocked
+                            ? i18n.t("achievements:ui.done")
+                            : i18n.t("achievements:ui.inProgress")}
+                        </span>
                         <span className="font-(--mono)">{progressLabel}</span>
                       </div>
                       {!achievement.unlocked && (
                         <div
                           className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-(--gray-200)"
                           role="progressbar"
-                          aria-label={`Progression : ${progressLabel}`}
+                          aria-label={i18n.t("achievements:ui.progress", { progress: progressLabel })}
                           aria-valuemax={achievement.target}
                           aria-valuemin={0}
                           aria-valuenow={achievement.progress}
@@ -172,9 +179,15 @@ export default function Achievements() {
                         <Button
                           className="mt-2 w-full"
                           onClick={() => claimAchievement(achievement.id)}
-                          ariaLabel={`Réclamer ${formatAmount(achievement.reward)} Offlinium pour « ${achievementTitle(achievement.id)} »`}
+                          ariaLabel={i18n.t("achievements:ui.claimAria", {
+                            amount: formatAmount(achievement.reward),
+                            title: achievementTitle(achievement.id),
+                          })}
                         >
-                          Réclamer +{formatAmount(achievement.reward)} {RESOURCE_ICONS.offlinium}
+                          {i18n.t("achievements:ui.claim", {
+                            amount: formatAmount(achievement.reward),
+                            icon: RESOURCE_ICONS.offlinium,
+                          })}
                         </Button>
                       )}
                     </div>

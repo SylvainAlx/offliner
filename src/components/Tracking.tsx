@@ -4,8 +4,10 @@ import MonthItem from "./MonthItem";
 import Card from "./ui/Card";
 import { useTracking } from "../hooks/useTracking";
 import { groupDaysByMonth } from "../utils/tracking";
+import { useTranslation } from "react-i18next";
 
 export default function Tracking() {
+  const { t } = useTranslation("account");
   const { completedDays, openPeriod, now } = useTracking();
   const [expandedMonths, setExpandedMonths] = useState<Record<string, boolean>>({});
 
@@ -38,15 +40,14 @@ export default function Tracking() {
 
   return (
     <Card
-      ariaLabel="Historique des périodes hors ligne"
-      title="Historique"
-      subtitle="Suivez vos périodes hors ligne et l'Offlinium qu'elles rapportent."
+      ariaLabel={t("tracking.aria")}
+      title={t("tracking.title")}
+      subtitle={t("tracking.subtitle")}
     >
       <div className="mb-1 flex w-full items-center justify-between gap-3 border-b border-(--gray-100) pb-3">
         <p className="text-[0.82rem] font-medium text-(--gray-600)">
-          {completedDays.length} journée{completedDays.length > 1 ? "s" : ""}{" "}
-          enregistrée{completedDays.length > 1 ? "s" : ""}
-          {monthGroups.length > 0 && ` · ${monthGroups.length} mois`}
+          {t("tracking.days", { count: completedDays.length })}
+          {monthGroups.length > 0 && t("tracking.months", { count: monthGroups.length })}
         </p>
         {monthGroups.length > 1 && (
           <button
@@ -54,7 +55,7 @@ export default function Tracking() {
             onClick={toggleAll}
             className="cursor-pointer text-[0.78rem] font-medium text-(--green-dark) transition-colors hover:underline"
           >
-            {allExpanded ? "Tout replier" : "Tout déplier"}
+            {allExpanded ? t("tracking.collapseAll") : t("tracking.expandAll")}
           </button>
         )}
       </div>
@@ -80,10 +81,10 @@ export default function Tracking() {
         !openPeriod && (
           <div className="w-full p-[24px_12px] text-center text-(--gray-600)">
             <p className="mb-1.5 text-[0.9rem]">
-              Aucune période hors ligne enregistrée.
+              {t("tracking.empty")}
             </p>
             <p className="text-[0.82rem] text-(--gray-600) opacity-80">
-              Déconnectez-vous pour commencer le suivi.
+              {t("tracking.emptyHint")}
             </p>
           </div>
         )

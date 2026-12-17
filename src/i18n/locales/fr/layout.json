@@ -1,0 +1,61 @@
+{
+  "openMenu": "Ouvrir le menu",
+  "closeMenu": "Fermer le menu",
+  "mainNavigation": "Navigation principale",
+  "navigation": "Navigation",
+  "countdown": {
+    "label": "Enregistrement de la période dans",
+    "seconds": "{{seconds}} s",
+    "hint": "Restez hors ligne pour la confirmer."
+  },
+  "sections": {
+    "planet": {
+      "label": "Planète",
+      "description": "Bâtiments et ressources"
+    },
+    "empire": {
+      "label": "Empire",
+      "description": "Toutes vos planètes en un coup d'œil"
+    },
+    "inhabitants": {
+      "label": "Habitants",
+      "description": "Chef et célébrités"
+    },
+    "system": {
+      "label": "Système",
+      "description": "Votre système et ses voisins",
+      "locked": "Construisez le spatioport",
+      "lockedStatus": "verrouillé, construisez le spatioport"
+    },
+    "radar": {
+      "label": "Communications",
+      "description": "Signaux entre joueurs",
+      "locked": "Construisez le radar",
+      "lockedStatus": "verrouillé, construisez le radar"
+    },
+    "achievements": {
+      "label": "Succès",
+      "description": "Vos étapes et records"
+    },
+    "account": {
+      "label": "Compte",
+      "description": "Profil, statut et suivi"
+    },
+    "help": {
+      "label": "Aide",
+      "description": "Les règles d'Offliner"
+    },
+    "support": {
+      "label": "Contact et soutien",
+      "description": "Votre avis et vos dons"
+    }
+  },
+  "colonySelector": {
+    "label": "Planète affichée",
+    "idle": "💤 chantier libre"
+  },
+  "radarLocked": {
+    "subtitle": "Construisez le radar pour échanger des signaux avec d'autres joueurs.",
+    "purpose": "Le radar émet des signaux vers l'espace et capte ceux des planètes d'autres joueurs, sans serveur."
+  }
+}

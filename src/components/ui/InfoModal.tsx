@@ -1,4 +1,5 @@
 import Modal from "./Modal";
+import { useTranslation } from "react-i18next";
 
 interface InfoModalProps {
   isOpen: boolean;
@@ -12,9 +13,10 @@ export default function InfoModal({
   isOpen,
   title,
   message,
-  closeLabel = "Fermer",
+  closeLabel,
   onClose,
 }: InfoModalProps) {
+  const { t } = useTranslation();
   return (
     <Modal isOpen={isOpen} title={title} message={message} onClose={onClose}>
       <div className="flex justify-end gap-2 mt-5">
@@ -24,7 +26,7 @@ export default function InfoModal({
           onClick={onClose}
           autoFocus
         >
-          {closeLabel}
+          {closeLabel ?? t("common:close")}
         </button>
       </div>
     </Modal>

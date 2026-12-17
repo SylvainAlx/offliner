@@ -1,0 +1,60 @@
+{
+  "title": "Communications",
+  "subtitle": "Exchange signals with other players' planets, without a server.",
+  "tabs": {
+    "emit": "📡 Send",
+    "receive": "📥 Receive",
+    "journal": "📒 Log"
+  },
+  "emit": {
+    "sent": "📡 Signal sent! Pass on this code or this QR code however you like.",
+    "another": "Send another signal",
+    "planet": "Sending planet",
+    "option": "{{planet}} (radar lvl {{level}})",
+    "leaderOnly": "Only a planet's leader signs its signals.",
+    "message": "Message",
+    "placeholder": "What do you want to tell the other planets?",
+    "notice": "The signal is encoded, not encrypted: anyone who receives the code can read the message. Each radar level allows {{count}} more characters.",
+    "button": "📡 Send the signal"
+  },
+  "receive": {
+    "received": "Signal picked up! It is stored in the log.",
+    "duplicate": "This signal was already picked up: it is in your log.",
+    "own": "This is your own signal: it was decoded, but is not added to the log.",
+    "noRadar": "A radar is needed to pick up signals.",
+    "noQr": "No readable QR code in this image. Frame it fully, sharp and well lit, then try again.",
+    "unreadable": "Could not read this image. Try another photo.",
+    "code": "Code received",
+    "decode": "Decode the signal",
+    "or": "or",
+    "scanning": "Reading the QR code…",
+    "scan": "📷 Take a photo or choose a QR code"
+  },
+  "journal": {
+    "received": "Signals picked up",
+    "noneReceived": "No signal yet. Ask another player for their code or QR code, then pick it up in the Receive tab.",
+    "deleteAria": "Delete the signal from {{author}}",
+    "delete": "🗑️ Delete",
+    "sent": "Signals sent",
+    "noneSent": "You have not sent any signal yet.",
+    "showCode": "Show the code and the QR code"
+  },
+  "share": {
+    "copied": "Code copied: paste it wherever you like.",
+    "copyFailed": "Copying is not possible here: select the code and copy it by hand.",
+    "downloaded": "QR code downloaded.",
+    "text": "Offliner radar signal from {{planet}}:\n{{code}}",
+    "title": "Offliner signal",
+    "shareFailed": "Sharing is not possible: copy the code or download the QR code.",
+    "qrLabel": "QR code of the signal from {{planet}}",
+    "code": "Signal code",
+    "copy": "📋 Copy the code",
+    "download": "⬇️ Download the QR code",
+    "share": "📤 Share"
+  },
+  "card": {
+    "score": "Sender's score when the signal was sent",
+    "sentOn": "Sent on {{date}}",
+    "points": "{{score}} pts"
+  }
+}

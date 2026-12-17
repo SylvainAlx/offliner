@@ -221,6 +221,16 @@ les signaux radar. `src/i18n/notableTexts.ts` les reconnaît mot pour mot et
 les affiche dans la langue du joueur ; un texte écrit par le joueur reste tel
 quel.
 
+Dans un composant, `useTranslation("domaine")` donne `t()` ; un composant qui
+puise aussi dans un autre domaine le déclare (`useTranslation(["planet",
+"common"])`) et préfixe ses clés (`t("common:close")`). Une phrase qui contient
+du balisage (`<strong>`, une icône) passe par `<Trans>`, sans jamais découper la
+phrase en morceaux. Le code hors React (formateurs, messages construits dans
+les hooks) appelle `i18n.t("domaine:clé")`. Pourcentages et énumérations
+passent par `formatPercent` et `formatList` (`src/utils/format.ts`), qui
+suivent les règles de la langue (« 85 % » contre « 85% », « et » contre
+« and »).
+
 Au premier lancement, la langue suit celle de l’appareil (`fr-CA` donne le
 français) ; une langue que le jeu ne parle pas donne l’anglais. Changer de
 langue redessine toute l’application, pour que les dates et les nombres
@@ -243,6 +253,9 @@ pluriel demandera d’assouplir ce contrôle.
 
 Le build refuse une clé manquante, et `tests/i18n/` une clé en trop, un texte
 vide ou une variable perdue.
+
+Restent pour l’instant en français seulement : l’aide, les mentions légales,
+la page d’accueil et les notes de version.
 
 ## Tests
 

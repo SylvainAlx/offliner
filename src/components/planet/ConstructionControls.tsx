@@ -4,6 +4,7 @@ import { BUILDINGS } from "../../models/buildings";
 import { RESOURCE_ICONS, formatResources } from "../../models/resources";
 import { formatCountdown } from "../../utils/format";
 import { buildingLabel } from "../../i18n/labels";
+import { useTranslation } from "react-i18next";
 
 const QUARTER_HOUR_MS = 15 * 60 * 1000;
 
@@ -16,6 +17,7 @@ const buttonClass =
  * building's sheet.
  */
 export default function ConstructionControls() {
+  const { t } = useTranslation(["planet", "common"]);
   const user = useUser((state) => state.user);
   const cancelConstruction = useUser((state) => state.cancelConstruction);
   const speedUpConstruction = useUser((state) => state.speedUpConstruction);
@@ -36,7 +38,11 @@ export default function ConstructionControls() {
     <div className="flex flex-col gap-2.5 rounded-xl border border-(--accent-border) bg-white/70 p-3">
       <div className="flex items-center justify-between gap-2">
         <strong className="text-[0.85rem]">
-          {definition.icon} {buildingLabel(definition.type)} · niveau {construction.targetLevel}
+          {t("construction.heading", {
+            icon: definition.icon,
+            building: buildingLabel(definition.type),
+            level: construction.targetLevel,
+          })}
         </strong>
         <span className="font-(--mono) text-[0.85rem] text-(--accent)">
           {formatCountdown(remaining)}
@@ -48,7 +54,7 @@ export default function ConstructionControls() {
         aria-valuemin={0}
         aria-valuemax={100}
         aria-valuenow={Math.round(progress)}
-        aria-label="Avancement de la construction"
+        aria-label={t("construction.progress")}
       >
         <span
           className="block h-full rounded-[inherit] bg-(--accent) transition-[width] duration-300 ease-out"
@@ -63,7 +69,7 @@ export default function ConstructionControls() {
             disabled={offlinium < quarterCost}
             onClick={() => speedUpConstruction(QUARTER_HOUR_MS)}
           >
-            −15 min · {quarterCost} {RESOURCE_ICONS.offlinium}
+            {t("construction.quarter", { cost: quarterCost, icon: RESOURCE_ICONS.offlinium })}
           </button>
         )}
         <button
@@ -72,15 +78,15 @@ export default function ConstructionControls() {
           disabled={offlinium < finishCost}
           onClick={() => speedUpConstruction(remaining)}
         >
-          Terminer · {finishCost} {RESOURCE_ICONS.offlinium}
+          {t("construction.finish", { cost: finishCost, icon: RESOURCE_ICONS.offlinium })}
         </button>
         <button
           type="button"
           className={`${buttonClass} ml-auto border-(--gray-200) bg-white text-(--gray-700)`}
           onClick={cancelConstruction}
-          title={`Rembourse ${formatResources(construction.cost)}`}
+          title={t("construction.refunds", { cost: formatResources(construction.cost) })}
         >
-          Annuler
+          {t("common:cancel")}
         </button>
       </div>
     </div>

@@ -80,6 +80,19 @@ export function formatChance(percent: number): string {
   }).format(percent / 100);
 }
 
+/** A share as a whole percentage: 0.85 gives "85 %" or "85%". */
+export function formatPercent(share: number): string {
+  return new Intl.NumberFormat(getLanguage(), {
+    style: "percent",
+    maximumFractionDigits: 0,
+  }).format(share);
+}
+
+/** "métal et alimentation", "metal and food". */
+export function formatList(items: string[]): string {
+  return new Intl.ListFormat(getLanguage(), { type: "conjunction" }).format(items);
+}
+
 export const formatCountdown =(milliseconds: number): string => {
   const totalSeconds = Math.max(0, Math.ceil(milliseconds / 1000));
   const hours = Math.floor(totalSeconds / 3600);

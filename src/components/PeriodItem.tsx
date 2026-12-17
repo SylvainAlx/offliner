@@ -1,6 +1,7 @@
 import type { Period } from "../models/period";
 import { OFFLINIUM_DELIVERY_INTERVAL } from "../utils/constants";
 import { formatDateTime, formatDuration } from "../utils/format";
+import { useTranslation } from "react-i18next";
 
 interface PeriodItemProps {
   isOpen: boolean;
@@ -9,6 +10,7 @@ interface PeriodItemProps {
 }
 
 export default function PeriodItem({ isOpen, now, period }: PeriodItemProps) {
+  const { t } = useTranslation("account");
   return (
     <div
       className={`flex w-full gap-3 ${
@@ -33,7 +35,7 @@ export default function PeriodItem({ isOpen, now, period }: PeriodItemProps) {
                 : "font-medium text-(--gray-600)"
             }`}
           >
-            {isOpen ? "En cours…" : "Terminé"}
+            {isOpen ? t("tracking.ongoing") : t("tracking.ended")}
           </span>
           <div className="flex items-center gap-2">
             <span className="text-[0.9rem] font-bold tabular-nums text-(--gray-900)">
@@ -63,7 +65,7 @@ export default function PeriodItem({ isOpen, now, period }: PeriodItemProps) {
         </div>
         <div className="text-[0.78rem] leading-[1.4] text-(--gray-600)">
           {isOpen
-            ? "Débuté le " + formatDateTime(period.start)
+            ? t("tracking.startedAt", { date: formatDateTime(period.start) })
             : period.end != null
               ? formatDateTime(period.start) +
                 " → " +

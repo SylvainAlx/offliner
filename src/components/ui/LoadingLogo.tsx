@@ -1,3 +1,4 @@
+import i18n from "i18next";
 /**
  * The Offliner logo whose bars light up one after the other, from the green
  * dot upwards, like a signal being picked up. Same markup as the loading block
@@ -22,7 +23,7 @@ export default function LoadingLogo({
       height={size}
       {...(decorative
         ? { "aria-hidden": true }
-        : { role: "status", "aria-label": "Chargement" })}
+        : { role: "status", "aria-label": i18n.t("common:loading") })}
     >
       <rect width="100" height="100" rx="22" fill="#1A1033" />
       <g

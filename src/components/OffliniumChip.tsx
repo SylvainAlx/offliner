@@ -5,6 +5,7 @@ import { formatAmount } from "../models/resources";
 import { NIGHT_CREDIT_CAP_MS, OFFLINIUM_PER_HOUR } from "../utils/constants";
 import Chip, { type ChipTone } from "./ui/Chip";
 import { resourceLabel } from "../i18n/labels";
+import i18n from "i18next";
 
 /**
  * How the Offlinium counter looks:
@@ -91,10 +92,10 @@ export default function OffliniumChip() {
   const perHour = formatAmount(OFFLINIUM_PER_HOUR * multiplier);
   const label = resourceLabel("offlinium");
   const title = {
-    online: `${label} : produit uniquement hors ligne`,
-    pending: `${label} : hors ligne, la production va démarrer`,
-    producing: `${label} : production en cours, +${perHour} par heure`,
-    night: `${label} : le temps de cette nuit est compté, la production reprendra au matin`,
+    online: i18n.t("planet:offlinium.online", { label }),
+    pending: i18n.t("planet:offlinium.pending", { label }),
+    producing: i18n.t("planet:offlinium.producing", { label, perHour }),
+    night: i18n.t("planet:offlinium.night", { label }),
   }[state];
 
   return (
@@ -102,11 +103,10 @@ export default function OffliniumChip() {
       tone={STATE_TONE[state]}
       className={state === "producing" ? "offlinium-producing" : ""}
       title={title}
-      aria-label={`${formatAmount(offlinium)} ${label}${
-        state === "producing"
-          ? `, production en cours : +${perHour} par heure`
-          : ""
-      }`}
+      aria-label={i18n.t(
+        state === "producing" ? "planet:offlinium.ariaProducing" : "planet:offlinium.aria",
+        { amount: formatAmount(offlinium), label, perHour },
+      )}
     >
       <OffliniumIcon state={state} />
       {formatAmount(offlinium)}

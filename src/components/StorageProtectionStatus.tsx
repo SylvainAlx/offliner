@@ -4,9 +4,11 @@ import { useInstall } from "../stores/installStore";
 import { useUser } from "../stores/userStore";
 import { isBackupReminderDue } from "../models/backup";
 import { formatDaysAgo } from "../utils/format";
+import { Trans, useTranslation } from "react-i18next";
 
 /** Whether the browser keeps the save, and how old the last backup is. */
 export default function StorageProtectionStatus() {
+  const { t } = useTranslation("account");
   const protection = useBackup((state) => state.protection);
   const lastBackupAt = useBackup((state) => state.lastBackupAt);
   const refreshProtection = useBackup((state) => state.refreshProtection);
@@ -30,20 +32,17 @@ export default function StorageProtectionStatus() {
     <div className="grid gap-2">
       {protection === "protected" && (
         <p className="m-0 rounded-[12px] border border-green-200 bg-(--green-bg) px-3.5 py-2.5 text-[0.8rem] leading-normal text-(--green-dark)">
-          <strong>🛡️ Données protégées.</strong> Le navigateur ne les effacera
-          pas pour libérer de la place. Seul un effacement manuel peut encore
-          les supprimer.
+          <Trans t={t} i18nKey="protection.protected" components={{ strong: <strong /> }} />
         </p>
       )}
       {protection === "unprotected" && (
         <div className="grid gap-2 rounded-[12px] border border-amber-200 bg-amber-50 px-3.5 py-2.5 text-[0.8rem] leading-normal text-amber-900">
           <p className="m-0">
-            <strong>⚠️ Protection non garantie.</strong> Le navigateur peut
-            effacer vos données s'il manque de place
-            {isStandalone ? "" : ", ou sur iPhone après 7 jours sans jouer"}.{" "}
-            {isStandalone
-              ? "Exportez régulièrement une sauvegarde."
-              : "Installez l'app et exportez régulièrement une sauvegarde."}
+            <Trans
+              t={t}
+              i18nKey={isStandalone ? "protection.unprotectedInstalled" : "protection.unprotectedBrowser"}
+              components={{ strong: <strong /> }}
+            />
           </p>
           <button
             type="button"
@@ -56,20 +55,18 @@ export default function StorageProtectionStatus() {
               setIsRequesting(false);
             }}
           >
-            Demander la protection au navigateur
+            {t("protection.request")}
           </button>
           {wasRefused && (
             <p className="m-0" role="status">
-              Le navigateur a refusé pour l'instant : il en décide selon votre
-              usage (app installée, visites régulières). Réessayez plus tard.
+              {t("protection.refused")}
             </p>
           )}
         </div>
       )}
       {protection === "unsupported" && (
         <p className="m-0 rounded-[12px] border border-amber-200 bg-amber-50 px-3.5 py-2.5 text-[0.8rem] leading-normal text-amber-900">
-          <strong>⚠️ Protection indisponible.</strong> Ce navigateur ne permet
-          pas de protéger vos données : exportez régulièrement une sauvegarde.
+          <Trans t={t} i18nKey="protection.unsupported" components={{ strong: <strong /> }} />
         </p>
       )}
 
@@ -78,11 +75,10 @@ export default function StorageProtectionStatus() {
           isBackupDue ? "font-bold text-(--red-dark)" : "text-(--gray-600)"
         }`}
       >
-        💾 Dernière sauvegarde :{" "}
-        {lastBackupAt === null
-          ? "jamais sur cet appareil"
-          : formatDaysAgo(lastBackupAt, now)}
-        {isBackupDue && " — pensez à en faire une."}
+        {t("protection.lastBackup", {
+          when: lastBackupAt === null ? t("protection.never") : formatDaysAgo(lastBackupAt, now),
+        })}
+        {isBackupDue && t("protection.due")}
       </p>
     </div>
   );

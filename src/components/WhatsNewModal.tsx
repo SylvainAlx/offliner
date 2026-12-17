@@ -3,9 +3,11 @@ import ReleaseNoteList from "./release/ReleaseNoteList";
 import { useRelease } from "../stores/releaseStore";
 import { useUser } from "../stores/userStore";
 import { OFFLINER_VERSION } from "../utils/constants";
+import { useTranslation } from "react-i18next";
 
 /** Tells the player, once, what the last minor or major versions brought. */
 export default function WhatsNewModal() {
+  const { t } = useTranslation();
   const notes = useRelease((state) => state.unseenNotes);
   const markSeen = useRelease((state) => state.markSeen);
   // The question about unobserved time, then the report of the absence, come
@@ -18,8 +20,8 @@ export default function WhatsNewModal() {
   return (
     <Modal
       isOpen={notes.length > 0 && !hasUnconfirmedGaps && !hasAbsenceReport}
-      title="Quoi de neuf ?"
-      message={`Offliner a été mis à jour en version ${OFFLINER_VERSION}.`}
+      title={t("common:release.whatsNew")}
+      message={t("common:release.updated", { version: OFFLINER_VERSION })}
       onClose={markSeen}
     >
       <ReleaseNoteList notes={notes} />
@@ -30,7 +32,7 @@ export default function WhatsNewModal() {
           onClick={markSeen}
           autoFocus
         >
-          Compris
+          {t("common:gotIt")}
         </button>
       </div>
     </Modal>

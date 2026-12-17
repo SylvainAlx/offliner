@@ -15,6 +15,7 @@ import {
 import { formatResources } from "../models/resources";
 import { formatCountdown } from "../utils/format";
 import { buildingLabel } from "../i18n/labels";
+import { useTranslation } from "react-i18next";
 
 /** Shown in place of a section until the building that opens it exists. */
 export default function BuildingLocked({
@@ -31,6 +32,7 @@ export default function BuildingLocked({
   purpose: string;
   onGoToPlanet: () => void;
 }) {
+  const { t } = useTranslation("planet");
   const planet = useActiveColony().planet;
   const construction = planet.construction;
   const now = useUser((state) => state.user.realTimeSettledAt);
@@ -43,25 +45,28 @@ export default function BuildingLocked({
   const isLocked = !isBuilding && isBuildingLocked(type, planet.levels);
 
   return (
-    <Card ariaLabel={`${title} verrouillé`} title={title} subtitle={subtitle}>
+    <Card ariaLabel={t("locked.aria", { title })} title={title} subtitle={subtitle}>
       <div className="mx-auto w-full max-w-72">
         <BuildingSprite type={type} level={1} kind={kind} isPreview={!isBuilding} />
       </div>
       <p className="m-0 text-center text-[0.85rem] leading-normal text-(--gray-600)">
         {isBuilding
-          ? `${label} en construction : prêt dans ${formatCountdown(construction.endsAt - now)}.`
-          : `${purpose} Il coûte ${formatResources(getBuildingCost(type, 1))} au niveau 1.`}
+          ? t("locked.building", {
+              building: label,
+              remaining: formatCountdown(construction.endsAt - now),
+            })
+          : t("locked.cost", { purpose, cost: formatResources(getBuildingCost(type, 1)) })}
       </p>
       {isLocked && (
         <div className="mx-auto flex flex-col items-center gap-1.5">
           <p className="m-0 text-center text-[0.8rem] font-bold text-(--gray-700)">
-            Prérequis sur {planet.name} :
+            {t("locked.requirementsOn", { planet: planet.name })}
           </p>
           <RequirementList requirements={getRequirements(type, planet.levels)} />
         </div>
       )}
       <div className="flex justify-center">
-        <Button onClick={onGoToPlanet}>{BUILDINGS[type].icon} Aller aux bâtiments</Button>
+        <Button onClick={onGoToPlanet}>{t("locked.goToBuildings", { icon: BUILDINGS[type].icon })}</Button>
       </div>
     </Card>
   );

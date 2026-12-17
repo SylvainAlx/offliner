@@ -3,6 +3,7 @@ import { useInstall } from "../stores/installStore";
 import { useUser } from "../stores/userStore";
 import { userRepository } from "../services/userRepository";
 import { downloadJson, getBackupFileName } from "../utils/download";
+import i18n from "i18next";
 
 export type InstallFeedback = { kind: "success" | "error"; message: string };
 
@@ -31,7 +32,7 @@ export function useInstallGuide() {
     if (outcome === "dismissed") {
       setFeedback({
         kind: "error",
-        message: "Installation annulée. Vous pouvez réessayer à tout moment.",
+        message: i18n.t("install:feedback.dismissed"),
       });
     }
   }
@@ -39,9 +40,9 @@ export function useInstallGuide() {
   async function copyLink() {
     try {
       await navigator.clipboard.writeText(appUrl);
-      setFeedback({ kind: "success", message: "Lien copié." });
+      setFeedback({ kind: "success", message: i18n.t("install:feedback.copied") });
     } catch {
-      setFeedback({ kind: "error", message: `Copiez ce lien : ${appUrl}` });
+      setFeedback({ kind: "error", message: i18n.t("install:feedback.copyThis", { url: appUrl }) });
     }
   }
 
@@ -51,14 +52,13 @@ export function useInstallGuide() {
     await useUser.getState().saveUser();
     const data = await userRepository.exportSnapshot();
     if (!data) {
-      setFeedback({ kind: "error", message: "Aucune progression à exporter." });
+      setFeedback({ kind: "error", message: i18n.t("install:feedback.nothing") });
       return;
     }
     downloadJson(data, getBackupFileName());
     setFeedback({
       kind: "success",
-      message:
-        "Sauvegarde exportée. Importez-la ensuite dans l'app installée (Compte › Données du compte).",
+      message: i18n.t("install:feedback.exported"),
     });
   }
 

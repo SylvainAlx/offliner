@@ -3,8 +3,10 @@ import { useUser } from "../stores/userStore";
 import { formatDate, formatDuration } from "../utils/format";
 import { NIGHT_CREDIT_CAP_MS, NIGHT_END_HOUR } from "../utils/constants";
 import Card from "./ui/Card";
+import { useTranslation } from "react-i18next";
 
 export default function Status() {
+  const { t } = useTranslation("account");
   const isOnline = useOnlineStatus((state) => state.isOnline);
   const lastChecked = useOnlineStatus((state) => state.lastChecked);
   const totalOfflineMs = useOnlineStatus((state) => state.totalOfflineMs);
@@ -16,18 +18,16 @@ export default function Status() {
 
   return (
     <Card
-      ariaLabel="Statut de la connexion"
-      title={isOnline ? "En ligne" : "Hors ligne"}
+      ariaLabel={t("status.aria")}
+      title={isOnline ? t("status.online") : t("status.offline")}
       subtitle={
-        isOnline
-          ? "Votre appareil est connecté à Internet."
-          : "Votre appareil n'est pas connecté à Internet."
+        isOnline ? t("status.onlineHint") : t("status.offlineHint")
       }
     >
       <div className="flex w-full flex-col gap-3 rounded-xl border border-(--gray-100) bg-(--gray-50) p-4">
         <div className="flex items-center justify-between gap-3">
           <span className="text-[0.85rem] font-medium text-(--gray-600)">
-            Dernier contrôle
+            {t("status.lastCheck")}
           </span>
           <span className="max-w-[60%] overflow-hidden text-ellipsis whitespace-nowrap text-right text-[0.85rem] font-semibold text-(--gray-800)">
             {formatDate(lastChecked)}
@@ -35,7 +35,7 @@ export default function Status() {
         </div>
         <div className="-mx-4 flex items-center justify-between gap-3 border-y border-(--gray-100) bg-white px-4 py-3">
           <span className="text-[0.85rem] font-medium text-(--gray-600)">
-            Temps total hors ligne
+            {t("status.totalOffline")}
           </span>
           <span className="max-w-[60%] overflow-hidden text-ellipsis whitespace-nowrap text-right text-base font-bold text-(--gray-900)">
             {formatDuration(totalOfflineMs)}
@@ -50,8 +50,15 @@ export default function Status() {
           >
             🌙{" "}
             {isNightCapReached
-              ? `Les ${NIGHT_CREDIT_CAP_MS / 3_600_000} h de cette nuit sont comptées : le temps hors ligne reprendra à ${NIGHT_END_HOUR} h.`
-              : `Cette nuit : ${formatDuration(nightUsedMs)} comptées sur ${NIGHT_CREDIT_CAP_MS / 3_600_000} h au maximum, jusqu'à ${NIGHT_END_HOUR} h.`}
+              ? t("status.nightCapReached", {
+                  cap: NIGHT_CREDIT_CAP_MS / 3_600_000,
+                  endHour: NIGHT_END_HOUR,
+                })
+              : t("status.nightUsed", {
+                  used: formatDuration(nightUsedMs),
+                  cap: NIGHT_CREDIT_CAP_MS / 3_600_000,
+                  endHour: NIGHT_END_HOUR,
+                })}
           </p>
         )}
       </div>

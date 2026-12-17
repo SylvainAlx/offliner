@@ -4,6 +4,7 @@ import { useUser } from "../stores/userStore";
 import { downloadJson, getBackupFileName } from "../utils/download";
 import Button from "./ui/Button";
 import Card from "./ui/Card";
+import i18n from "i18next";
 
 interface ErrorBoundaryProps {
   children?: ReactNode;
@@ -39,13 +40,13 @@ export default class ErrorBoundary extends Component<
     try {
       const data = await userRepository.exportSnapshot();
       if (data === null) {
-        this.setState({ feedback: "Aucune donnée à exporter." });
+        this.setState({ feedback: i18n.t("common:error.nothingToExport") });
         return;
       }
-      downloadJson(data, getBackupFileName("donnees-brutes"));
-      this.setState({ feedback: "Données exportées." });
+      downloadJson(data, getBackupFileName(i18n.t("common:files.rawData")));
+      this.setState({ feedback: i18n.t("common:error.exported") });
     } catch {
-      this.setState({ feedback: "Impossible de lire les données locales." });
+      this.setState({ feedback: i18n.t("common:error.readError") });
     }
   };
 
@@ -68,31 +69,31 @@ export default class ErrorBoundary extends Component<
     return (
       <main className="mx-auto flex min-h-screen w-[min(calc(100%-32px),560px)] items-center">
         <Card
-          ariaLabel="Erreur"
-          title="Une erreur est survenue"
+          ariaLabel={i18n.t("common:error.aria")}
+          title={i18n.t("common:error.title")}
           subtitle={
             canRepairData
-              ? "Vos données locales semblent invalides ou l'application a rencontré un problème."
-              : "Impossible d'accéder au stockage local de l'appareil."
+              ? i18n.t("common:error.dataProblem")
+              : i18n.t("common:error.storageProblem")
           }
         >
           <div className="grid w-full gap-2.25 [&>button]:w-full">
-            <Button onClick={() => window.location.reload()}>Recharger</Button>
+            <Button onClick={() => window.location.reload()}>{i18n.t("common:error.reload")}</Button>
             {canRepairData && (
               <>
                 <Button
                   onClick={() => void this.handleExportRawData()}
                   color="var(--green-solid)"
                 >
-                  Exporter mes données brutes
+                  {i18n.t("common:error.exportRaw")}
                 </Button>
                 <Button
                   onClick={() => void this.handleReset()}
                   color="var(--red-solid)"
                 >
                   {this.state.isConfirmingReset
-                    ? "Confirmer l'effacement définitif"
-                    : "Effacer les données et repartir de zéro"}
+                    ? i18n.t("common:error.confirmReset")
+                    : i18n.t("common:error.reset")}
                 </Button>
               </>
             )}

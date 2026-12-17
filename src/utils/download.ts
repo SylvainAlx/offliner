@@ -1,4 +1,7 @@
-export function getBackupFileName(suffix = "sauvegarde"): string {
+import i18n from "i18next";
+export function getBackupFileName(
+  suffix: string = i18n.t("common:files.backup"),
+): string {
   return `offliner-${suffix}-${new Date().toISOString().slice(0, 10)}.json`;
 }
 

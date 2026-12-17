@@ -1,9 +1,11 @@
 import type { OfflineDay } from "../models/periodList";
 import { OFFLINIUM_DELIVERY_INTERVAL } from "../utils/constants";
 import { formatDateTime, formatDay, formatDuration } from "../utils/format";
+import { useTranslation } from "react-i18next";
 
 export default function DayItem({ day }: { day: OfflineDay }) {
-  const periodLabel = `${day.periodCount} période${day.periodCount > 1 ? "s" : ""}`;
+  const { t } = useTranslation("account");
+  const periodLabel = t("tracking.periods", { count: day.periodCount });
 
   return (
     <div className="flex w-full gap-3 border-b border-(--gray-100) py-3 last:border-b-0">

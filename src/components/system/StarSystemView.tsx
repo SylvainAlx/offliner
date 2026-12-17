@@ -22,6 +22,7 @@ import RenameButton from "../ui/RenameButton";
 import { createRandom, hashSeed } from "../../utils/planetSprite";
 import { getLanguage } from "../../i18n/locale";
 import { planetKindLabel, starLabel } from "../../i18n/labels";
+import i18n from "i18next";
 
 const MAP_SIZE = 400;
 const CENTER = MAP_SIZE / 2;
@@ -43,7 +44,13 @@ function mapSize(planet: SystemPlanet): number {
 }
 
 function formatAu(value: number): string {
-  return `${value.toLocaleString(getLanguage(), { maximumFractionDigits: 1 })} UA`;
+  return i18n.t("space:units.au", {
+    value: value.toLocaleString(getLanguage(), { maximumFractionDigits: 1 }),
+  });
+}
+
+function formatLightYears(value: number): string {
+  return i18n.t("space:units.lightYears", { value: value.toLocaleString(getLanguage()) });
 }
 
 function Stars({ seed }: { seed: string }) {
@@ -134,17 +141,17 @@ function MapPlanet({
     <g
       role="button"
       tabIndex={0}
-      aria-label={`${status.name}${
+      aria-label={
         status.owner === "home"
-          ? " (votre planète)"
+          ? i18n.t("space:marker.home", { name: status.name })
           : status.owner === "colony"
-            ? " (votre colonie)"
+            ? i18n.t("space:marker.colony", { name: status.name })
             : status.isEnRoute
-              ? " (colonisation en route)"
+              ? i18n.t("space:marker.enRoute", { name: status.name })
               : status.isReachable
-                ? ""
-                : " (hors de portée)"
-      }`}
+                ? status.name
+                : i18n.t("space:marker.outOfRange", { name: status.name })
+      }
       aria-pressed={isSelected}
       className="cursor-pointer outline-none [&:focus-visible>circle]:stroke-(--accent)"
       opacity={status.isReachable || isSelected ? 1 : 0.45}
@@ -199,10 +206,10 @@ function MapPlanet({
           fill={status.owner ? OWNER_COLORS[status.owner] : "#c9a7ff"}
         >
           {status.owner === "home"
-            ? "Vous"
+            ? i18n.t("space:marker.you")
             : status.owner === "colony"
-              ? "Colonie"
-              : "En route"}
+              ? i18n.t("space:marker.colonyShort")
+              : i18n.t("space:marker.enRouteShort")}
         </text>
       )}
     </g>
@@ -236,7 +243,7 @@ function SystemMap({
       className="block aspect-square w-full rounded-2xl bg-[radial-gradient(circle_at_50%_50%,#1e2a4a_0%,#0b1020_72%)]"
       viewBox={`0 0 ${MAP_SIZE} ${MAP_SIZE}`}
       role="group"
-      aria-label={`Carte du système ${system.star.name}`}
+      aria-label={i18n.t("space:system.mapAria", { star: system.star.name })}
     >
       <Stars seed={seed} />
       {system.planets.map((planet) => (
@@ -324,27 +331,29 @@ function PlanetDetails({
 }) {
   const starName = system.star.name;
   const rows: Array<[string, React.ReactNode]> = [
-    ["Type", planetKindLabel(planet.kind)],
-    ["Taille", `${planet.fields} cases`],
-    ["Distance à l'étoile", formatAu(planet.distanceAu)],
+    [i18n.t("space:details.type"), planetKindLabel(planet.kind)],
+    [i18n.t("space:details.size"), i18n.t("space:details.fields", { count: planet.fields })],
+    [i18n.t("space:details.starDistance"), formatAu(planet.distanceAu)],
     ...(planet.isHome
       ? []
       : planet.distanceFromHomeAu !== null
         ? ([
             [
-              "Distance depuis votre planète",
+              i18n.t("space:details.homeDistance"),
               formatAu(planet.distanceFromHomeAu),
             ],
           ] as Array<[string, React.ReactNode]>)
         : ([
             [
-              "Distance de votre système",
-              `${system.distanceLy.toLocaleString(getLanguage())} années-lumière`,
+              i18n.t("space:details.systemDistance"),
+              formatLightYears(system.distanceLy),
             ],
           ] as Array<[string, React.ReactNode]>)),
     [
-      "Température moyenne",
-      `${planet.temperatureC > 0 ? "+" : ""}${planet.temperatureC} °C`,
+      i18n.t("space:details.temperature"),
+      i18n.t("space:units.celsius", {
+        value: `${planet.temperatureC > 0 ? "+" : ""}${planet.temperatureC}`,
+      }),
     ],
   ];
 
@@ -352,7 +361,7 @@ function PlanetDetails({
     <section
       className="flex w-full flex-col gap-3 rounded-2xl border border-(--gray-200) bg-(--surface) p-3"
       aria-live="polite"
-      aria-label={`Fiche de ${status.name}`}
+      aria-label={i18n.t("space:details.aria", { planet: status.name })}
     >
       <div className="flex items-center gap-3">
         <div className="grid size-20 shrink-0 place-items-center rounded-xl bg-[#0b1020]">
@@ -367,17 +376,19 @@ function PlanetDetails({
             {status.name}
           </strong>
           <span className="block text-[0.74rem] text-(--gray-600)">
-            Orbite {planet.orbit + 1} autour de {starName}
+            {i18n.t("space:details.orbit", { orbit: planet.orbit + 1, star: starName })}
           </span>
           <div className="mt-1 flex flex-wrap gap-1">
             {status.owner && (
               <span className="rounded-full bg-green-50 px-2 py-0.5 text-[0.62rem] font-extrabold text-green-700 uppercase">
-                {status.owner === "home" ? "Votre planète" : "Votre colonie"}
+                {status.owner === "home"
+                  ? i18n.t("space:details.yourPlanet")
+                  : i18n.t("space:details.yourColony")}
               </span>
             )}
             {status.isEnRoute && (
               <span className="rounded-full bg-(--accent-bg) px-2 py-0.5 text-[0.62rem] font-extrabold text-(--accent) uppercase">
-                Colons en route
+                {i18n.t("space:details.colonistsEnRoute")}
               </span>
             )}
           </div>
@@ -399,7 +410,7 @@ function PlanetDetails({
           className="min-h-10 cursor-pointer rounded-[10px] border border-(--gray-200) bg-(--surface) px-3 text-[0.8rem] font-bold text-(--gray-700) hover:bg-(--gray-100)"
           onClick={onOpenPlanet}
         >
-          🪐 Gérer cette planète
+          {i18n.t("space:details.manage")}
         </button>
       )}
       {onSendCargo && (
@@ -408,7 +419,7 @@ function PlanetDetails({
           className="min-h-10 cursor-pointer rounded-[10px] border border-(--accent-border) bg-transparent px-3 text-[0.8rem] font-bold text-(--accent)"
           onClick={onSendCargo}
         >
-          📦 Envoyer un cargo ici
+          {i18n.t("space:details.sendCargo")}
         </button>
       )}
       {/* Colonizing is picking a planet: it is done from the map. */}
@@ -446,17 +457,22 @@ function SystemPanel({
   const colonyThere = user.getColonyAt(selected.id);
 
   return (
-    <section className="flex w-full flex-col gap-3" aria-label={`Système ${system.star.name}`}>
+    <section className="flex w-full flex-col gap-3" aria-label={i18n.t("space:system.sectionAria", { star: system.star.name })}>
       <div className="flex items-center gap-1.5">
         <h3 className="m-0 min-w-0 text-[0.95rem] font-extrabold text-(--gray-900)">
-          Système {system.star.name}
+          {i18n.t("space:system.heading", { star: system.star.name })}
           <span className="ml-2 text-[0.75rem] font-bold text-(--gray-500)">
-            {starLabel(system.star.type)} · {system.planets.length} planètes
-            {system.isHome ? "" : ` · ${system.distanceLy.toLocaleString(getLanguage())} al`}
+            {i18n.t("space:system.headingDetail", {
+              type: starLabel(system.star.type),
+              count: system.planets.length,
+            })}
+            {system.isHome
+              ? ""
+              : ` · ${i18n.t("space:units.ly", { value: system.distanceLy.toLocaleString(getLanguage()) })}`}
           </span>
         </h3>
         <RenameButton
-          label="Renommer l'étoile"
+          label={i18n.t("space:system.renameStar")}
           currentName={system.star.name}
           onRename={(name) => renameStar(system.id, name)}
         />
@@ -473,7 +489,7 @@ function SystemPanel({
       <div
         className="flex flex-wrap gap-1.5"
         role="group"
-        aria-label="Planètes du système"
+        aria-label={i18n.t("space:system.planetsAria")}
       >
         {system.planets.map((item) => (
           <button
@@ -519,16 +535,20 @@ function LockedSystem({ system, levelToReach }: { system: GalaxySystem; levelToR
   return (
     <section
       className="flex w-full flex-col items-center gap-2 rounded-2xl border border-dashed border-(--accent-border) bg-(--accent-bg) p-4 text-center"
-      aria-label={`Système ${system.star.name}, verrouillé`}
+      aria-label={i18n.t("space:system.lockedAria", { star: system.star.name })}
     >
       <span className="text-[1.6rem]" aria-hidden="true">
         🔒
       </span>
-      <strong className="text-[0.95rem] text-(--gray-900)">Système {system.star.name}</strong>
+      <strong className="text-[0.95rem] text-(--gray-900)">
+        {i18n.t("space:system.heading", { star: system.star.name })}
+      </strong>
       <p className="m-0 max-w-90 text-[0.8rem] leading-normal text-(--gray-600)">
-        {starLabel(system.star.type)}, à {system.distanceLy.toLocaleString(getLanguage())} années-lumière de
-        votre système. Montez un spatioport au niveau {levelToReach} pour l&apos;atteindre et
-        découvrir ses planètes.
+        {i18n.t("space:system.lockedText", {
+          type: starLabel(system.star.type),
+          distance: system.distanceLy.toLocaleString(getLanguage()),
+          level: levelToReach,
+        })}
       </p>
     </section>
   );
@@ -574,17 +594,26 @@ export default function StarSystemView({
 
   return (
     <Card
-      ariaLabel="Système"
-      title="Système"
-      subtitle={`Votre système et ses ${systems.length - 1} voisins${
-        openNeighbors > 0 ? ` (${openNeighbors} à portée)` : ""
-      }.`}
+      ariaLabel={i18n.t("space:system.aria")}
+      title={i18n.t("space:system.title")}
+      subtitle={
+        openNeighbors > 0
+          ? i18n.t("space:system.subtitleInRange", {
+              count: systems.length - 1,
+              inRange: openNeighbors,
+            })
+          : i18n.t("space:system.subtitle", { count: systems.length - 1 })
+      }
     >
       <Tabs<SystemTab>
         items={[
-          { id: "map", label: "🗺️ Carte" },
-          { id: "flights", label: "🚀 Vols", count: user.expeditions.length },
-          { id: "dyson", label: "🔆 Dyson" },
+          { id: "map", label: i18n.t("space:system.tabs.map") },
+          {
+            id: "flights",
+            label: i18n.t("space:system.tabs.flights"),
+            count: user.expeditions.length,
+          },
+          { id: "dyson", label: i18n.t("space:system.tabs.dyson") },
         ]}
         active={tab}
         onChange={setTab}
@@ -594,7 +623,7 @@ export default function StarSystemView({
           planet picked and the cargo being prepared. */}
       <div className="flex w-full flex-col gap-6" role="tabpanel" hidden={tab !== "map"}>
         <p className="m-0 text-center text-[0.78rem] leading-snug text-(--gray-600)">
-          Touchez un système, puis une planète pour la coloniser.
+          {i18n.t("space:system.hint")}
         </p>
 
         <StellarMap

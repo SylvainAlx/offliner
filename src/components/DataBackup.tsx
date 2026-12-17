@@ -3,8 +3,10 @@ import Button from "./ui/Button";
 import { useDataBackup } from "../hooks/useDataBackup";
 import ConfirmModal from "./ui/ConfirmModal";
 import StorageProtectionStatus from "./StorageProtectionStatus";
+import { useTranslation } from "react-i18next";
 
 export default function DataBackup() {
+  const { t } = useTranslation("account");
   const {
     handleExport,
     handleImport,
@@ -21,17 +23,15 @@ export default function DataBackup() {
 
   return (
     <Card
-      ariaLabel="Données du compte"
-      title="Données du compte"
-      subtitle="Exportez, importez ou effacez vos données Offliner."
+      ariaLabel={t("data.title")}
+      title={t("data.title")}
+      subtitle={t("data.subtitle")}
     >
       <div className="w-full">
         <StorageProtectionStatus />
 
         <p className="mt-4 text-[0.85rem] leading-[1.55] text-(--gray-600)">
-          Enregistrez votre compte dans un fichier pour conserver votre
-          progression ou la transférer sur un autre appareil. Gardez-le hors du
-          navigateur : effacer ses données efface aussi la partie.
+          {t("data.intro")}
         </p>
 
         <div className="mt-4 grid gap-2.25 [&>button]:w-full">
@@ -39,19 +39,19 @@ export default function DataBackup() {
             onClick={() => setIsExportModalOpen(true)}
             color="var(--accent-solid)"
           >
-            Exporter mes données
+            {t("data.export")}
           </Button>
           <Button
             onClick={() => setIsImportModalOpen(true)}
             color="var(--green-solid)"
           >
-            Importer une sauvegarde
+            {t("data.import")}
           </Button>
           <Button
             onClick={() => setIsResetModalOpen(true)}
             color="var(--red-solid)"
           >
-            Effacer toutes les données
+            {t("data.clear")}
           </Button>
           <input
             ref={fileInputRef}
@@ -59,7 +59,7 @@ export default function DataBackup() {
             type="file"
             accept="application/json,.json,text/plain,.txt"
             onChange={handleImport}
-            aria-label="Choisir une sauvegarde JSON"
+            aria-label={t("data.fileLabel")}
           />
         </div>
 
@@ -78,9 +78,9 @@ export default function DataBackup() {
       </div>
       <ConfirmModal
         isOpen={isResetModalOpen}
-        title="Effacer toutes les données ?"
-        message="Cette action supprimera toutes vos données Offliner. Continuer ?"
-        confirmLabel="Effacer"
+        title={t("data.clearConfirm.title")}
+        message={t("data.clearConfirm.message")}
+        confirmLabel={t("data.clearConfirm.confirm")}
         onCancel={() => setIsResetModalOpen(false)}
         onConfirm={() => {
           handleClearAll();
@@ -89,9 +89,9 @@ export default function DataBackup() {
       />
       <ConfirmModal
         isOpen={isImportModalOpen}
-        title="Importer une sauvegarde ?"
-        message="Cette action remplacera le compte actuel par la sauvegarde sélectionnée. Continuer ?"
-        confirmLabel="Importer"
+        title={t("data.importConfirm.title")}
+        message={t("data.importConfirm.message")}
+        confirmLabel={t("data.importConfirm.confirm")}
         onCancel={() => setIsImportModalOpen(false)}
         onConfirm={() => {
           setIsImportModalOpen(false);
@@ -100,9 +100,9 @@ export default function DataBackup() {
       />
       <ConfirmModal
         isOpen={isExportModalOpen}
-        title="Exporter les données ?"
-        message="Cette action exportera vos données Offliner au format JSON. Continuer ?"
-        confirmLabel="Exporter"
+        title={t("data.exportConfirm.title")}
+        message={t("data.exportConfirm.message")}
+        confirmLabel={t("data.exportConfirm.confirm")}
         onCancel={() => setIsExportModalOpen(false)}
         onConfirm={() => {
           handleExport();

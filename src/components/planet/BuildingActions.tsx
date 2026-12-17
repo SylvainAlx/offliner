@@ -11,9 +11,11 @@ import { formatCountdown, formatDuration } from "../../utils/format";
 import ConstructionControls from "./ConstructionControls";
 import RequirementList from "./RequirementList";
 import { buildingLabel, resourceLabel } from "../../i18n/labels";
+import { useTranslation } from "react-i18next";
 
 /** What can be done with a building now: build its next level, or follow it. */
 export default function BuildingActions({ type }: { type: BuildingType }) {
+  const { t } = useTranslation("planet");
   const user = useUser((state) => state.user);
   const startConstruction = useUser((state) => state.startConstruction);
   const colony = user.activeColony;
@@ -27,17 +29,20 @@ export default function BuildingActions({ type }: { type: BuildingType }) {
   const blocker = user.getConstructionBlocker(type, colony);
   const reason =
     blocker === "busy" && construction
-      ? `Le chantier est occupé par : ${buildingLabel(construction.type)} (fin dans ${formatCountdown(construction.endsAt - user.realTimeSettledAt)}).`
+      ? t("actions.busy", {
+          building: buildingLabel(construction.type),
+          remaining: formatCountdown(construction.endsAt - user.realTimeSettledAt),
+        })
       : blocker === "noField"
-        ? "La planète n'a plus de case libre."
+        ? t("actions.noField")
         : blocker === "resources"
-          ? `Il vous manque ${formatResources(missing)}.`
+          ? t("actions.missing", { missing: formatResources(missing) })
           : null;
 
   return (
     <div className="flex flex-col gap-2 rounded-xl border border-(--accent-border) bg-(--accent-bg) p-3">
       <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-(--mono) text-[0.8rem]">
-        <strong className="font-sans text-(--gray-900)">Niveau {nextLevel}</strong>
+        <strong className="font-sans text-(--gray-900)">{t("actions.level", { level: nextLevel })}</strong>
         {nonZeroResources(cost).map(([resource, value]) => (
           <span
             key={resource}
@@ -54,7 +59,7 @@ export default function BuildingActions({ type }: { type: BuildingType }) {
       {blocker === "locked" && (
         <div className="flex flex-col gap-1.5">
           <p className="m-0 text-[0.76rem] text-(--gray-700)">
-            Bâtiment verrouillé. Sur {colony.planet.name}, il faut d&apos;abord :
+            {t("actions.lockedOn", { planet: colony.planet.name })}
           </p>
           <RequirementList requirements={getRequirements(type, colony.planet.levels)} />
         </div>
@@ -67,10 +72,10 @@ export default function BuildingActions({ type }: { type: BuildingType }) {
         onClick={() => startConstruction(type)}
       >
         {blocker === "locked"
-          ? "Verrouillé"
+          ? t("actions.locked")
           : nextLevel === 1
-            ? "Construire"
-            : `Améliorer au niveau ${nextLevel}`}
+            ? t("actions.build")
+            : t("actions.upgrade", { level: nextLevel })}
       </button>
     </div>
   );
