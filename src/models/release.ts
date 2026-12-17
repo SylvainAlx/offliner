@@ -1,9 +1,15 @@
+import type { Language } from "../i18n/languages";
 /** The news of a minor or major version, as told to players. */
 export interface ReleaseNote {
   /** "x.y.0" */
   version: string;
   /** "YYYY-MM-DD" */
   date: string;
+  /** Title and changes, written in every language. */
+  content: Record<Language, ReleaseNoteContent>;
+}
+
+export interface ReleaseNoteContent {
   title: string;
   changes: string[];
 }
