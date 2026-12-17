@@ -1,0 +1,53 @@
+{
+  "specialties": {
+    "geologist": {
+      "label": "Geologist",
+      "effect": "+{{percent}}% metal"
+    },
+    "agronomist": {
+      "label": "Agronomist",
+      "effect": "+{{percent}}% food"
+    },
+    "physicist": {
+      "label": "Physicist",
+      "effect": "+{{percent}}% energy"
+    },
+    "engineer": {
+      "label": "Engineer",
+      "effect": "construction {{percent}}% faster"
+    },
+    "logistician": {
+      "label": "Logistician",
+      "effect": "+{{percent}}% depot and cargo capacity"
+    },
+    "medic": {
+      "label": "Doctor",
+      "effect": "+{{percent}}% population growth"
+    },
+    "pilot": {
+      "label": "Pilot",
+      "effect": "flights from this planet {{percent}}% faster"
+    },
+    "researcher": {
+      "label": "Researcher",
+      "effect": "+{{percent}}% Offlinium, for the whole empire"
+    }
+  },
+  "titles": {
+    "leader": "Planetary leader",
+    "rescued": "Came from the stars",
+    "weekly": {
+      "figure": "Colony figure",
+      "soul": "Soul of the district",
+      "inventive": "Inventive mind",
+      "memory": "Colony's memory",
+      "brave": "Brave heart",
+      "greenThumb": "Green thumb",
+      "stargazer": "Stargazer",
+      "voice": "Voice of the people",
+      "builder": "Unsung builder",
+      "keeper": "Keeper of the stores"
+    }
+  },
+  "leaderStory": "Has led the colony of {{planet}} since day one."
+}

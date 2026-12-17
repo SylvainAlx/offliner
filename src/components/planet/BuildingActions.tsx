@@ -1,8 +1,7 @@
 import { useUser } from "../../stores/userStore";
-import { BUILDINGS, getRequirements, type BuildingType } from "../../models/buildings";
+import { getRequirements, type BuildingType } from "../../models/buildings";
 import {
   RESOURCE_ICONS,
-  RESOURCE_LABELS,
   formatAmount,
   formatResources,
   missingResources,
@@ -11,6 +10,7 @@ import {
 import { formatCountdown, formatDuration } from "../../utils/format";
 import ConstructionControls from "./ConstructionControls";
 import RequirementList from "./RequirementList";
+import { buildingLabel, resourceLabel } from "../../i18n/labels";
 
 /** What can be done with a building now: build its next level, or follow it. */
 export default function BuildingActions({ type }: { type: BuildingType }) {
@@ -27,7 +27,7 @@ export default function BuildingActions({ type }: { type: BuildingType }) {
   const blocker = user.getConstructionBlocker(type, colony);
   const reason =
     blocker === "busy" && construction
-      ? `Le chantier est occupé par : ${BUILDINGS[construction.type].label} (fin dans ${formatCountdown(construction.endsAt - user.realTimeSettledAt)}).`
+      ? `Le chantier est occupé par : ${buildingLabel(construction.type)} (fin dans ${formatCountdown(construction.endsAt - user.realTimeSettledAt)}).`
       : blocker === "noField"
         ? "La planète n'a plus de case libre."
         : blocker === "resources"
@@ -42,7 +42,7 @@ export default function BuildingActions({ type }: { type: BuildingType }) {
           <span
             key={resource}
             className={missing[resource] ? "text-(--red-dark)" : "text-(--gray-900)"}
-            title={RESOURCE_LABELS[resource]}
+            title={resourceLabel(resource)}
           >
             {formatAmount(value)} {RESOURCE_ICONS[resource]}
           </span>

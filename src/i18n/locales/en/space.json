@@ -1,0 +1,34 @@
+{
+  "stars": {
+    "yellow": "Yellow dwarf",
+    "orange": "Orange dwarf",
+    "red": "Red dwarf",
+    "white": "White star"
+  },
+  "planetKinds": {
+    "ocean": "Ocean planet",
+    "desert": "Desert planet",
+    "ice": "Ice planet",
+    "lava": "Volcanic planet",
+    "gas": "Gas giant",
+    "toxic": "Acid planet"
+  },
+  "signalErrors": {
+    "format": "This is not an Offliner signal: check that the code is complete.",
+    "version": "This signal comes from a version of Offliner this game cannot read.",
+    "checksum": "The signal is damaged: characters are missing or extra.",
+    "content": "The signal is unreadable: its content is not valid."
+  },
+  "reports": {
+    "founded": "{{target}} colonized by {{colonists}} colonists.",
+    "delivered": "Cargo delivered to {{target}}: {{cargo}}.",
+    "returned": "Could not land on {{target}}: everything returned to the starting point.",
+    "exploration": {
+      "metal": "Exploration back from {{target}} with a drifting deposit: {{gains}}.",
+      "offlinium": "Exploration back from {{target}} with a pocket of Offlinium: {{gains}}.",
+      "wreck": "Exploration back from {{target}}: a wreck was salvaged, {{gains}}.",
+      "survivor": "Exploration back from {{target}} with a survivor on board: {{name}}. Head to the Inhabitants section.",
+      "nothing": "Exploration back from {{target}}: your explorers found nothing but empty space."
+    }
+  }
+}

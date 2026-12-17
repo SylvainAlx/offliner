@@ -4,6 +4,7 @@ import { LY_PER_SPACEPORT_LEVEL } from "../../models/starSystem";
 import { INTERSTELLAR_BASE_LEVEL } from "../../utils/constants";
 import { STAR_SPRITE_SIZE, generateStarSprite } from "../../utils/starSprite";
 import { createRandom, hashSeed } from "../../utils/planetSprite";
+import { getLanguage } from "../../i18n/locale";
 
 const WIDTH = 360;
 const HEIGHT = 340;
@@ -68,7 +69,7 @@ function SystemStar({
       tabIndex={0}
       aria-pressed={isSelected}
       aria-label={`${label}${
-        system.isHome ? "" : `, ${system.distanceLy.toLocaleString("fr-FR")} années-lumière`
+        system.isHome ? "" : `, ${system.distanceLy.toLocaleString(getLanguage())} années-lumière`
       }${marker.isOpen ? "" : `, verrouillé : spatioport niveau ${marker.levelToReach}`}${
         marker.colonies > 0 ? `, ${marker.colonies} planète${marker.colonies > 1 ? "s" : ""} à vous` : ""
       }`}
@@ -113,7 +114,7 @@ function SystemStar({
         {system.isHome
           ? `${system.planets.length} planètes`
           : marker.isOpen
-            ? `${system.distanceLy.toLocaleString("fr-FR")} al${marker.colonies > 0 ? ` · ${marker.colonies} 🏳️` : ""}`
+            ? `${system.distanceLy.toLocaleString(getLanguage())} al${marker.colonies > 0 ? ` · ${marker.colonies} 🏳️` : ""}`
             : `spatioport niv. ${marker.levelToReach}`}
       </text>
     </g>

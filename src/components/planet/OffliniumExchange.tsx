@@ -2,7 +2,6 @@ import { useState } from "react";
 import { useUser } from "../../stores/userStore";
 import {
   RESOURCE_ICONS,
-  RESOURCE_LABELS,
   formatAmount,
 } from "../../models/resources";
 import {
@@ -10,6 +9,7 @@ import {
   type ExchangeResource,
 } from "../../models/exchange";
 import PlanetSection from "../PlanetSection";
+import { resourceLabel } from "../../i18n/labels";
 
 /**
  * Exchanges Offlinium for metal or food on the planet shown: one hour of
@@ -64,7 +64,7 @@ export default function OffliniumExchange() {
                 setDone(null);
               }}
             >
-              {RESOURCE_ICONS[type]} {RESOURCE_LABELS[type]}
+              {RESOURCE_ICONS[type]} {resourceLabel(type)}
             </button>
           ))}
         </div>
@@ -94,7 +94,7 @@ export default function OffliniumExchange() {
 
         {isDepotFull ? (
           <p className="m-0 text-[0.74rem] text-(--warning-text)">
-            Le dépôt est plein pour {RESOURCE_LABELS[resource].toLowerCase()} :
+            Le dépôt est plein pour {resourceLabel(resource).toLowerCase()} :
             améliorez-le pour en stocker davantage.
           </p>
         ) : (

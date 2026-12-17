@@ -1,0 +1,8 @@
+{
+  "lessThanMinute": "moins d'une minute",
+  "minutes": "{{minutes}} min",
+  "hours": "{{hours}} h",
+  "hoursMinutes": "{{hours}} h {{minutes}}",
+  "days": "{{days}} j",
+  "daysHours": "{{days}} j {{hours}} h"
+}

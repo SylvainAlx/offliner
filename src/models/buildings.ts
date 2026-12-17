@@ -1,4 +1,5 @@
 import type { ResourceAmounts } from "./resources";
+import { buildingLevelLabel } from "../i18n/labels";
 
 export const BUILDING_TYPES = [
   "metalMine",
@@ -29,9 +30,7 @@ function growing(perLevel: number, level: number): number {
 
 export interface BuildingDefinition {
   type: BuildingType;
-  label: string;
   icon: string;
-  description: string;
   cost: CostCurve;
   /** Metal and food produced per hour (real time) before the production factor. */
   production: (level: number) => { metal?: number; food?: number };
@@ -47,9 +46,7 @@ export interface BuildingDefinition {
 export const BUILDINGS: Record<BuildingType, BuildingDefinition> = {
   metalMine: {
     type: "metalMine",
-    label: "Mine de métal",
     icon: "⛏️",
-    description: "Extrait du métal en continu, en temps réel.",
     cost: { metal: 90, offlinium: 15, factor: 1.5 },
     production: (level) => ({ metal: growing(30, level) }),
     energyProduced: () => 0,
@@ -58,9 +55,7 @@ export const BUILDINGS: Record<BuildingType, BuildingDefinition> = {
   },
   farm: {
     type: "farm",
-    label: "Ferme",
     icon: "🌾",
-    description: "Produit l'alimentation qui nourrit les habitants.",
     cost: { metal: 75, offlinium: 10, factor: 1.5 },
     production: (level) => ({ food: growing(18, level) }),
     energyProduced: () => 0,
@@ -69,10 +64,7 @@ export const BUILDINGS: Record<BuildingType, BuildingDefinition> = {
   },
   depot: {
     type: "depot",
-    label: "Dépôt",
     icon: "📦",
-    description:
-      "Stocke le métal et l'alimentation. Au-delà de sa capacité, ce qui est produit est perdu. L'Offlinium n'est jamais plafonné.",
     cost: { metal: 300, offlinium: 20, factor: 1.8 },
     production: () => ({}),
     energyProduced: () => 0,
@@ -81,9 +73,7 @@ export const BUILDINGS: Record<BuildingType, BuildingDefinition> = {
   },
   reactor: {
     type: "reactor",
-    label: "Réacteur",
     icon: "⚛️",
-    description: "Produit l'énergie dont les autres bâtiments ont besoin.",
     cost: { metal: 112, offlinium: 30, factor: 1.5 },
     production: () => ({}),
     energyProduced: (level) => growing(20, level),
@@ -92,9 +82,7 @@ export const BUILDINGS: Record<BuildingType, BuildingDefinition> = {
   },
   laboratory: {
     type: "laboratory",
-    label: "Laboratoire",
     icon: "🔬",
-    description: "Augmente l'Offlinium gagné hors ligne de 25 % par niveau.",
     cost: { metal: 300, offlinium: 400, factor: 2 },
     production: () => ({}),
     energyProduced: () => 0,
@@ -103,10 +91,7 @@ export const BUILDINGS: Record<BuildingType, BuildingDefinition> = {
   },
   habitat: {
     type: "habitat",
-    label: "Habitat",
     icon: "🏘️",
-    description:
-      "Loge les habitants : chaque niveau augmente la population maximale.",
     cost: { metal: 150, offlinium: 50, factor: 1.6 },
     production: () => ({}),
     energyProduced: () => 0,
@@ -115,10 +100,7 @@ export const BUILDINGS: Record<BuildingType, BuildingDefinition> = {
   },
   spaceport: {
     type: "spaceport",
-    label: "Spatioport",
     icon: "🚀",
-    description:
-      "Ouvre le système planétaire et lance les expéditions : chaque niveau porte 0,5 UA plus loin et ajoute 2 000 de capacité au cargo.",
     cost: { metal: 600, offlinium: 200, factor: 2 },
     production: () => ({}),
     energyProduced: () => 0,
@@ -127,10 +109,7 @@ export const BUILDINGS: Record<BuildingType, BuildingDefinition> = {
   },
   radar: {
     type: "radar",
-    label: "Radar",
     icon: "📡",
-    description:
-      "Émet des signaux vers l'espace et capte ceux des autres planètes : chaque niveau permet un message plus long. Il guide aussi les explorations qui partent d'ici : elles reviennent moins souvent à vide.",
     cost: { metal: 300, offlinium: 120, factor: 1.8 },
     production: () => ({}),
     energyProduced: () => 0,
@@ -179,7 +158,7 @@ export function isBuildingLocked(type: BuildingType, levels: BuildingLevels): bo
 }
 
 export function describeRequirement({ type, level }: Pick<BuildingRequirement, "type" | "level">): string {
-  return `${BUILDINGS[type].label} niv. ${level}`;
+  return buildingLevelLabel(type, level);
 }
 
 /** Characters a radar signal can carry per radar level, up to a maximum. */

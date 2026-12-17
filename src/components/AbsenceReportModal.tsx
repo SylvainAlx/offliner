@@ -5,11 +5,11 @@ import { BUILDINGS } from "../models/buildings";
 import {
   POPULATION_ICON,
   RESOURCE_ICONS,
-  RESOURCE_LABELS,
   RESOURCE_TYPES,
 } from "../models/resources";
 import { REPORT_ICONS, describeReport } from "../utils/expeditionReport";
 import { formatDateTime, formatLength, formatSigned } from "../utils/format";
+import { achievementTitle, buildingLabel, resourceLabel } from "../i18n/labels";
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
@@ -57,7 +57,7 @@ export default function AbsenceReportModal() {
             <Section title="Production">
               {gains.map((type) => (
                 <li key={type}>
-                  <span aria-hidden="true">{RESOURCE_ICONS[type]}</span> {RESOURCE_LABELS[type]} :{" "}
+                  <span aria-hidden="true">{RESOURCE_ICONS[type]}</span> {resourceLabel(type)} :{" "}
                   <strong className="font-(--mono) text-(--gray-900)">
                     {formatSigned(report.gains[type] ?? 0)}
                   </strong>
@@ -78,7 +78,7 @@ export default function AbsenceReportModal() {
               {report.constructions.map((item) => (
                 <li key={`${item.planetName}-${item.type}-${item.level}`}>
                   <span aria-hidden="true">{BUILDINGS[item.type].icon}</span>{" "}
-                  {BUILDINGS[item.type].label} niv. {item.level} sur {item.planetName}
+                  {buildingLabel(item.type)} niv. {item.level} sur {item.planetName}
                 </li>
               ))}
             </Section>
@@ -105,9 +105,9 @@ export default function AbsenceReportModal() {
           )}
           {report.achievements.length > 0 && (
             <Section title="Succès débloqués">
-              {report.achievements.map((title) => (
-                <li key={title}>
-                  <span aria-hidden="true">🏆</span> {title}
+              {report.achievements.map((id) => (
+                <li key={id}>
+                  <span aria-hidden="true">🏆</span> {achievementTitle(id)}
                 </li>
               ))}
             </Section>

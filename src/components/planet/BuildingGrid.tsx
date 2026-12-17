@@ -6,6 +6,7 @@ import { CraftTile } from "../CraftTile";
 import PlanetSection from "../PlanetSection";
 import BuildingDetailModal from "./BuildingDetailModal";
 import BuildingSprite from "../BuildingSprite";
+import { buildingLabel } from "../../i18n/labels";
 
 function actionLabel(tile: BuildingTileData): string {
   // Short labels: the button shares a narrow tile with the "?" button.
@@ -30,7 +31,7 @@ export default function BuildingGrid() {
         {buildings.map((tile) => (
           <CraftTile
             key={tile.type}
-            elementName={tile.definition.label}
+            elementName={buildingLabel(tile.definition.type)}
             illustration={
               <BuildingSprite
                 type={tile.type}

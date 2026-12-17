@@ -31,7 +31,9 @@ import { isFiniteNumber, isNonNegativeNumber, isRecord, sanitizeId } from "../ut
  * - exploration: flies into the unknown and comes back to its planet
  *   (models/exploration).
  */
-export type ExpeditionKind = "colonization" | "cargo" | "exploration";
+export const EXPEDITION_KINDS = ["colonization", "cargo", "exploration"] as const;
+
+export type ExpeditionKind = (typeof EXPEDITION_KINDS)[number];
 
 /** The expeditions that travel to a planet of the star map. */
 export type TravelKind = Exclude<ExpeditionKind, "exploration">;
@@ -66,12 +68,6 @@ export interface Expedition {
     radarLevel: number;
   };
 }
-
-export const EXPEDITION_LABELS: Record<ExpeditionKind, string> = {
-  colonization: "Colonisation",
-  cargo: "Cargo",
-  exploration: "Exploration",
-};
 
 /** How far a spaceport reaches, in astronomical units. */
 export function getSpaceportRange(level: number): number {
@@ -170,7 +166,7 @@ export function getGalaxy(
 }
 
 export function isExpeditionKind(value: unknown): value is ExpeditionKind {
-  return typeof value === "string" && Object.hasOwn(EXPEDITION_LABELS, value);
+  return typeof value === "string" && EXPEDITION_KINDS.includes(value as ExpeditionKind);
 }
 
 function loadExplorationData(value: unknown): Expedition["exploration"] {

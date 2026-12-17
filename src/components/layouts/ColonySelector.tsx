@@ -1,6 +1,7 @@
 import { useUser } from "../../stores/userStore";
 import PlanetSprite from "../PlanetSprite";
 import { BUILDINGS } from "../../models/buildings";
+import { buildingLabel } from "../../i18n/labels";
 
 /**
  * The player's planets, to choose the one shown. Hidden while there is only
@@ -32,7 +33,7 @@ export default function ColonySelector() {
               {colony.id === user.homeColonyId ? "🏠 " : ""}
               {colony.planet.name} ·{" "}
               {construction
-                ? `${BUILDINGS[construction.type].icon} ${BUILDINGS[construction.type].label} niv. ${construction.targetLevel}`
+                ? `${BUILDINGS[construction.type].icon} ${buildingLabel(construction.type)} niv. ${construction.targetLevel}`
                 : "💤 chantier libre"}
             </option>
           );

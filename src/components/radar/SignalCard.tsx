@@ -3,11 +3,13 @@ import type { RadarSignal } from "../../models/signal";
 import { formatAmount } from "../../models/resources";
 import CompanionSprite from "../CompanionSprite";
 import PlanetSprite from "../PlanetSprite";
+import { getLanguage } from "../../i18n/locale";
+import { notableTitle } from "../../i18n/notableTexts";
 
 const pixelated = "block [image-rendering:pixelated] [shape-rendering:crispEdges]";
 
 function formatDay(ts: number): string {
-  return new Intl.DateTimeFormat("fr-FR", { dateStyle: "long", timeStyle: "short" }).format(
+  return new Intl.DateTimeFormat(getLanguage(), { dateStyle: "long", timeStyle: "short" }).format(
     new Date(ts),
   );
 }
@@ -38,7 +40,7 @@ export default function SignalCard({
             {signal.authorName}
           </strong>
           <span className="block text-[0.72rem] font-bold text-(--accent) [overflow-wrap:anywhere]">
-            {signal.authorTitle} · {signal.planetName}
+            {notableTitle(signal.authorTitle)} · {signal.planetName}
           </span>
           <span className="block text-[0.68rem] text-(--gray-500)">
             Émis le {formatDay(signal.sentAt)}

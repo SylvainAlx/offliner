@@ -15,6 +15,7 @@ import { formatDuration } from "../../utils/format";
 import BuildingActions from "./BuildingActions";
 import { useUser } from "../../stores/userStore";
 import DemolishBuilding from "./DemolishBuilding";
+import { buildingDescription, buildingLabel } from "../../i18n/labels";
 
 /** How many upcoming levels the table shows. */
 const LEVELS_SHOWN = 5;
@@ -39,8 +40,8 @@ export default function BuildingDetailModal({
   return (
     <Modal
       isOpen={type !== null}
-      title={definition ? `${definition.icon} ${definition.label}` : ""}
-      message={definition?.description ?? ""}
+      title={definition ? `${definition.icon} ${buildingLabel(definition.type)}` : ""}
+      message={definition ? buildingDescription(definition.type) : ""}
       onClose={onClose}
       size="lg"
     >

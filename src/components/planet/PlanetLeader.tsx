@@ -1,5 +1,6 @@
 import { useUser } from "../../stores/userStore";
 import CompanionSprite from "../CompanionSprite";
+import { notableTitle } from "../../i18n/notableTexts";
 
 /**
  * The planetary leader, as a discreet chip under the planet's name. The full
@@ -15,7 +16,7 @@ export default function PlanetLeader({
 
   if (!leader) return null;
 
-  const label = `${leader.title} : ${leader.name}`;
+  const label = `${notableTitle(leader.title)} : ${leader.name}`;
 
   return (
     <button

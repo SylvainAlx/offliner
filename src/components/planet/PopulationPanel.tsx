@@ -10,10 +10,11 @@ import {
 } from "../../utils/constants";
 import { formatLength } from "../../utils/format";
 import PlanetSection from "../PlanetSection";
+import { getLanguage } from "../../i18n/locale";
 
 function formatRate(perHour: number): string {
   const rounded = Math.round(Math.abs(perHour) * 10) / 10;
-  return rounded.toLocaleString("fr-FR", { maximumFractionDigits: 1 });
+  return rounded.toLocaleString(getLanguage(), { maximumFractionDigits: 1 });
 }
 
 const noteClass = "m-0 rounded-lg border px-2.5 py-2 text-[0.76rem] leading-snug";

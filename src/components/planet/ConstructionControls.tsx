@@ -3,6 +3,7 @@ import { User } from "../../models/user";
 import { BUILDINGS } from "../../models/buildings";
 import { RESOURCE_ICONS, formatResources } from "../../models/resources";
 import { formatCountdown } from "../../utils/format";
+import { buildingLabel } from "../../i18n/labels";
 
 const QUARTER_HOUR_MS = 15 * 60 * 1000;
 
@@ -35,7 +36,7 @@ export default function ConstructionControls() {
     <div className="flex flex-col gap-2.5 rounded-xl border border-(--accent-border) bg-white/70 p-3">
       <div className="flex items-center justify-between gap-2">
         <strong className="text-[0.85rem]">
-          {definition.icon} {definition.label} · niveau {construction.targetLevel}
+          {definition.icon} {buildingLabel(definition.type)} · niveau {construction.targetLevel}
         </strong>
         <span className="font-(--mono) text-[0.85rem] text-(--accent)">
           {formatCountdown(remaining)}

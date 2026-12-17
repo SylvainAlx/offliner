@@ -1,9 +1,10 @@
 import { useState } from "react";
 import { useOnlineStatus } from "../stores/onlineStatusStore";
 import { useUser } from "../stores/userStore";
-import { formatAmount, RESOURCE_LABELS } from "../models/resources";
+import { formatAmount } from "../models/resources";
 import { NIGHT_CREDIT_CAP_MS, OFFLINIUM_PER_HOUR } from "../utils/constants";
 import Chip, { type ChipTone } from "./ui/Chip";
+import { resourceLabel } from "../i18n/labels";
 
 /**
  * How the Offlinium counter looks:
@@ -88,7 +89,7 @@ export default function OffliniumChip() {
   }
 
   const perHour = formatAmount(OFFLINIUM_PER_HOUR * multiplier);
-  const label = RESOURCE_LABELS.offlinium;
+  const label = resourceLabel("offlinium");
   const title = {
     online: `${label} : produit uniquement hors ligne`,
     pending: `${label} : hors ligne, la production va démarrer`,

@@ -12,7 +12,6 @@ import ExpeditionsOverview from "./ExpeditionsOverview";
 import ExplorationPanel from "./ExplorationPanel";
 import StellarMap, { type SystemMarker } from "./StellarMap";
 import {
-  PLANET_KIND_LABELS,
   generatePlanetSprite,
 } from "../../utils/planetSprite";
 import { STAR_SPRITE_SIZE, generateStarSprite } from "../../utils/starSprite";
@@ -21,6 +20,8 @@ import DysonSphere from "../DysonSphere";
 import DysonPanel from "./DysonPanel";
 import RenameButton from "../ui/RenameButton";
 import { createRandom, hashSeed } from "../../utils/planetSprite";
+import { getLanguage } from "../../i18n/locale";
+import { planetKindLabel, starLabel } from "../../i18n/labels";
 
 const MAP_SIZE = 400;
 const CENTER = MAP_SIZE / 2;
@@ -42,7 +43,7 @@ function mapSize(planet: SystemPlanet): number {
 }
 
 function formatAu(value: number): string {
-  return `${value.toLocaleString("fr-FR", { maximumFractionDigits: 1 })} UA`;
+  return `${value.toLocaleString(getLanguage(), { maximumFractionDigits: 1 })} UA`;
 }
 
 function Stars({ seed }: { seed: string }) {
@@ -323,7 +324,7 @@ function PlanetDetails({
 }) {
   const starName = system.star.name;
   const rows: Array<[string, React.ReactNode]> = [
-    ["Type", PLANET_KIND_LABELS[planet.kind]],
+    ["Type", planetKindLabel(planet.kind)],
     ["Taille", `${planet.fields} cases`],
     ["Distance à l'étoile", formatAu(planet.distanceAu)],
     ...(planet.isHome
@@ -338,7 +339,7 @@ function PlanetDetails({
         : ([
             [
               "Distance de votre système",
-              `${system.distanceLy.toLocaleString("fr-FR")} années-lumière`,
+              `${system.distanceLy.toLocaleString(getLanguage())} années-lumière`,
             ],
           ] as Array<[string, React.ReactNode]>)),
     [
@@ -450,8 +451,8 @@ function SystemPanel({
         <h3 className="m-0 min-w-0 text-[0.95rem] font-extrabold text-(--gray-900)">
           Système {system.star.name}
           <span className="ml-2 text-[0.75rem] font-bold text-(--gray-500)">
-            {system.star.label} · {system.planets.length} planètes
-            {system.isHome ? "" : ` · ${system.distanceLy.toLocaleString("fr-FR")} al`}
+            {starLabel(system.star.type)} · {system.planets.length} planètes
+            {system.isHome ? "" : ` · ${system.distanceLy.toLocaleString(getLanguage())} al`}
           </span>
         </h3>
         <RenameButton
@@ -525,7 +526,7 @@ function LockedSystem({ system, levelToReach }: { system: GalaxySystem; levelToR
       </span>
       <strong className="text-[0.95rem] text-(--gray-900)">Système {system.star.name}</strong>
       <p className="m-0 max-w-90 text-[0.8rem] leading-normal text-(--gray-600)">
-        {system.star.label}, à {system.distanceLy.toLocaleString("fr-FR")} années-lumière de
+        {starLabel(system.star.type)}, à {system.distanceLy.toLocaleString(getLanguage())} années-lumière de
         votre système. Montez un spatioport au niveau {levelToReach} pour l&apos;atteindre et
         découvrir ses planètes.
       </p>

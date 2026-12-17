@@ -1,5 +1,8 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
+// First: every module below may format text in the chosen language.
+import "./i18n";
+import LanguageBoundary from "./i18n/LanguageBoundary";
 import "./styles/index.css";
 import App from "./App.tsx";
 import ErrorBoundary from "./components/ErrorBoundary";
@@ -31,7 +34,9 @@ async function bootstrap() {
   root.render(
     <StrictMode>
       <ErrorBoundary>
-        <App />
+        <LanguageBoundary>
+          <App />
+        </LanguageBoundary>
       </ErrorBoundary>
     </StrictMode>,
   );

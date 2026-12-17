@@ -1,11 +1,11 @@
 import { useUser } from "../../stores/userStore";
 import {
-  EXPEDITION_LABELS,
   UNKNOWN_TARGET_ID,
   type ExpeditionKind,
 } from "../../models/expedition";
 import { formatDateTime, formatWait } from "../../utils/format";
 import { REPORT_ICONS, describeReport } from "../../utils/expeditionReport";
+import { expeditionLabel } from "../../i18n/labels";
 
 const FLIGHT_ICONS: Record<ExpeditionKind, string> = {
   colonization: "🚀",
@@ -44,7 +44,7 @@ export default function ExpeditionsOverview() {
               >
                 <div className="flex items-center justify-between gap-2 text-[0.78rem]">
                   <span className="min-w-0 text-(--gray-900) [overflow-wrap:anywhere]">
-                    {FLIGHT_ICONS[expedition.kind]} {EXPEDITION_LABELS[expedition.kind]} ·{" "}
+                    {FLIGHT_ICONS[expedition.kind]} {expeditionLabel(expedition.kind)} ·{" "}
                     {from} → <strong>{nameOf(expedition.targetId)}</strong>
                   </span>
                   <span className="shrink-0 font-(--mono) text-(--accent)">

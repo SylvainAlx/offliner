@@ -14,6 +14,6 @@ describe("formatSigned", () => {
   });
 
   it("separates the thousands the French way", () => {
-    expect(formatSigned(1500)).toBe(`+${(1500).toLocaleString("fr-FR")}`);
+    expect(formatSigned(1500)).toBe(`+${(1500).toLocaleString("fr")}`);
   });
 });

@@ -3,6 +3,7 @@ import { useUser } from "../../stores/userStore";
 import { BUILDINGS, type BuildingType } from "../../models/buildings";
 import { formatAmount, formatResources } from "../../models/resources";
 import { describeBuildingEffect } from "../../utils/buildingEffects";
+import { buildingLabel } from "../../i18n/labels";
 
 const percent = (factor: number) => `${Math.round(factor * 100)} %`;
 
@@ -86,7 +87,7 @@ export default function DemolishBuilding({ type }: { type: BuildingType }) {
         <div className="grid gap-2 text-[0.8rem] text-(--gray-800)">
           <p className="m-0">
             <strong>
-              {definition.icon} {definition.label} : niveau {level} → {preview.level}
+              {definition.icon} {buildingLabel(definition.type)} : niveau {level} → {preview.level}
             </strong>
           </p>
           <p className="m-0">

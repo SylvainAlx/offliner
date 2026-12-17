@@ -14,6 +14,7 @@ import {
 } from "../models/buildings";
 import { formatResources } from "../models/resources";
 import { formatCountdown } from "../utils/format";
+import { buildingLabel } from "../i18n/labels";
 
 /** Shown in place of a section until the building that opens it exists. */
 export default function BuildingLocked({
@@ -38,7 +39,7 @@ export default function BuildingLocked({
     [planet.seed, planet.kind],
   );
   const isBuilding = construction?.type === type;
-  const label = BUILDINGS[type].label;
+  const label = buildingLabel(type);
   const isLocked = !isBuilding && isBuildingLocked(type, planet.levels);
 
   return (

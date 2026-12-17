@@ -17,7 +17,6 @@ export type StarType = "yellow" | "orange" | "red" | "white";
 export interface Star {
   name: string;
   type: StarType;
-  label: string;
   /** Core and rim colors of its pixel-art disc. */
   colors: { core: string; body: string; rim: string; glow: string };
   /** Warmth compared with the Sun: drives the planets' temperatures. */
@@ -85,22 +84,18 @@ const NUMERALS = ["I", "II", "III", "IV", "V", "VI"];
 
 const STARS: Record<StarType, Omit<Star, "name" | "type">> = {
   yellow: {
-    label: "Naine jaune",
     colors: { core: "#fffbeb", body: "#fde047", rim: "#f59e0b", glow: "rgba(253, 224, 71, 0.35)" },
     warmth: 1,
   },
   orange: {
-    label: "Naine orange",
     colors: { core: "#fff7ed", body: "#fdba74", rim: "#ea580c", glow: "rgba(251, 146, 60, 0.35)" },
     warmth: 0.85,
   },
   red: {
-    label: "Naine rouge",
     colors: { core: "#fee2e2", body: "#f87171", rim: "#b91c1c", glow: "rgba(248, 113, 113, 0.35)" },
     warmth: 0.65,
   },
   white: {
-    label: "Étoile blanche",
     colors: { core: "#ffffff", body: "#e0f2fe", rim: "#60a5fa", glow: "rgba(147, 197, 253, 0.4)" },
     warmth: 1.3,
   },

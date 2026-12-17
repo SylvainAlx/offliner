@@ -110,6 +110,8 @@ Les règles chiffrées sont regroupées dans `src/models/buildings.ts` et
   reste et donne une fois de l’Offlinium à réclamer, de 50 à 1 500 selon son
   palier ;
 - historique des périodes hors ligne ;
+- interface en français ou en anglais : la langue de l’appareil au premier
+  lancement, puis celle choisie dans le compte ;
 - thème clair, sombre ou automatique (suit le réglage de l’appareil) ;
 - sauvegarde, export et import des données au format JSON, avec un rappel
   après 7 jours sans export ;
@@ -151,9 +153,9 @@ navigateur quand il existe, sinon par `jsqr`, chargé à la demande. Le code
 est encodé, pas chiffré.
 
 L’application enregistre la partie toutes les 30 secondes lorsqu’elle est
-ouverte, à chaque action et à chaque construction terminée. Le choix du thème
-est une préférence d’affichage : il est gardé dans le `localStorage` de
-l’appareil, hors de la sauvegarde de partie.
+ouverte, à chaque action et à chaque construction terminée. Le thème et la
+langue sont des préférences d’affichage : ils sont gardés dans le
+`localStorage` de l’appareil, hors de la sauvegarde de partie.
 
 La section **Données du compte** permet d’exporter la progression dans un
 fichier JSON, pour la conserver ou la transférer sur un autre appareil. Ce
@@ -199,6 +201,49 @@ L’application est ensuite accessible à l’adresse indiquée par Vite, en gé
 | `pnpm test:watch` | Relance les tests à chaque modification.                                      |
 | `pnpm check`      | Enchaîne lint, tests et build : à lancer avant de pousser.                    |
 
+## Traductions
+
+Les textes de l’interface passent par [i18next](https://www.i18next.com/) et
+`react-i18next`. Ils sont rangés dans `src/i18n/locales/<langue>/`, un fichier
+JSON par domaine du jeu (`buildings.json`, `achievements.json`…), réunis par
+`index.ts`. Le français est la langue source : ses clés typent `t()`, si bien
+qu’une clé mal écrite fait échouer le build. Toutes les langues sont intégrées
+au paquet, pour que le jeu reste traduit hors ligne.
+
+Les modèles (`src/models/`) ne portent que des identifiants : `metalMine`,
+`score-ten`, `geologist`… Les noms affichés viennent des fonctions de
+`src/i18n/labels.ts`, seul endroit qui construit ces clés. Un succès sans texte
+dans `achievements.json` ne compile pas.
+
+Les titres et l’histoire par défaut des habitants sont enregistrés en français
+dans la partie, comme dans les versions précédentes, et voyagent ainsi dans
+les signaux radar. `src/i18n/notableTexts.ts` les reconnaît mot pour mot et
+les affiche dans la langue du joueur ; un texte écrit par le joueur reste tel
+quel.
+
+Au premier lancement, la langue suit celle de l’appareil (`fr-CA` donne le
+français) ; une langue que le jeu ne parle pas donne l’anglais. Changer de
+langue redessine toute l’application, pour que les dates et les nombres
+suivent aussi.
+
+Pour ajouter une langue :
+
+1. copier `src/i18n/locales/fr/` vers `src/i18n/locales/<code>/` et traduire
+   chaque valeur, sans toucher aux clés ni aux `{{variables}}` ;
+2. ajouter le code et le nom de la langue, écrit dans cette langue, dans
+   `src/i18n/languages.ts` ;
+3. importer son dossier dans `src/i18n/resources.ts`.
+
+Pour ajouter un domaine : créer le fichier JSON dans chaque langue et
+l’ajouter à chaque `index.ts`.
+
+Les pluriels suivent les suffixes d’i18next (`_one`, `_other`). Les clés
+devant être identiques d’une langue à l’autre, une langue aux autres formes de
+pluriel demandera d’assouplir ce contrôle.
+
+Le build refuse une clé manquante, et `tests/i18n/` une clé en trop, un texte
+vide ou une variable perdue.
+
 ## Tests
 
 Les tests utilisent [Vitest](https://vitest.dev/) et s’exécutent dans Node,
@@ -214,6 +259,9 @@ Tous les tests sont rassemblés dans `tests/`, qui reprend l’organisation de
   expéditions et explorations, rapport de retour, spécialités, sphère de Dyson, score, signaux
   radar, dessins de la planète et des bâtiments, succès, validation des
   sauvegardes ;
+- `tests/i18n/` : cohérence des traductions avec le français, langue
+  affichée selon l’appareil, formats de nombres et de durées, noms des
+  bâtiments et succès, textes par défaut des habitants ;
 - `tests/utils/` : fonctions utilitaires (formats, adresses des onglets,
   contact) et vie de la surface (habitants qui marchent, animations) ;
 - `tests/stores/` : store utilisateur (mise à jour chaque seconde,
@@ -228,7 +276,9 @@ Tous les tests sont rassemblés dans `tests/`, qui reprend l’organisation de
   site ;
 - `tests/helpers/` : utilitaires partagés par les tests.
 
-Leurs types sont vérifiés par `tsconfig.test.json` lors de `pnpm build`.
+Leurs types sont vérifiés par `tsconfig.test.json` lors de `pnpm build`. Les
+tests s’exécutent en français (`tests/setup/i18n.ts`), quelle que soit la
+langue de la machine.
 
 ## Référencement
 
@@ -297,6 +347,7 @@ un test le vérifie.
   couleurs : le thème sombre redéfinit ces variables dans
   `src/styles/index.css` ;
 - [Zustand](https://zustand.docs.pmnd.rs/) pour l’état applicatif ;
+- [i18next](https://www.i18next.com/) et `react-i18next` pour les traductions ;
 - [Dexie](https://dexie.org/) pour la persistance locale IndexedDB ;
 - service worker et Web App Manifest pour le fonctionnement PWA.
 
@@ -317,6 +368,7 @@ src/
 │   └── ui/       Composants génériques : cartes, boutons, onglets, fenêtres
 ├── data/         Contenus rédigés : notes de version
 ├── hooks/        Logique réutilisable des écrans et interactions
+├── i18n/         Langues de l’interface et textes traduits, par domaine
 ├── models/       Logique de jeu : joueur, colonies, planète, bâtiments, économie, périodes hors ligne, succès
 ├── services/     Persistance locale, installation, service worker, mesure d’audience
 ├── stores/       État global Zustand (partie, connexion, installation, thème…)

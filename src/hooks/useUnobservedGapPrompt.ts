@@ -1,12 +1,13 @@
 import { useUser } from "../stores/userStore";
 import { useOnlineStatus } from "../stores/onlineStatusStore";
 import { UNOBSERVED_OFFLINE_CREDIT_CAP_MS } from "../utils/constants";
+import { getLanguage } from "../i18n/locale";
 
 const HOUR_MS = 60 * 60 * 1000;
 
 function formatSince(timestamp: number, now: number): string {
   const date = new Date(timestamp);
-  const time = new Intl.DateTimeFormat("fr-FR", {
+  const time = new Intl.DateTimeFormat(getLanguage(), {
     hour: "2-digit",
     minute: "2-digit",
   }).format(date);
@@ -17,7 +18,7 @@ function formatSince(timestamp: number, now: number): string {
   yesterday.setDate(yesterday.getDate() - 1);
   if (yesterday.toDateString() === date.toDateString()) return `hier à ${time}`;
 
-  const day = new Intl.DateTimeFormat("fr-FR", {
+  const day = new Intl.DateTimeFormat(getLanguage(), {
     weekday: "long",
     day: "numeric",
     month: "long",

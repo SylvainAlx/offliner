@@ -1,3 +1,6 @@
+import i18n from "i18next";
+import sourceInhabitants from "../i18n/locales/fr/inhabitants.json";
+import { SOURCE_LANGUAGE } from "../i18n/languages";
 import { MAX_DESCRIPTION_LENGTH, NOTABLE_INTERVAL_MS } from "../utils/constants";
 import { createRandom, hashSeed } from "../utils/planetSprite";
 import {
@@ -39,7 +42,14 @@ export interface NotableChanges {
   description: string;
 }
 
-export const LEADER_TITLE = "Chef planétaire";
+/**
+ * The texts inhabitants arrive with. Saves keep them in French, the source
+ * language, as every version did: i18n/notableTexts shows them in the
+ * player's language, and a text the player wrote stays as written.
+ */
+const DEFAULT_TITLES = sourceInhabitants.titles;
+
+export const LEADER_TITLE = DEFAULT_TITLES.leader;
 
 const FIRST_NAMES = ["Alia", "Bastien", "Céleste", "Dorian", "Elio", "Faustine", "Gaspard", "Héloïse", "Ilan", "Joran", "Kaëlle", "Lucien", "Maëva", "Nolan", "Orane", "Pélagie", "Quentin", "Rhéa", "Soren", "Talia", "Ulysse", "Vesna", "Wilfried", "Ysée", "Zéphyr"];
 const LAST_NAMES = ["Arkan", "Belmont", "Castel", "Davos", "Ferral", "Galen", "Hartmann", "Ivanoff", "Kessler", "Lorne", "Marek", "Nadir", "Orsini", "Prax", "Rennard", "Solberg", "Tavern", "Valmont", "Varga", "Zorin"];
@@ -52,10 +62,7 @@ export function generateInhabitantName(random: () => number = Math.random): stri
   return `${pick(FIRST_NAMES, random)} ${pick(LAST_NAMES, random)}`;
 }
 
-/** "de Velora", but "d'Arays" before a vowel. */
-export function elidedOf(name: string): string {
-  return /^[aeiouyàâäéèêëîïôöùûüh]/i.test(name) ? `d'${name}` : `de ${name}`;
-}
+export { elidedOf } from "../i18n/grammar";
 
 /** The leader every planet starts with. */
 export function createLeader(
@@ -71,25 +78,28 @@ export function createLeader(
     colonyId,
     name: generateInhabitantName(random),
     title: LEADER_TITLE,
-    description: `Guide la colonie ${elidedOf(planetName)} depuis le premier jour.`,
+    description: i18n.t("inhabitants:leaderStory", { lng: SOURCE_LANGUAGE, planet: planetName }),
     featuredAt,
     isCustomized: false,
   };
 }
 
-/** Titles the weekly inhabitants arrive with, until the player picks one. */
+/**
+ * Titles the weekly inhabitants arrive with, until the player picks one. The
+ * order draws each week's title: changing it changes the titles to come.
+ */
 const WEEKLY_TITLES = [
-  "Figure de la colonie",
-  "Âme du quartier",
-  "Esprit inventif",
-  "Mémoire de la colonie",
-  "Cœur vaillant",
-  "Main verte",
-  "Regard vers les étoiles",
-  "Voix du peuple",
-  "Bâtisseur de l'ombre",
-  "Gardien des réserves",
-];
+  "figure",
+  "soul",
+  "inventive",
+  "memory",
+  "brave",
+  "greenThumb",
+  "stargazer",
+  "voice",
+  "builder",
+  "keeper",
+] as const satisfies readonly (keyof typeof DEFAULT_TITLES.weekly)[];
 
 /** Weeks completed since the planet was founded. */
 export function countWeeksSince(createdAt: number, now: number): number {
@@ -120,7 +130,7 @@ export function createWeeklyNotable(
     colonyId,
     name: generateInhabitantName(random),
     // Titles take turns, so two weeks in a row never share one.
-    title: WEEKLY_TITLES[(hashSeed(planetSeed) + week) % WEEKLY_TITLES.length],
+    title: DEFAULT_TITLES.weekly[WEEKLY_TITLES[(hashSeed(planetSeed) + week) % WEEKLY_TITLES.length]],
     description: "",
     featuredAt: createdAt + week * NOTABLE_INTERVAL_MS,
     isCustomized: false,
@@ -145,7 +155,7 @@ export function createRescuedNotable(
     origin: "rescued",
     colonyId,
     name: generateInhabitantName(createRandom(hashSeed(seed))),
-    title: "Venu des étoiles",
+    title: DEFAULT_TITLES.rescued,
     description: "",
     featuredAt,
     isCustomized: false,

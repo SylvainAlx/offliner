@@ -3,7 +3,7 @@ import { generateStarSystem } from "../../models/starSystem";
 import type { BuildingType } from "../../models/buildings";
 import { generateBuildingSprite } from "../../utils/buildingSprite";
 import { generateCompanionSprite } from "../../utils/companionSprite";
-import { PLANET_KIND_LABELS, generatePlanetSprite } from "../../utils/planetSprite";
+import { generatePlanetSprite } from "../../utils/planetSprite";
 import { generateStarSprite, STAR_SPRITE_SIZE } from "../../utils/starSprite";
 import {
   BUILDING_HEIGHT,
@@ -15,6 +15,7 @@ import {
   surfaceY,
 } from "../../utils/surfaceScene";
 import type { HomeScene } from "../../hooks/useHomePage";
+import { planetKindLabel } from "../../i18n/labels";
 
 type Run = { x: number; y: number; width: number; color: string };
 
@@ -170,7 +171,7 @@ export default function HomeIllustration({
       </svg>
 
       <span className="absolute bottom-3 left-3 z-1 rounded-full bg-black/45 px-2.5 py-1 text-[0.7rem] font-bold text-[#ffffff] backdrop-blur-sm">
-        🪐 {name} · {PLANET_KIND_LABELS[kind]}
+        🪐 {name} · {planetKindLabel(kind)}
       </span>
       <button
         type="button"

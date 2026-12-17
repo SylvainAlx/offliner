@@ -1,0 +1,34 @@
+{
+  "stars": {
+    "yellow": "Naine jaune",
+    "orange": "Naine orange",
+    "red": "Naine rouge",
+    "white": "Étoile blanche"
+  },
+  "planetKinds": {
+    "ocean": "Planète océanique",
+    "desert": "Planète désertique",
+    "ice": "Planète glacée",
+    "lava": "Planète volcanique",
+    "gas": "Géante gazeuse",
+    "toxic": "Planète acide"
+  },
+  "signalErrors": {
+    "format": "Ce n'est pas un signal Offliner : vérifiez que le code est complet.",
+    "version": "Ce signal vient d'une version d'Offliner que ce jeu ne sait pas lire.",
+    "checksum": "Le signal est abîmé : il manque ou il y a en trop des caractères.",
+    "content": "Le signal est illisible : son contenu n'est pas valide."
+  },
+  "reports": {
+    "founded": "{{target}} colonisée par {{colonists}} colons.",
+    "delivered": "Cargo livré sur {{target}} : {{cargo}}.",
+    "returned": "Impossible de se poser sur {{target}} : tout est revenu au point de départ.",
+    "exploration": {
+      "metal": "Exploration de retour sur {{target}} avec un gisement à la dérive : {{gains}}.",
+      "offlinium": "Exploration de retour sur {{target}} avec une poche d'Offlinium : {{gains}}.",
+      "wreck": "Exploration de retour sur {{target}} : une épave a été récupérée, {{gains}}.",
+      "survivor": "Exploration de retour sur {{target}} avec une personne rescapée à bord : {{name}}. Rendez-vous dans la section Habitants.",
+      "nothing": "Exploration de retour sur {{target}} : vos explorateurs n'ont trouvé que du vide."
+    }
+  }
+}

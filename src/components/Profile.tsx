@@ -1,12 +1,15 @@
 import Card from "./ui/Card";
 import Button from "./ui/Button";
 import { useProfile } from "../hooks/useProfile";
+import { getLanguage } from "../i18n/locale";
 
-const createdAtFormatter = new Intl.DateTimeFormat("fr-FR", {
-  day: "numeric",
-  month: "long",
-  year: "numeric",
-});
+function formatCreatedAt(date: Date | number): string {
+  return new Intl.DateTimeFormat(getLanguage(), {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+  }).format(date);
+}
 
 export default function Profile() {
   const { createdAt, handleSubmit, name, setName, isSaved, setIsSaved } =
@@ -16,7 +19,7 @@ export default function Profile() {
     <Card
       ariaLabel="Profil de l'utilisateur"
       title={name}
-      subtitle={`Membre depuis le ${createdAtFormatter.format(createdAt)}`}
+      subtitle={`Membre depuis le ${formatCreatedAt(createdAt)}`}
     >
       <form className="mt-4 w-full" onSubmit={handleSubmit}>
         <label

@@ -6,6 +6,7 @@ import Header from "./components/layouts/Header";
 import Footer from "./components/layouts/Footer";
 import Profile from "./components/Profile";
 import ThemeSettings from "./components/ThemeSettings";
+import LanguageSettings from "./components/LanguageSettings";
 import Tracking from "./components/Tracking";
 import Status from "./components/Status";
 import Planet from "./components/Planet";
@@ -133,6 +134,7 @@ function AppContent() {
         return (
           <>
             <Profile />
+            <LanguageSettings />
             <ThemeSettings />
             <Status />
             <Tracking />

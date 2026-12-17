@@ -5,6 +5,8 @@ import { MAX_DESCRIPTION_LENGTH, MAX_NAME_LENGTH } from "../../utils/constants";
 import { SPECIALTIES, describeSpecialtyBonus, getSpecialty } from "../../models/specialty";
 import CompanionSprite from "../CompanionSprite";
 import Modal from "../ui/Modal";
+import { specialtyLabel } from "../../i18n/labels";
+import { notableDescription, notableTitle, toStoredNotableTexts } from "../../i18n/notableTexts";
 
 const inputClass =
   "min-h-11 w-full rounded-[10px] border border-(--gray-200) bg-(--surface) px-3 py-2.5 font-inherit text-[0.9rem] text-(--gray-900) outline-offset-1 focus:outline-2 focus:outline-(--accent-border)";
@@ -23,15 +25,18 @@ export default function NotableEditModal({
   const colonies = useUser((state) => state.user.colonies);
   const specialty = getSpecialty(notable);
   const [name, setName] = useState(notable.name);
-  const [title, setTitle] = useState(notable.title);
-  const [description, setDescription] = useState(notable.description);
+  // Default texts show in the player's language, and are saved back as they were.
+  const [title, setTitle] = useState(() => notableTitle(notable.title));
+  const [description, setDescription] = useState(() => notableDescription(notable.description));
   const isLeader = notable.role === "leader";
   const isRescued = notable.origin === "rescued";
   const idPrefix = `notable-${notable.id}`;
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (updateNotable(notable.id, { name, title, description })) onClose();
+    if (updateNotable(notable.id, toStoredNotableTexts(notable, { name, title, description }))) {
+      onClose();
+    }
   }
 
   return (
@@ -65,7 +70,7 @@ export default function NotableEditModal({
         <div className="mt-3 rounded-xl border border-(--accent-border) bg-(--accent-bg) p-3 text-[0.8rem] text-(--gray-800)">
           <p className="m-0">
             <strong>
-              {SPECIALTIES[specialty].icon} {SPECIALTIES[specialty].label}
+              {SPECIALTIES[specialty].icon} {specialtyLabel(specialty)}
             </strong>{" "}
             : {describeSpecialtyBonus(specialty)}
             {SPECIALTIES[specialty].isEmpireWide ? "" : ", sur la planète où il vit"}.

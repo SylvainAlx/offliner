@@ -1,0 +1,12 @@
+{
+  "resources": {
+    "metal": "Métal",
+    "food": "Alimentation",
+    "offlinium": "Offlinium"
+  },
+  "expeditions": {
+    "colonization": "Colonisation",
+    "cargo": "Cargo",
+    "exploration": "Exploration"
+  }
+}

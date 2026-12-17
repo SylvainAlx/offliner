@@ -5,10 +5,10 @@ import {
   ENERGY_ICON,
   POPULATION_ICON,
   RESOURCE_ICONS,
-  RESOURCE_LABELS,
   RESOURCE_TYPES,
   formatAmount,
 } from "../models/resources";
+import { resourceLabel } from "../i18n/labels";
 
 /** Stocks, energy balance and population, always in sight. */
 export default function ResourceBar() {
@@ -35,8 +35,8 @@ export default function ResourceBar() {
           <Chip
             key={type}
             tone={isFull ? "warning" : "default"}
-            title={`${RESOURCE_LABELS[type]} : ${amount} / ${capacity}${isFull ? " (dépôt plein)" : ""}`}
-            aria-label={`${amount} ${RESOURCE_LABELS[type]} sur ${capacity}${isFull ? ", dépôt plein" : ""}`}
+            title={`${resourceLabel(type)} : ${amount} / ${capacity}${isFull ? " (dépôt plein)" : ""}`}
+            aria-label={`${amount} ${resourceLabel(type)} sur ${capacity}${isFull ? ", dépôt plein" : ""}`}
           >
             <span aria-hidden="true">{RESOURCE_ICONS[type]}</span>
             {amount}

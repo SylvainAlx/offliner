@@ -3,12 +3,12 @@ import {
   ENERGY_ICON,
   POPULATION_ICON,
   RESOURCE_ICONS,
-  RESOURCE_LABELS,
   formatAmount,
 } from "../../models/resources";
 import { OFFLINIUM_PER_HOUR } from "../../utils/constants";
 import { formatSigned } from "../../utils/format";
 import PlanetSection from "../PlanetSection";
+import { resourceLabel } from "../../i18n/labels";
 
 function percent(value: number): string {
   return `${Math.round(value * 100)} %`;
@@ -140,7 +140,7 @@ export default function PlanetBalance() {
   const full = (["metal", "food"] as const).filter(isFull);
   if (full.length > 0) {
     warnings.push(
-      `Dépôt plein (${full.map((type) => RESOURCE_LABELS[type].toLowerCase()).join(" et ")}) : ce qui est produit en plus est perdu. Améliorez le dépôt.`,
+      `Dépôt plein (${full.map((type) => resourceLabel(type).toLowerCase()).join(" et ")}) : ce qui est produit en plus est perdu. Améliorez le dépôt.`,
     );
   }
   const isSlowed = economy.productionFactor < 1;
@@ -163,12 +163,12 @@ export default function PlanetBalance() {
         <Group title="Production">
           <Production
             icon={RESOURCE_ICONS.metal}
-            label={RESOURCE_LABELS.metal}
+            label={resourceLabel("metal")}
             value={formatSigned(economy.metalPerHour)}
           />
           <Production
             icon={RESOURCE_ICONS.food}
-            label={RESOURCE_LABELS.food}
+            label={resourceLabel("food")}
             detail={`${formatAmount(economy.foodPerHour)} produits · ${formatAmount(economy.foodEatenPerHour)} mangés`}
             value={formatSigned(foodBalance)}
             // Less than one unit short shows as 0: not a loss to point out.
@@ -216,7 +216,7 @@ export default function PlanetBalance() {
             <Gauge
               key={type}
               icon={RESOURCE_ICONS[type]}
-              label={`Dépôt : ${RESOURCE_LABELS[type].toLowerCase()}`}
+              label={`Dépôt : ${resourceLabel(type).toLowerCase()}`}
               value={colony.resources[type]}
               max={economy.storageCapacity[type]}
               isAlert={isFull(type)}

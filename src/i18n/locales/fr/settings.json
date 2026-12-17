@@ -1,0 +1,15 @@
+{
+  "theme": {
+    "title": "Apparence",
+    "subtitle": "« Système » suit le réglage clair ou sombre de votre appareil.",
+    "groupLabel": "Thème",
+    "system": "Système",
+    "light": "Clair",
+    "dark": "Sombre"
+  },
+  "language": {
+    "title": "Langue",
+    "subtitle": "La langue de l'interface. Votre partie ne change pas.",
+    "groupLabel": "Langue de l'interface"
+  }
+}

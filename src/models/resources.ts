@@ -1,4 +1,5 @@
 import { isNonNegativeNumber, isRecord } from "../utils/sanitize";
+import { getLanguage } from "../i18n/locale";
 
 /** Resources that are stored. Energy is a balance, not a stock. */
 export const RESOURCE_TYPES = ["metal", "food", "offlinium"] as const;
@@ -10,12 +11,6 @@ export type Resources = Record<ResourceType, number>;
 
 /** A cost or a refund: missing resources count as 0. */
 export type ResourceAmounts = Partial<Record<ResourceType, number>>;
-
-export const RESOURCE_LABELS: Record<ResourceType, string> = {
-  metal: "Métal",
-  food: "Alimentation",
-  offlinium: "Offlinium",
-};
 
 export const RESOURCE_ICONS: Record<ResourceType, string> = {
   metal: "🔩",
@@ -69,7 +64,7 @@ export function nonZeroResources(
 }
 
 export function formatAmount(value: number): string {
-  return Math.floor(value).toLocaleString("fr-FR");
+  return Math.floor(value).toLocaleString(getLanguage());
 }
 
 export function formatResources(amounts: ResourceAmounts): string {

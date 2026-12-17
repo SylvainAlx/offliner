@@ -1,11 +1,11 @@
 import {
   RESOURCE_ICONS,
-  RESOURCE_LABELS,
   formatAmount,
   nonZeroResources,
   type ResourceAmounts,
 } from "../models/resources";
 import Button from "./ui/Button";
+import { resourceLabel } from "../i18n/labels";
 
 interface CraftTileProps {
   elementName: string;
@@ -27,7 +27,7 @@ interface CraftTileProps {
 
 function describeCost(cost: ResourceAmounts): string {
   const parts = nonZeroResources(cost).map(
-    ([type, value]) => `${formatAmount(value)} ${RESOURCE_LABELS[type]}`,
+    ([type, value]) => `${formatAmount(value)} ${resourceLabel(type)}`,
   );
   return parts.length > 0 ? parts.join(" et ") : "rien";
 }
@@ -71,7 +71,7 @@ export function CraftTile({
           <span
             key={type}
             className={missing[type] ? "text-(--red-dark)" : "text-(--accent)"}
-            title={RESOURCE_LABELS[type]}
+            title={resourceLabel(type)}
           >
             {formatAmount(value)} {RESOURCE_ICONS[type]}
           </span>

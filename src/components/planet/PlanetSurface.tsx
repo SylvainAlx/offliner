@@ -24,12 +24,14 @@ import BuildingParts from "./BuildingParts";
 import PixelRuns from "./PixelRuns";
 import SurfaceWalkers from "./SurfaceWalkers";
 import DysonSphere from "../DysonSphere";
+import { buildingLabel } from "../../i18n/labels";
+import { notableTitle } from "../../i18n/notableTexts";
 
 /** Middle of the star in the sky of the scene. */
 const SKY_STAR = { x: 118, y: 13 };
 
 function describeTile(tile: BuildingTileData): string {
-  const name = tile.definition.label;
+  const name = buildingLabel(tile.definition.type);
   if (tile.isUnderConstruction) return `${name}, en construction vers le niveau ${tile.nextLevel}`;
   if (tile.blocker === "locked") {
     return `${name}, verrouillé, nécessite ${tile.missingRequirements.map(describeRequirement).join(" et ")}`;
@@ -268,7 +270,7 @@ export default function PlanetSurface() {
               onClick={() => setSelectedId(null)}
               title="Fermer"
             >
-              <strong>{selected.name}</strong> · {selected.title}
+              <strong>{selected.name}</strong> · {notableTitle(selected.title)}
             </button>
           )}
         </div>

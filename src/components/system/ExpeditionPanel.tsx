@@ -5,7 +5,6 @@ import type { SystemPlanet } from "../../models/starSystem";
 import type { ExpeditionCargo, TravelKind } from "../../models/expedition";
 import {
   RESOURCE_ICONS,
-  RESOURCE_LABELS,
   formatAmount,
   formatResources,
   missingResources,
@@ -14,10 +13,12 @@ import {
 import { COLONISTS_PER_SHIP } from "../../utils/constants";
 import { formatWait } from "../../utils/format";
 import type { Travel } from "../../models/expedition";
+import { getLanguage } from "../../i18n/locale";
+import { resourceLabel } from "../../i18n/labels";
 
 /** "0,8 UA" within a system, "2,3 al" between systems. */
 function formatDistance(travel: Travel): string {
-  return `${travel.distance.toLocaleString("fr-FR", { maximumFractionDigits: 1 })} ${travel.unit}`;
+  return `${travel.distance.toLocaleString(getLanguage(), { maximumFractionDigits: 1 })} ${travel.unit}`;
 }
 
 function describeBlocker(plan: ExpeditionPlan, user: User): string | null {
@@ -70,7 +71,7 @@ function CargoInputs({
         return (
           <label key={type} className="flex flex-col gap-1 text-[0.72rem] font-bold text-(--gray-700)">
             <span>
-              {RESOURCE_ICONS[type]} {RESOURCE_LABELS[type]}
+              {RESOURCE_ICONS[type]} {resourceLabel(type)}
             </span>
             <span className="flex gap-1">
               <input
@@ -89,7 +90,7 @@ function CargoInputs({
                 type="button"
                 className="min-h-10 shrink-0 cursor-pointer rounded-[10px] border border-(--gray-200) bg-(--gray-50) px-2 text-[0.7rem] font-bold text-(--gray-700) hover:bg-(--gray-100)"
                 onClick={() => onChange({ ...cargo, [type]: max })}
-                aria-label={`Charger le maximum de ${RESOURCE_LABELS[type].toLowerCase()}`}
+                aria-label={`Charger le maximum de ${resourceLabel(type).toLowerCase()}`}
               >
                 max
               </button>
@@ -223,7 +224,7 @@ export default function ExpeditionPanel({
             <span
               key={resource}
               className={missing[resource] ? "text-(--red-dark)" : "text-(--gray-900)"}
-              title={resource === "offlinium" ? "Carburant" : RESOURCE_LABELS[resource]}
+              title={resource === "offlinium" ? "Carburant" : resourceLabel(resource)}
             >
               {formatAmount(value)} {RESOURCE_ICONS[resource]}
             </span>

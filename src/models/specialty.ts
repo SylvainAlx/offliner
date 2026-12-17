@@ -1,3 +1,4 @@
+import i18n from "i18next";
 import { hashSeed } from "../utils/planetSprite";
 import type { Notable } from "./notable";
 
@@ -28,63 +29,28 @@ export type SpecialistCounts = Record<Specialty, number>;
 export const SPECIALTY_BONUS = 0.05;
 
 export interface SpecialtyDefinition {
-  label: string;
   icon: string;
-  /** What the bonus does, for a total of `percent` %. */
-  describe: (percent: number) => string;
   /** Whether the bonus helps the whole empire rather than their planet. */
   isEmpireWide: boolean;
 }
 
+/** Names and effects: i18n/locales/<language>/inhabitants.json. */
 export const SPECIALTIES: Record<Specialty, SpecialtyDefinition> = {
-  geologist: { label: "Géologue", icon: "⛏️", describe: (p) => `+${p} % de métal`, isEmpireWide: false },
-  agronomist: {
-    label: "Agronome",
-    icon: "🌾",
-    describe: (p) => `+${p} % d'aliments`,
-    isEmpireWide: false,
-  },
-  physicist: {
-    label: "Physicien·ne",
-    icon: "⚛️",
-    describe: (p) => `+${p} % d'énergie`,
-    isEmpireWide: false,
-  },
-  engineer: {
-    label: "Ingénieur·e",
-    icon: "🏗️",
-    describe: (p) => `chantiers ${p} % plus rapides`,
-    isEmpireWide: false,
-  },
-  logistician: {
-    label: "Logisticien·ne",
-    icon: "📦",
-    describe: (p) => `+${p} % de capacité du dépôt et des cargos`,
-    isEmpireWide: false,
-  },
-  medic: {
-    label: "Médecin",
-    icon: "🩺",
-    describe: (p) => `+${p} % de croissance de la population`,
-    isEmpireWide: false,
-  },
-  pilot: {
-    label: "Pilote",
-    icon: "🚀",
-    describe: (p) => `vols ${p} % plus rapides au départ de la planète`,
-    isEmpireWide: false,
-  },
-  researcher: {
-    label: "Chercheur·se",
-    icon: "🔬",
-    describe: (p) => `+${p} % d'Offlinium, pour tout l'empire`,
-    isEmpireWide: true,
-  },
+  geologist: { icon: "⛏️", isEmpireWide: false },
+  agronomist: { icon: "🌾", isEmpireWide: false },
+  physicist: { icon: "⚛️", isEmpireWide: false },
+  engineer: { icon: "🏗️", isEmpireWide: false },
+  logistician: { icon: "📦", isEmpireWide: false },
+  medic: { icon: "🩺", isEmpireWide: false },
+  pilot: { icon: "🚀", isEmpireWide: false },
+  researcher: { icon: "🔬", isEmpireWide: true },
 };
 
 /** What `count` specialists of a kind bring together: "+10 % de métal". */
 export function describeSpecialtyBonus(specialty: Specialty, count = 1): string {
-  return SPECIALTIES[specialty].describe(Math.round(SPECIALTY_BONUS * 100 * count));
+  return i18n.t(`inhabitants:specialties.${specialty}.effect`, {
+    percent: Math.round(SPECIALTY_BONUS * 100 * count),
+  });
 }
 
 export function emptySpecialists(): SpecialistCounts {

@@ -6,9 +6,11 @@ import SignalCard from "./SignalCard";
 import SignalShare from "./SignalShare";
 import { useUser } from "../../stores/userStore";
 import { getRadarMessageLength } from "../../models/buildings";
-import { SIGNAL_ERROR_MESSAGES, type SentSignal } from "../../models/signal";
+import { type SentSignal } from "../../models/signal";
 import type { SignalReception } from "../../models/user";
 import { readQrCodeFromImage } from "../../utils/qrImage";
+import { signalErrorMessage } from "../../i18n/labels";
+import { notableTitle } from "../../i18n/notableTexts";
 
 type Tab = "emit" | "receive" | "journal";
 
@@ -83,7 +85,7 @@ function EmitPanel() {
           </div>
           <div className="min-w-0 [overflow-wrap:anywhere]" aria-live="polite">
             <strong className="block text-[0.85rem] text-(--gray-900)">{author.name}</strong>
-            <span className="block text-[0.72rem] font-bold text-(--accent)">{author.title}</span>
+            <span className="block text-[0.72rem] font-bold text-(--accent)">{notableTitle(author.title)}</span>
             <span className="block text-[0.68rem] text-(--gray-500)">
               Seul le chef d&apos;une planète signe ses signaux.
             </span>
@@ -125,7 +127,7 @@ function describeReception(reception: SignalReception): { text: string; tone: "o
     case "noRadar":
       return { text: "Il faut un radar pour capter les signaux.", tone: "error" };
     case "error":
-      return { text: SIGNAL_ERROR_MESSAGES[reception.error], tone: "error" };
+      return { text: signalErrorMessage(reception.error), tone: "error" };
   }
 }
 

@@ -8,6 +8,7 @@ export default defineConfig({
   test: {
     include: ['tests/**/*.test.ts'],
     environment: 'node',
+    setupFiles: ['tests/setup/i18n.ts'],
     env: { TZ: 'Europe/Paris' },
     restoreMocks: true,
     unstubGlobals: true,

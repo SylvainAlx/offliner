@@ -20,15 +20,6 @@ export interface PlanetSprite {
   runs: PlanetSpriteRun[];
 }
 
-export const PLANET_KIND_LABELS: Record<PlanetKind, string> = {
-  ocean: "Planète océanique",
-  desert: "Planète désertique",
-  ice: "Planète glacée",
-  lava: "Planète volcanique",
-  gas: "Géante gazeuse",
-  toxic: "Planète acide",
-};
-
 interface Palette {
   /** Surface colors, from the lowest to the highest ground. */
   surface: string[];

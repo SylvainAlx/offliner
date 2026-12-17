@@ -56,19 +56,20 @@ import {
 } from "../utils/constants";
 import {
   ACHIEVEMENT_REWARDS,
-  ACHIEVEMENT_TIER_LABELS,
   type AchievementTier,
 } from "../models/achievement";
 import { DYSON_TOTAL_COST, getDysonStageCost } from "../models/dyson";
 import { INHABITANTS_PER_WALKER, MAX_WALKERS } from "../utils/surfaceWalkers";
 import Card from "./ui/Card";
+import { getLanguage } from "../i18n/locale";
+import { achievementTierLabel, buildingDescription, buildingLabel } from "../i18n/labels";
 
 const text = "m-0 text-[0.86rem] leading-normal text-(--gray-600)";
 const list = "m-0 grid list-none gap-1.5 p-0";
 const bullet =
   "relative pl-4 text-[0.86rem] leading-normal text-(--gray-600) before:absolute before:left-0.5 before:top-[0.6em] before:size-1.5 before:rounded-full before:bg-(--accent-border) before:content-['']";
 
-const format = (value: number) => value.toLocaleString("fr-FR");
+const format = (value: number) => value.toLocaleString(getLanguage());
 
 /** The three ideas to know before anything else. */
 const ESSENTIALS = [
@@ -307,7 +308,7 @@ export default function Help() {
               {Object.entries(ACHIEVEMENT_REWARDS)
                 .map(
                   ([tier, reward]) =>
-                    `${ACHIEVEMENT_TIER_LABELS[tier as AchievementTier]} ${format(reward)} ⬡`,
+                    `${achievementTierLabel(tier as AchievementTier)} ${format(reward)} ⬡`,
                 )
                 .join(", ")}
               .
@@ -359,8 +360,8 @@ export default function Help() {
                   {BUILDINGS[type].icon}
                 </span>
                 <span>
-                  <strong className="text-(--gray-900)">{BUILDINGS[type].label}</strong> —{" "}
-                  {BUILDINGS[type].description}
+                  <strong className="text-(--gray-900)">{buildingLabel(type)}</strong> —{" "}
+                  {buildingDescription(type)}
                   {getRequirements(type, emptyLevels()).length > 0 && (
                     <span className="mt-0.5 block text-[0.76rem] text-(--gray-500)">
                       🔒 Nécessite :{" "}
@@ -432,7 +433,7 @@ export default function Help() {
             l&apos;alimentation à{" "}
             {format(BASE_STORAGE_CAPACITY * FOOD_STORAGE_RATIO)}, et chaque
             niveau multiplie ces capacités par{" "}
-            {STORAGE_CAPACITY_FACTOR.toLocaleString("fr-FR")}. Au-delà, ce qui est
+            {STORAGE_CAPACITY_FACTOR.toLocaleString(getLanguage())}. Au-delà, ce qui est
             produit est perdu. L&apos;Offlinium n&apos;est jamais plafonné.
           </p>
         </HelpSection>
@@ -489,7 +490,7 @@ export default function Help() {
               attendent : débloquez un emplacement avec l&apos;alimentation de la
               planète affichée ({format(getSlotCost(0))} pour le{" "}
               {BASE_WEEKLY_SLOTS + 1}ᵉ, puis{" "}
-              {SLOT_COST_FACTOR.toLocaleString("fr-FR")} fois plus à chaque fois),
+              {SLOT_COST_FACTOR.toLocaleString(getLanguage())} fois plus à chaque fois),
               et l&apos;habitant qui attendait arrive aussitôt. Sans limite de
               nombre.
             </li>
@@ -524,7 +525,7 @@ export default function Help() {
           <ul className={list}>
             <li className={bullet}>
               Chaque niveau de spatioport porte{" "}
-              {SPACEPORT_RANGE_AU_PER_LEVEL.toLocaleString("fr-FR")} UA plus loin,
+              {SPACEPORT_RANGE_AU_PER_LEVEL.toLocaleString(getLanguage())} UA plus loin,
               depuis sa planète. Les planètes hors de portée sont estompées sur la
               carte.
             </li>
@@ -668,7 +669,7 @@ export default function Help() {
               Chaque emplacement de plus se débloque avec l&apos;alimentation de la
               planète de départ : {format(getSlotCost(0))} pour le{" "}
               {BASE_RESCUE_SLOTS + 1}ᵉ, puis{" "}
-              {SLOT_COST_FACTOR.toLocaleString("fr-FR")} fois plus à chaque
+              {SLOT_COST_FACTOR.toLocaleString(getLanguage())} fois plus à chaque
               fois ({format(getSlotCost(1))}, {format(getSlotCost(2))}…).
               Il faut donc agrandir le dépôt pour stocker assez d&apos;alimentation.
               Sans limite de nombre.

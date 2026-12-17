@@ -12,12 +12,15 @@ import {
 import { NOTABLE_INTERVAL_MS } from "../../utils/constants";
 import { formatWait } from "../../utils/format";
 import { formatResources, missingResources } from "../../models/resources";
+import { getLanguage } from "../../i18n/locale";
+import { specialtyLabel } from "../../i18n/labels";
+import { notableDescription, notableTitle } from "../../i18n/notableTexts";
 
 const spriteClass =
   "block [image-rendering:pixelated] [shape-rendering:crispEdges]";
 
 function formatFeaturedDay(ts: number): string {
-  return new Intl.DateTimeFormat("fr-FR", {
+  return new Intl.DateTimeFormat(getLanguage(), {
     day: "numeric",
     month: "long",
     year: "numeric",
@@ -57,7 +60,7 @@ function LeaderHero({
       <div className="min-w-0 flex-1">
         <div className="flex flex-wrap items-center gap-1.5 max-sm:justify-center">
           <span className="inline-block rounded-full bg-(--accent-solid) px-2 py-0.5 text-[0.62rem] font-extrabold tracking-wide text-(--on-color) uppercase">
-            {leader.title}
+            {notableTitle(leader.title)}
           </span>
           {!leader.isCustomized && <NewBadge />}
         </div>
@@ -65,7 +68,7 @@ function LeaderHero({
           {leader.name}
         </strong>
         <p className="m-0 mt-1 text-[0.82rem] leading-snug text-(--gray-600) [overflow-wrap:anywhere]">
-          {leader.description || "Son histoire reste à écrire."}
+          {notableDescription(leader.description) || "Son histoire reste à écrire."}
         </p>
         <span className="mt-1.5 block text-[0.7rem] text-(--gray-500)">
           À la tête de la colonie depuis le{" "}
@@ -197,7 +200,7 @@ function NotableTile({
             : "border-(--accent-border) shadow-(--shadow-sm)",
         ].join(" ")}
         onClick={onEdit}
-        aria-label={`${notable.name}, ${notable.title}, ${label}${notable.role === "leader" ? ", signe les signaux de sa planète" : ""}${specialty ? `, ${SPECIALTIES[specialty].label}` : ""}${notable.isCustomized ? "" : ", à personnaliser"}`}
+        aria-label={`${notable.name}, ${notableTitle(notable.title)}, ${label}${notable.role === "leader" ? ", signe les signaux de sa planète" : ""}${specialty ? `, ${specialtyLabel(specialty)}` : ""}${notable.isCustomized ? "" : ", à personnaliser"}`}
       >
         <div className="flex w-full items-center justify-between gap-1">
           <span className="font-(--mono) text-[0.62rem] font-bold text-(--gray-500) [overflow-wrap:anywhere] text-left">
@@ -215,14 +218,14 @@ function NotableTile({
           {notable.name}
         </strong>
         <span className="text-[0.68rem] font-bold text-(--accent) [overflow-wrap:anywhere]">
-          {notable.title}
+          {notableTitle(notable.title)}
         </span>
         {specialty && (
           <span
             className="rounded-full bg-(--accent-bg) px-2 py-0.5 text-[0.64rem] font-bold text-(--gray-800)"
             title={describeSpecialtyBonus(specialty)}
           >
-            {SPECIALTIES[specialty].icon} {SPECIALTIES[specialty].label}
+            {SPECIALTIES[specialty].icon} {specialtyLabel(specialty)}
           </span>
         )}
         {notable.role === "leader" && (
@@ -236,7 +239,7 @@ function NotableTile({
           </span>
         )}
         <p className="m-0 line-clamp-3 text-[0.72rem] leading-snug text-(--gray-600) [overflow-wrap:anywhere]">
-          {notable.description ||
+          {notableDescription(notable.description) ||
             (notable.isCustomized ? "" : "Touchez pour raconter son histoire.")}
         </p>
       </button>

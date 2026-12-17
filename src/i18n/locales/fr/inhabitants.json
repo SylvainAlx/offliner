@@ -1,0 +1,53 @@
+{
+  "specialties": {
+    "geologist": {
+      "label": "Géologue",
+      "effect": "+{{percent}} % de métal"
+    },
+    "agronomist": {
+      "label": "Agronome",
+      "effect": "+{{percent}} % d'aliments"
+    },
+    "physicist": {
+      "label": "Physicien·ne",
+      "effect": "+{{percent}} % d'énergie"
+    },
+    "engineer": {
+      "label": "Ingénieur·e",
+      "effect": "chantiers {{percent}} % plus rapides"
+    },
+    "logistician": {
+      "label": "Logisticien·ne",
+      "effect": "+{{percent}} % de capacité du dépôt et des cargos"
+    },
+    "medic": {
+      "label": "Médecin",
+      "effect": "+{{percent}} % de croissance de la population"
+    },
+    "pilot": {
+      "label": "Pilote",
+      "effect": "vols {{percent}} % plus rapides au départ de la planète"
+    },
+    "researcher": {
+      "label": "Chercheur·se",
+      "effect": "+{{percent}} % d'Offlinium, pour tout l'empire"
+    }
+  },
+  "titles": {
+    "leader": "Chef planétaire",
+    "rescued": "Venu des étoiles",
+    "weekly": {
+      "figure": "Figure de la colonie",
+      "soul": "Âme du quartier",
+      "inventive": "Esprit inventif",
+      "memory": "Mémoire de la colonie",
+      "brave": "Cœur vaillant",
+      "greenThumb": "Main verte",
+      "stargazer": "Regard vers les étoiles",
+      "voice": "Voix du peuple",
+      "builder": "Bâtisseur de l'ombre",
+      "keeper": "Gardien des réserves"
+    }
+  },
+  "leaderStory": "Guide la colonie {{planet, of}} depuis le premier jour."
+}

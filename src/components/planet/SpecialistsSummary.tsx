@@ -4,6 +4,7 @@ import {
   SPECIALTY_TYPES,
   describeSpecialtyBonus,
 } from "../../models/specialty";
+import { specialtyLabel } from "../../i18n/labels";
 
 /** The notable inhabitants' bonuses on a planet. */
 export default function SpecialistsSummary({ colony }: { colony: Colony }) {
@@ -21,7 +22,7 @@ export default function SpecialistsSummary({ colony }: { colony: Colony }) {
         <ul className="m-0 mt-1 grid list-none gap-0.5 p-0">
           {present.map((type) => (
             <li key={type}>
-              {SPECIALTIES[type].icon} {SPECIALTIES[type].label}
+              {SPECIALTIES[type].icon} {specialtyLabel(type)}
               {colony.specialists[type] > 1 ? ` ×${colony.specialists[type]}` : ""} :{" "}
               {describeSpecialtyBonus(type, colony.specialists[type])}
             </li>

@@ -6,12 +6,12 @@ import {
   ENERGY_ICON,
   POPULATION_ICON,
   RESOURCE_ICONS,
-  RESOURCE_LABELS,
   formatAmount,
 } from "../models/resources";
 import { useUser } from "../stores/userStore";
 import Button from "./ui/Button";
 import Card from "./ui/Card";
+import { buildingLabel, resourceLabel } from "../i18n/labels";
 
 /** "+12/h", "−3/h": a rate per hour, rounded down to whole units. */
 function formatRate(value: number): string {
@@ -68,7 +68,7 @@ function ConstructionStatus({
   const building = BUILDINGS[construction.type];
   return (
     <p className="m-0 text-[0.78rem] font-bold text-(--gray-700)">
-      <span aria-hidden="true">🏗️</span> {building.icon} {building.label} niv.{" "}
+      <span aria-hidden="true">🏗️</span> {building.icon} {buildingLabel(building.type)} niv.{" "}
       {construction.targetLevel}
       <span className="font-normal text-(--gray-600)">
         {" "}
@@ -104,20 +104,20 @@ export default function Empire({
         <div className={grid}>
           <Stat
             icon={RESOURCE_ICONS.metal}
-            label={RESOURCE_LABELS.metal}
+            label={resourceLabel("metal")}
             value={formatAmount(totals.metal)}
             detail={formatRate(totals.metalPerHour)}
           />
           <Stat
             icon={RESOURCE_ICONS.food}
-            label={RESOURCE_LABELS.food}
+            label={resourceLabel("food")}
             value={formatAmount(totals.food)}
             detail={`${formatRate(foodNet)} (${formatAmount(totals.foodPerHour)} produits, ${formatAmount(totals.foodEatenPerHour)} mangés)`}
             isAlert={foodNet < 0}
           />
           <Stat
             icon={RESOURCE_ICONS.offlinium}
-            label={RESOURCE_LABELS.offlinium}
+            label={resourceLabel("offlinium")}
             value={formatAmount(totals.offlinium)}
             detail={`${formatRate(totals.offliniumPerHour)} hors ligne`}
           />
@@ -173,14 +173,14 @@ export default function Empire({
             <div className={grid}>
               <Stat
                 icon={RESOURCE_ICONS.metal}
-                label={RESOURCE_LABELS.metal}
+                label={resourceLabel("metal")}
                 value={`${formatAmount(planet.metal)} / ${formatAmount(planet.storageCapacity.metal)}`}
                 detail={`${formatRate(planet.metalPerHour)}${metalFull ? " · dépôt plein" : ""}`}
                 isAlert={metalFull}
               />
               <Stat
                 icon={RESOURCE_ICONS.food}
-                label={RESOURCE_LABELS.food}
+                label={resourceLabel("food")}
                 value={`${formatAmount(planet.food)} / ${formatAmount(planet.storageCapacity.food)}`}
                 detail={`${formatRate(net)}${foodFull ? " · dépôt plein" : ""}`}
                 isAlert={foodFull || net < 0}
