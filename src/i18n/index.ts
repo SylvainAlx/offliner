@@ -12,11 +12,17 @@ import { formatOf } from "./grammar";
  */
 export const LANGUAGE_STORAGE_KEY = "offliner:language";
 
-function syncDocumentLanguage(language: string): void {
-  if (typeof document !== "undefined") document.documentElement.lang = language;
+/**
+ * The page's language and tab title follow the game's. index.html stays in
+ * French: it is the one address search engines read.
+ */
+function syncDocument(language: string): void {
+  if (typeof document === "undefined") return;
+  document.documentElement.lang = language;
+  document.title = i18n.t("common:documentTitle", { lng: language });
 }
 
-i18n.on("languageChanged", syncDocumentLanguage);
+i18n.on("languageChanged", syncDocument);
 
 void i18n
   .use(LanguageDetector)

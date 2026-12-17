@@ -49,7 +49,8 @@
     "versionAria": "Version {{version}}: see the version history",
     "historyTitle": "Version history",
     "current": "You are using version {{version}}.",
-    "launch": "Version {{version}}: Offliner launched."
+    "launch": "Version {{version}}: Offliner launched.",
+    "version": "Version {{version}}"
   },
   "gap": {
     "title": "Did you stay offline?",
@@ -84,5 +85,6 @@
     "link": "Legal notice",
     "title": "Legal notice",
     "message": "Information about the publisher, the host and your data."
-  }
+  },
+  "documentTitle": "Offliner: the planet management game that rewards offline time"
 }

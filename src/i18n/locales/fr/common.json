@@ -49,7 +49,8 @@
     "versionAria": "Version {{version}} : voir l'historique des versions",
     "historyTitle": "Historique des versions",
     "current": "Vous utilisez la version {{version}}.",
-    "launch": "Version {{version}} : lancement d'Offliner."
+    "launch": "Version {{version}} : lancement d'Offliner.",
+    "version": "Version {{version}}"
   },
   "gap": {
     "title": "Êtes-vous resté hors ligne ?",
@@ -84,5 +85,6 @@
     "link": "Mentions légales",
     "title": "Mentions légales",
     "message": "Informations sur l'éditeur, l'hébergeur et vos données."
-  }
+  },
+  "documentTitle": "Offliner : jeu de gestion de planète qui récompense le temps hors ligne"
 }

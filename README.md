@@ -16,7 +16,13 @@ ligne.
 
 Le jeu est pensé d’abord pour le mobile, où il s’installe comme une
 application, et reste utilisable sur ordinateur. Tout fonctionne sur
-l’appareil : pas de serveur, pas de compte, pas de classement.
+l’appareil : pas de serveur, pas de compte, pas de classement. Le jeu existe
+en français et en anglais.
+
+*English:* Offliner is a single-player planet management PWA. Buildings work
+in real time, while Offlinium, the resource that speeds everything up, is only
+earned offline. The game is available in French and English; this README is in
+French.
 
 ## Le jeu en bref
 
@@ -57,6 +63,9 @@ Les règles chiffrées sont regroupées dans `src/models/buildings.ts` et
 
 ## Fonctionnalités
 
+- jeu en français et en anglais, choisi dans l’onglet Compte, la langue de
+  l’appareil servant au premier lancement : interface, aide, mentions légales
+  et notes de version ;
 - suivi automatique du temps passé hors ligne grâce au statut réseau du
   navigateur, avec confirmation des absences que l’application n’a pas pu
   observer (plafonnées à 12 h) ;
@@ -242,7 +251,11 @@ Pour ajouter une langue :
    chaque valeur, sans toucher aux clés ni aux `{{variables}}` ;
 2. ajouter le code et le nom de la langue, écrit dans cette langue, dans
    `src/i18n/languages.ts` ;
-3. importer son dossier dans `src/i18n/resources.ts`.
+3. importer son dossier dans `src/i18n/resources.ts` ;
+4. écrire sa version de l’aide et des mentions légales
+   (`src/components/help/`, `src/components/legal/`) et le contenu de chaque
+   note de version (`src/data/releaseNotes.ts`) : le build signale chaque
+   manque.
 
 Pour ajouter un domaine : créer le fichier JSON dans chaque langue et
 l’ajouter à chaque `index.ts`.
@@ -262,7 +275,10 @@ chiffres viennent toujours des constantes du jeu. `Help.tsx` et
 `Record<Language, …>` : une langue ajoutée sans sa version ne compile pas. Les
 mentions légales anglaises précisent que la version française fait foi.
 
-Restent pour l’instant en français seulement : les notes de version.
+Les notes de version (`src/data/releaseNotes.ts`) portent leur titre et leurs
+changements dans chaque langue (`content.fr`, `content.en`…) : une langue
+manquante ne compile pas, et un test vérifie que chaque langue annonce autant
+de changements.
 
 ## Tests
 
@@ -310,15 +326,20 @@ est `public/og-image.png` (1200 × 630). Le bloc de chargement d’`index.html`,
 lu aussi par les robots sans JavaScript, doit rester cohérent avec la page
 d’accueil.
 
+Le site n’a qu’une adresse : `index.html`, le manifeste et les aperçus de
+partage restent en français, avec une phrase anglaise dans le bloc sans
+JavaScript. Une fois le jeu chargé, la langue de la page (`<html lang>`) et le
+titre de l’onglet (`common:documentTitle`) suivent celle du joueur.
+
 ## Versions
 
 La version n’est écrite que dans `package.json`. Après la 1.0.0 :
 
 - **correctif** (`1.1.0` → `1.1.1`) : changer la version, rien d’autre ;
 - **version mineure ou majeure** (`1.1.1` → `1.2.0` ou `2.0.0`) : changer la
-  version et ajouter son entrée dans `src/data/releaseNotes.ts`. Les joueurs la
-  voient une fois, dans une fenêtre « Quoi de neuf ? » ; un test échoue si elle
-  manque.
+  version et ajouter son entrée dans `src/data/releaseNotes.ts`, rédigée dans
+  chaque langue. Les joueurs la voient une fois, dans une fenêtre « Quoi de
+  neuf ? », dans leur langue ; un test échoue si elle manque.
 
 Chaque version publiée sur `main` reçoit un tag `vX.Y.Z`.
 
