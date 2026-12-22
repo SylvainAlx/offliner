@@ -7,8 +7,9 @@ import { formatOf } from "./grammar";
 
 /**
  * The language is a display preference, like the theme: it is kept on this
- * device, outside the game save. On a first visit it follows the device:
- * "fr-CA" gives French, a language the game does not speak gives English.
+ * device, outside the game save. Until the player chooses one, it follows the
+ * device at every launch: "fr-CA" gives French, a language the game does not
+ * speak gives English. Only a choice made with setLanguage is stored.
  */
 export const LANGUAGE_STORAGE_KEY = "offliner:language";
 
@@ -39,7 +40,8 @@ void i18n
     detection: {
       order: ["localStorage", "navigator"],
       lookupLocalStorage: LANGUAGE_STORAGE_KEY,
-      caches: ["localStorage"],
+      // A detected language is not stored: it would pass for a choice.
+      caches: [],
       convertDetectedLanguage: (language) => language.split("-")[0],
     },
   });
@@ -49,7 +51,13 @@ i18n.services.formatter?.add("of", (value: string, language) => formatOf(value, 
 
 export { getLanguage } from "./locale";
 
+/** The player's own choice: it wins over the device from now on. */
 export function setLanguage(language: Language): Promise<unknown> {
+  try {
+    localStorage.setItem(LANGUAGE_STORAGE_KEY, language);
+  } catch {
+    // Storage refused: the choice lasts until the app is closed.
+  }
   return i18n.changeLanguage(language);
 }
 

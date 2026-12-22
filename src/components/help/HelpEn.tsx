@@ -142,7 +142,8 @@ export default function HelpEn() {
             <li className={bullet}>This also works without a connection.</li>
             <li className={bullet}>
               The game&apos;s language (French or English) is chosen in the Account tab;
-              on first launch, it follows your device.
+              until you choose one, it follows your device (English if it speaks
+              another language).
             </li>
           </ul>
         </HelpSection>

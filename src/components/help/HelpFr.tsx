@@ -147,7 +147,8 @@ export default function HelpFr() {
             </li>
             <li className={bullet}>
               La langue du jeu (français ou anglais) se choisit dans l&apos;onglet
-              Compte ; au premier lancement, c&apos;est celle de votre appareil.
+              Compte ; tant que vous n&apos;avez pas choisi, c&apos;est celle de
+              votre appareil (l&apos;anglais s&apos;il parle une autre langue).
             </li>
           </ul>
         </HelpSection>
