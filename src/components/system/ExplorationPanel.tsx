@@ -95,10 +95,16 @@ export default function ExplorationPanel() {
           >
             {ports.map((colony) => (
               <option key={colony.id} value={colony.id}>
-                {i18n.t("space:portOption", {
-                  planet: colony.planet.name,
-                  level: colony.planet.levels.spaceport,
-                })}
+                {i18n.t(
+                  colony.planet.levels.radar > 0
+                    ? "space:exploration.portOption"
+                    : "space:exploration.portOptionNoRadar",
+                  {
+                    planet: colony.planet.name,
+                    radar: colony.planet.levels.radar,
+                    spaceport: colony.planet.levels.spaceport,
+                  },
+                )}
               </option>
             ))}
           </select>
