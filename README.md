@@ -64,8 +64,8 @@ Les règles chiffrées sont regroupées dans `src/models/buildings.ts` et
 ## Fonctionnalités
 
 - jeu en français et en anglais, choisi dans l’onglet Compte, la langue de
-  l’appareil servant au premier lancement : interface, aide, mentions légales
-  et notes de version ;
+  l’appareil servant tant qu’aucun choix n’est fait : interface, aide, mentions
+  légales et notes de version ;
 - suivi automatique du temps passé hors ligne grâce au statut réseau du
   navigateur, avec confirmation des absences que l’application n’a pas pu
   observer (plafonnées à 12 h) ;
@@ -124,8 +124,8 @@ Les règles chiffrées sont regroupées dans `src/models/buildings.ts` et
   reste et donne une fois de l’Offlinium à réclamer, de 50 à 1 500 selon son
   palier ;
 - historique des périodes hors ligne ;
-- interface en français ou en anglais : la langue de l’appareil au premier
-  lancement, puis celle choisie dans le compte ;
+- interface en français ou en anglais : la langue de l’appareil, ou celle
+  choisie dans le compte ;
 - thème clair, sombre ou automatique (suit le réglage de l’appareil) ;
 - sauvegarde, export et import des données au format JSON, avec un rappel
   après 7 jours sans export ;
@@ -245,10 +245,11 @@ passent par `formatPercent` et `formatList` (`src/utils/format.ts`), qui
 suivent les règles de la langue (« 85 % » contre « 85% », « et » contre
 « and »).
 
-Au premier lancement, la langue suit celle de l’appareil (`fr-CA` donne le
-français) ; une langue que le jeu ne parle pas donne l’anglais. Changer de
-langue redessine toute l’application, pour que les dates et les nombres
-suivent aussi.
+Tant que le joueur n’a pas choisi, la langue suit à chaque lancement celle de
+l’appareil (`fr-CA` donne le français) ; une langue que le jeu ne parle pas
+donne l’anglais. Seul un choix fait dans l’onglet Compte est enregistré
+(`setLanguage`). Changer de langue redessine toute l’application, pour que les
+dates et les nombres suivent aussi.
 
 Pour ajouter une langue :
 

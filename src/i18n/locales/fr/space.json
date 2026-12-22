@@ -154,6 +154,8 @@
     "emptyReturn": "Retour à vide",
     "radar": "(radar niv. {{level}})",
     "noRadar": "(sans radar)",
+    "portOption": "{{planet}} (radar niv. {{radar}} · spatioport niv. {{spaceport}})",
+    "portOptionNoRadar": "{{planet}} (sans radar · spatioport niv. {{spaceport}})",
     "survivors": "Rescapés",
     "launch": "Lancer l'exploration"
   },
