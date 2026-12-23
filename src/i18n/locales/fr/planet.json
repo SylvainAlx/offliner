@@ -153,7 +153,8 @@
     "upgradable": "{{state}}, amélioration possible",
     "legend": "Touchez un bâtiment pour le construire ou l'améliorer, un habitant célèbre pour savoir qui c'est. <up/> = amélioration possible · <lock/> = prérequis manquants.",
     "lock": "cadenas",
-    "built": "{{building}}, construit"
+    "built": "{{building}}, construit",
+    "shipAway": "{{state}}, vaisseau en vol"
   },
   "population": {
     "title": "Population",

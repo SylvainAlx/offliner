@@ -153,7 +153,8 @@
     "upgradable": "{{state}}, can be upgraded",
     "legend": "Tap a building to build or upgrade it, a famous inhabitant to find out who they are. <up/> = can be upgraded · <lock/> = missing requirements.",
     "lock": "padlock",
-    "built": "{{building}}, built"
+    "built": "{{building}}, built",
+    "shipAway": "{{state}}, ship in flight"
   },
   "population": {
     "title": "Population",

@@ -102,7 +102,11 @@ function SurfaceBuilding({
     <g
       role="button"
       tabIndex={0}
-      aria-label={`${describeTile(tile)}${isSpaceport && animated && pad.isAway ? ", vaisseau en vol" : ""}`}
+      aria-label={
+        isSpaceport && animated && pad.isAway
+          ? i18n.t("planet:surface.shipAway", { state: describeTile(tile) })
+          : describeTile(tile)
+      }
       className="group cursor-pointer outline-none"
       onClick={onOpen}
       onKeyDown={handleKeyDown}
