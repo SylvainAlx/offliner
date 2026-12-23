@@ -9,7 +9,9 @@
     "lockedOn": "Building locked. On {{planet}}, you first need:",
     "locked": "Locked",
     "build": "Build",
-    "upgrade": "Upgrade to level {{level}}"
+    "upgrade": "Upgrade to level {{level}}",
+    "maxLevel": "This building has a single level: it is finished.",
+    "elsewhere": "Only one palace for the whole empire: it is already on another of your planets, or being built there."
   },
   "detail": {
     "currentLevel": "Current level",
@@ -36,13 +38,17 @@
       "busy": "Busy",
       "full": "Full",
       "build": "Build",
-      "level": "Lvl {{level}}"
+      "level": "Lvl {{level}}",
+      "built": "Done",
+      "unique": "Unique"
     },
     "status": {
       "underConstruction": "Under construction → {{level}}",
       "locked": "🔒 Locked",
       "level": "Level {{level}}",
-      "notBuilt": "Not built"
+      "notBuilt": "Not built",
+      "built": "Built",
+      "elsewhere": "On another planet"
     },
     "requires": "Requires: {{requirements}}"
   },
@@ -60,7 +66,8 @@
     "building": "{{building}} under construction: ready in {{remaining}}.",
     "cost": "{{purpose}} It costs {{cost}} at level 1.",
     "requirementsOn": "Requirements on {{planet}}:",
-    "goToBuildings": "{{icon}} Go to buildings"
+    "goToBuildings": "{{icon}} Go to buildings",
+    "costSingle": "{{purpose}} It costs {{cost}}."
   },
   "demolish": {
     "inhabitantsLeaving_one": "👥 {{count}} inhabitant without housing will leave the planet.",
@@ -79,7 +86,8 @@
     "recovered": "Recovered right away: <strong>{{refund}}</strong>. A field is freed.",
     "effectAfter": "Effect after demolition: {{effect}}",
     "confirm": "Demolish",
-    "done": "Level {{level}} demolished: {{refund}} recovered."
+    "done": "Level {{level}} demolished: {{refund}} recovered.",
+    "palace": "🏛️ The nation will be hidden until the palace is rebuilt. Its flag and identity are kept."
   },
   "exchange": {
     "title": "Exchange counter",
@@ -91,6 +99,21 @@
     "done": "Exchange done: {{offlinium}} {{offliniumIcon}} for {{received}} {{icon}}.",
     "button": "Exchange"
   },
+  "feast": {
+    "title": "Feast",
+    "subtitle": "{{hours}} h of meals served at once, and the planet produces +{{bonus}} metal for {{duration}}.",
+    "cost": "Cost",
+    "stock": "In reserve: {{food}} {{icon}}",
+    "gain": "Gain at the current pace",
+    "gainValue": "about +{{metal}} {{icon}}",
+    "button": "Give a feast",
+    "running": "The planet is celebrating: +{{metal}} {{icon}}/h. Done in {{remaining}}.",
+    "noInhabitants": "There is nobody to invite on this planet.",
+    "missing": "{{missing}} {{icon}} missing.",
+    "depot": "The depot can only hold {{capacity}} {{icon}}: upgrade it to be able to give a feast.",
+    "deficit": "The inhabitants eat more than is produced: a feast brings famine closer.",
+    "metalFull": "The depot is full of metal: the bonus would be lost until there is room."
+  },
   "balance": {
     "title": "Planet overview",
     "perHour": "{{value}}/h",
@@ -100,6 +123,7 @@
     "production": "Production",
     "food": "{{produced}} produced · {{eaten}} eaten",
     "offlinium": "Offlinium offline",
+    "feast": "Feast under way: +{{bonus}}",
     "allPlanets": "All your planets combined",
     "running": "Operation",
     "yield": "Output {{factor}}",
@@ -128,7 +152,8 @@
     "notBuilt": "{{building}}, not built yet",
     "upgradable": "{{state}}, can be upgraded",
     "legend": "Tap a building to build or upgrade it, a famous inhabitant to find out who they are. <up/> = can be upgraded · <lock/> = missing requirements.",
-    "lock": "padlock"
+    "lock": "padlock",
+    "built": "{{building}}, built"
   },
   "population": {
     "title": "Population",

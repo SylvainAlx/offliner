@@ -1,0 +1,110 @@
+{
+  "title": "Nation",
+  "subtitle": "{{regime}} · capitale : {{capital}}",
+  "foundSubtitle": "Le palais de {{capital}} attend sa nation : donnez-lui un nom, un régime et un drapeau.",
+  "edit": "Modifier la nation",
+  "locked": {
+    "subtitle": "Construisez le palais pour fonder la nation qui dirige vos planètes.",
+    "purpose": "Le palais ouvre la section Nation : un nom, un régime, un drapeau à dessiner et une carte de visite à partager.",
+    "example": "Un exemple de carte de visite"
+  },
+  "form": {
+    "name": "Nom de la nation",
+    "motto": "Devise (facultatif)",
+    "mottoPlaceholder": "Loin des écrans, près des étoiles",
+    "regime": "Régime",
+    "regimeNote": "Il ne change rien au jeu : choisissez celui qui vous plaît.",
+    "flag": "Drapeau",
+    "save": "Enregistrer",
+    "found": "Fonder la nation"
+  },
+  "regimes": {
+    "republic": {
+      "label": "République stellaire",
+      "description": "Les habitants élisent leurs représentants."
+    },
+    "federation": {
+      "label": "Fédération planétaire",
+      "description": "Chaque planète garde sa voix."
+    },
+    "empire": {
+      "label": "Empire galactique",
+      "description": "Un trône pour toutes les étoiles."
+    },
+    "kingdom": {
+      "label": "Royaume céleste",
+      "description": "La couronne passe de génération en génération."
+    },
+    "council": {
+      "label": "Conseil des sages",
+      "description": "Les plus expérimentés délibèrent."
+    },
+    "technocracy": {
+      "label": "Technocratie",
+      "description": "Les ingénieurs tiennent les commandes."
+    },
+    "commune": {
+      "label": "Commune libre",
+      "description": "Tout se décide ensemble, sur la place."
+    },
+    "league": {
+      "label": "Ligue marchande",
+      "description": "Les routes commerciales font la loi."
+    }
+  },
+  "flag": {
+    "canvas": "Drapeau à dessiner, colonne {{x}} sur {{width}}, ligne {{y}} sur {{height}}. Flèches pour se déplacer, espace pour peindre.",
+    "colors": "Couleurs",
+    "tools": "Outils",
+    "pencil": "Crayon",
+    "fill": "Remplir",
+    "undo": "Annuler",
+    "random": "Au hasard",
+    "patterns": "Partir d'un modèle",
+    "palette": {
+      "c0": "Blanc",
+      "c1": "Gris clair",
+      "c2": "Gris",
+      "c3": "Noir",
+      "c4": "Rouge",
+      "c5": "Orange",
+      "c6": "Jaune",
+      "c7": "Crème",
+      "c8": "Vert",
+      "c9": "Vert foncé",
+      "c10": "Cyan",
+      "c11": "Bleu",
+      "c12": "Bleu nuit",
+      "c13": "Violet",
+      "c14": "Rose",
+      "c15": "Brun"
+    },
+    "pattern": {
+      "vertical": "Bandes verticales",
+      "horizontal": "Bandes horizontales",
+      "disc": "Disque",
+      "cross": "Croix",
+      "diagonal": "Diagonale",
+      "triangle": "Triangle",
+      "stars": "Étoiles",
+      "planet": "Planète à anneau"
+    }
+  },
+  "card": {
+    "capital": "Capitale",
+    "leader": "Chef d'État",
+    "founded": "Fondée le",
+    "planets": "Planètes",
+    "population": "Population",
+    "score": "Score",
+    "footer": "Offliner · {{site}}",
+    "alt": "Carte de visite de la nation {{name}}, {{regime}}",
+    "share": "Partager la carte",
+    "download": "Télécharger l'image",
+    "downloaded": "Image téléchargée.",
+    "shareText": "Voici {{name}}, ma nation dans Offliner.",
+    "shareFailed": "Le partage n'a pas abouti. Téléchargez l'image pour l'envoyer vous-même.",
+    "failed": "L'image n'a pas pu être créée sur cet appareil.",
+    "private": "L'image est créée sur votre appareil : rien n'est envoyé tant que vous ne la partagez pas."
+  }
+}

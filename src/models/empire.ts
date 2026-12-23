@@ -28,6 +28,8 @@ export interface EmpirePlanet {
   populationMax: number;
   /** The construction in progress; null when the building site is free. */
   construction: EmpireConstruction | null;
+  /** Real time at which the feast under way ends; null without one. */
+  feastEndsAt: number | null;
 }
 
 export interface EmpireTotals {
@@ -74,6 +76,7 @@ export function getEmpireOverview(user: User): EmpireOverview {
             endsAt: construction.endsAt,
           }
         : null,
+      feastEndsAt: colony.feastEndsAt,
     };
   });
 

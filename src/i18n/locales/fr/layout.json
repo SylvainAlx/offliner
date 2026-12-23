@@ -17,6 +17,12 @@
       "label": "Empire",
       "description": "Toutes vos planètes en un coup d'œil"
     },
+    "nation": {
+      "label": "Nation",
+      "description": "Drapeau et carte de visite",
+      "locked": "Construisez le palais",
+      "lockedStatus": "verrouillé, construisez le palais"
+    },
     "inhabitants": {
       "label": "Habitants",
       "description": "Chef et célébrités"

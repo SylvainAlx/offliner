@@ -9,6 +9,8 @@ export const OFFLINER_VERSION: string = version;
 export const CONTACT_EMAIL = "offliner.quickly755@passinbox.com";
 export const DONATION_URL = "https://paypal.me/sylvainalx";
 export const AUTHOR_GITHUB_URL = "https://github.com/SylvainAlx";
+/** Written on what players share; index.html, robots.txt and the sitemap have it too. */
+export const SITE_URL = "https://offliner.vercel.app/";
 /** Public for reading only: see LICENSE. */
 export const REPOSITORY_URL = `${AUTHOR_GITHUB_URL}/offliner`;
 
@@ -67,6 +69,14 @@ export const POPULATION_GROWTH_PER_HOUR = 0.05;
 /** Loss per hour while the planet starves, as a share of the population. */
 export const STARVATION_LOSS_PER_HOUR = 0.02;
 
+// --- Feast -----------------------------------------------------------------
+
+/** A feast costs this many hours of what the planet's inhabitants eat. */
+export const FEAST_MEAL_HOURS = 12;
+export const FEAST_DURATION_MS = 24 * 60 * 60 * 1000;
+/** What a feast adds to the planet's metal production. */
+export const FEAST_METAL_BONUS = 0.1;
+
 // --- Expeditions -----------------------------------------------------------
 /** Each spaceport level reaches this much further, from its own planet. */
 export const SPACEPORT_RANGE_AU_PER_LEVEL = 0.5;
@@ -113,6 +123,7 @@ export const SLOT_COST_FACTOR = 1.8;
 export const NOTABLE_INTERVAL_MS = 7 * 24 * 60 * 60 * 1000;
 export const MAX_NAME_LENGTH = 40;
 export const MAX_DESCRIPTION_LENGTH = 200;
+export const MAX_MOTTO_LENGTH = 80;
 export const MAX_BACKUP_FILE_BYTES = 5 * 1024 * 1024;
 
 // --- Dyson sphere ------------------------------------------------------------

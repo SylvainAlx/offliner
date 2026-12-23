@@ -20,6 +20,32 @@ import type { ReleaseNote } from "../models/release";
  */
 export const RELEASE_NOTES: readonly ReleaseNote[] = [
   {
+    version: "1.7.0",
+    date: "2026-12-23",
+    content: {
+      fr: {
+        title: "Fondez votre nation, et place au festin",
+        changes: [
+          "Un nouveau bâtiment, le palais : un seul pour tout l'empire, sur la planète de votre choix, qui devient la capitale.",
+          "Le palais ouvre l'onglet Nation : choisissez un nom, une devise et un régime, et dessinez votre drapeau en pixel art. Il flotte ensuite sur le palais.",
+          "Partagez votre nation : une carte de visite réunit son drapeau et les chiffres de votre empire dans une image créée sur votre appareil.",
+          "Trop d'alimentation ? Donnez un festin depuis la page Planète : pour 12 h de repas de toute la population, la planète produit 10 % de métal en plus pendant 24 h.",
+          "Pendant la fête, des lampions flottent au-dessus de la surface, et l'onglet Empire affiche le temps restant.",
+        ],
+      },
+      en: {
+        title: "Found your nation, and time for a feast",
+        changes: [
+          "A new building, the palace: only one for the whole empire, on the planet of your choice, which becomes the capital.",
+          "The palace opens the Nation tab: choose a name, a motto and a regime, and draw your flag in pixel art. It then flies over the palace.",
+          "Share your nation: a calling card brings together its flag and the figures of your empire in a picture made on your device.",
+          "Too much food? Give a feast from the Planet page: for 12 h of meals for the whole population, the planet produces 10% more metal for 24 h.",
+          "During the celebration, lanterns float above the surface, and the Empire tab shows the time left.",
+        ],
+      },
+    },
+  },
+  {
     version: "1.6.0",
     date: "2026-12-17",
     content: {

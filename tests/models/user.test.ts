@@ -631,7 +631,7 @@ describe("spaceport", () => {
 
 describe("surface view", () => {
   it("stands every building on the ground, inside the scene, without overlapping", async () => {
-    const { getBuildingAnchor, surfaceY, SCENE_WIDTH, SCENE_HEIGHT, BUILDING_WIDTH, BUILDING_HEIGHT } =
+    const { getBuildingAnchor, surfaceY, SCENE_WIDTH, SCENE_HEIGHT, CAPITAL_SCENE_HEIGHT, BUILDING_WIDTH, BUILDING_HEIGHT } =
       await import("../../src/utils/surfaceScene");
     const { BUILDING_TYPES } = await import("../../src/models/buildings");
     const anchors = BUILDING_TYPES.map((type) => ({ type, ...getBuildingAnchor(type) }));
@@ -639,7 +639,10 @@ describe("surface view", () => {
       expect(anchor.x - BUILDING_WIDTH / 2).toBeGreaterThanOrEqual(0);
       expect(anchor.x + BUILDING_WIDTH / 2).toBeLessThanOrEqual(SCENE_WIDTH);
       expect(anchor.y).toBeGreaterThan(surfaceY(anchor.x)); // on the ground, below the horizon
-      expect(anchor.y + 8).toBeLessThanOrEqual(SCENE_HEIGHT); // level label included
+      // Level label included; the palace has a taller scene.
+      expect(anchor.y + 8).toBeLessThanOrEqual(
+        anchor.type === "palace" ? CAPITAL_SCENE_HEIGHT : SCENE_HEIGHT,
+      );
     }
     // Buildings of the same row never overlap.
     for (const first of anchors) {

@@ -166,6 +166,11 @@ export default function PlanetBalance() {
           <Production
             icon={RESOURCE_ICONS.metal}
             label={resourceLabel("metal")}
+            detail={
+              economy.feastFactor > 1
+                ? t("balance.feast", { bonus: formatPercent(economy.feastFactor - 1) })
+                : undefined
+            }
             value={formatSigned(economy.metalPerHour)}
           />
           <Production

@@ -40,6 +40,9 @@ describe("progressive unlocking", () => {
     expect(open(levels)).toContain("radar");
     expect(open(levels)).not.toContain("spaceport");
     levels.laboratory = 2;
+    expect(open(levels)).toContain("spaceport");
+    expect(open(levels)).not.toContain("palace");
+    Object.assign(levels, { habitat: 6, depot: 5 });
     expect(open(levels)).toEqual([...BUILDING_TYPES]);
   });
 

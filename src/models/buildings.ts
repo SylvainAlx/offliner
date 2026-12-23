@@ -10,6 +10,7 @@ export const BUILDING_TYPES = [
   "habitat",
   "spaceport",
   "radar",
+  "palace",
 ] as const;
 
 export type BuildingType = (typeof BUILDING_TYPES)[number];
@@ -20,6 +21,8 @@ export type BuildingLevels = Record<BuildingType, number>;
 interface CostCurve {
   metal: number;
   offlinium: number;
+  /** Only the palace costs food. */
+  food?: number;
   factor: number;
 }
 
@@ -38,6 +41,10 @@ export interface BuildingDefinition {
   energyConsumed: (level: number) => number;
   /** Inhabitants needed to run the building. */
   staff: (level: number) => number;
+  /** Its last level; without one, it can always grow. */
+  maxLevel?: number;
+  /** Only one in the whole empire. */
+  isUnique?: boolean;
 }
 
 // Values from the design document, rebalanced on 2026-11-22 after a 28 h
@@ -116,7 +123,23 @@ export const BUILDINGS: Record<BuildingType, BuildingDefinition> = {
     energyConsumed: (level) => growing(12, level),
     staff: (level) => 2 * level,
   },
+  // Prestige only: it opens the Nation section and gives no bonus.
+  palace: {
+    type: "palace",
+    icon: "🏛️",
+    cost: { metal: 10_000, food: 8000, offlinium: 1000, factor: 1 },
+    production: () => ({}),
+    energyProduced: () => 0,
+    energyConsumed: () => 0,
+    staff: () => 0,
+    maxLevel: 1,
+    isUnique: true,
+  },
 };
+
+export function isAtMaxLevel(type: BuildingType, level: number): boolean {
+  return level >= (BUILDINGS[type].maxLevel ?? Number.POSITIVE_INFINITY);
+}
 
 // --- Unlocking ---------------------------------------------------------------
 
@@ -133,6 +156,8 @@ export const BUILDING_REQUIREMENTS: Record<BuildingType, Partial<BuildingLevels>
   laboratory: { habitat: 2 },
   radar: { laboratory: 1 },
   spaceport: { laboratory: 2 },
+  // The depot has to hold the food it costs.
+  palace: { habitat: 6, depot: 5 },
 };
 
 export interface BuildingRequirement {
@@ -195,20 +220,22 @@ export function emptyLevels(): BuildingLevels {
     habitat: 0,
     spaceport: 0,
     radar: 0,
+    palace: 0,
   };
 }
 
 /** What it costs to reach `level` (from level − 1). */
 export function getBuildingCost(type: BuildingType, level: number): ResourceAmounts {
-  const { metal, offlinium, factor } = BUILDINGS[type].cost;
+  const { metal, food, offlinium, factor } = BUILDINGS[type].cost;
   const multiplier = factor ** Math.max(0, level - 1);
   return {
     metal: Math.floor(metal * multiplier),
+    ...(food ? { food: Math.floor(food * multiplier) } : {}),
     offlinium: Math.floor(offlinium * multiplier),
   };
 }
 
-/** Real time needed to reach `level`, proportional to its cost. */
+/** Real time needed to reach `level`, proportional to its metal and Offlinium. */
 export function getConstructionMs(type: BuildingType, level: number): number {
   const cost = getBuildingCost(type, level);
   const hours = ((cost.metal ?? 0) + (cost.offlinium ?? 0)) / CONSTRUCTION_COST_PER_HOUR;

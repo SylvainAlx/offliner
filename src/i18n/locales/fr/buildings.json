@@ -31,6 +31,10 @@
     "radar": {
       "label": "Radar",
       "description": "Émet des signaux vers l'espace et capte ceux des autres planètes : chaque niveau permet un message plus long. Il guide aussi les explorations qui partent d'ici : elles reviennent moins souvent à vide."
+    },
+    "palace": {
+      "label": "Palais",
+      "description": "Le siège de votre nation, un seul pour tout l'empire : sa planète devient la capitale. Il ouvre la section Nation et n'apporte aucun bonus."
     }
   },
   "requirement": "{{building}} niv. {{level}}",
@@ -40,6 +44,7 @@
     "spaceportRange": "Portée {{range}} UA · cargo {{cargo}}",
     "spaceportNeighbors_one": "Tout le système + {{count}} voisin · cargo {{cargo}}",
     "spaceportNeighbors_other": "Tout le système + {{count}} voisins · cargo {{cargo}}",
-    "radar": "Messages de {{length}} caractères · {{chance}} d'explorations vides"
+    "radar": "Messages de {{length}} caractères · {{chance}} d'explorations vides",
+    "palace": "Ouvre la section Nation"
   }
 }

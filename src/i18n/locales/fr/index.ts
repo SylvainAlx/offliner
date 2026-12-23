@@ -8,9 +8,10 @@ import home from "./home.json";
 import inhabitants from "./inhabitants.json";
 import install from "./install.json";
 import layout from "./layout.json";
+import nation from "./nation.json";
 import planet from "./planet.json";
 import radar from "./radar.json";
 import settings from "./settings.json";
 import space from "./space.json";
 
-export default { account, achievements, buildings, common, empire, format, home, inhabitants, install, layout, planet, radar, settings, space };
+export default { account, achievements, buildings, common, empire, format, home, inhabitants, install, layout, nation, planet, radar, settings, space };

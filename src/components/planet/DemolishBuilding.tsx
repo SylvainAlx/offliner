@@ -55,6 +55,9 @@ export default function DemolishBuilding({ type }: { type: BuildingType }) {
   if (type === "radar" && preview.level === 0) {
     consequences.push(t("demolish.radar"));
   }
+  if (type === "palace" && user.nation) {
+    consequences.push(t("demolish.palace"));
+  }
   if (type === "spaceport") {
     consequences.push(
       preview.level === 0

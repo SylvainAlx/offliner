@@ -11,17 +11,21 @@ import {
   BUILDING_HEIGHT,
   BUILDING_WIDTH,
   SCENE_WIDTH,
+  CAPITAL_SCENE_HEIGHT,
+  PALACE_ROW_HEIGHT,
   SURFACE_SCENE_HEIGHT,
   generateSkyStars,
   generateSurfaceGround,
   getBuildingAnchor,
 } from "../../utils/surfaceScene";
 import { getBuildingPace, type BuildingPace } from "../../utils/surfaceEffects";
-import { getSurfaceWalkers } from "../../utils/surfaceWalkers";
+import { WALKER_DEPTH, getSurfaceWalkers } from "../../utils/surfaceWalkers";
 import { useUser } from "../../stores/userStore";
 import BuildingDetailModal from "./BuildingDetailModal";
 import BuildingParts from "./BuildingParts";
 import PixelRuns from "./PixelRuns";
+import PalaceFlag from "./PalaceFlag";
+import SurfaceLanterns from "./SurfaceLanterns";
 import SurfaceWalkers from "./SurfaceWalkers";
 import DysonSphere from "../DysonSphere";
 import { buildingLabel } from "../../i18n/labels";
@@ -45,7 +49,9 @@ function describeTile(tile: BuildingTileData): string {
     });
   }
   const state =
-    tile.level > 0
+    tile.blocker === "maxLevel"
+      ? i18n.t("planet:surface.built", { building: name })
+      : tile.level > 0
       ? i18n.t("planet:surface.level", { building: name, level: tile.level })
       : i18n.t("planet:surface.notBuilt", { building: name });
   return tile.blocker === null ? i18n.t("planet:surface.upgradable", { state }) : state;
@@ -57,6 +63,7 @@ function SurfaceBuilding({
   remainingMs,
   pace,
   pad,
+  flag,
   onOpen,
 }: {
   tile: BuildingTileData;
@@ -64,6 +71,8 @@ function SurfaceBuilding({
   remainingMs: number | null;
   pace: BuildingPace;
   pad: ShipPad;
+  /** The nation's flag, for its palace. */
+  flag?: string;
   onOpen: () => void;
 }) {
   // A building not built yet shows what its first level will look like.
@@ -124,6 +133,7 @@ function SurfaceBuilding({
             <BuildingParts parts={sprite.parts} pad={pad} />
           </g>
         )}
+        {flag && tile.level > 0 && <PalaceFlag flag={flag} />}
       </g>
 
       {tile.isUnderConstruction && (
@@ -163,7 +173,9 @@ function SurfaceBuilding({
         <text x={anchor.x} y={anchor.y + 6.2} textAnchor="middle" fontSize={4.2} fontWeight={700} fill="#ffffff">
           {remainingMs !== null
             ? formatCountdown(remainingMs)
-            : tile.level > 0
+            : tile.blocker === "maxLevel"
+              ? "★"
+              : tile.level > 0
               ? tile.level
               : isLocked
                 ? "🔒"
@@ -176,7 +188,17 @@ function SurfaceBuilding({
 
 /** The planet's surface, with its buildings standing on it. */
 export default function PlanetSurface() {
-  const { planet, planetKind, buildings } = usePlanet();
+  const { planet, planetKind, buildings: allBuildings } = usePlanet();
+  // The palace takes its place once this planet can have it.
+  const hasPalaceRow = allBuildings.some(
+    (tile) =>
+      tile.type === "palace" &&
+      (tile.isUnderConstruction || (tile.blocker !== "locked" && tile.blocker !== "elsewhere")),
+  );
+  const buildings = hasPalaceRow
+    ? allBuildings
+    : allBuildings.filter((tile) => tile.type !== "palace");
+  const sceneHeight = hasPalaceRow ? CAPITAL_SCENE_HEIGHT : SURFACE_SCENE_HEIGHT;
   const now = useUser((state) => state.user.realTimeSettledAt);
   const [detail, setDetail] = useState<BuildingType | null>(null);
   const closeDetail = useCallback(() => setDetail(null), []);
@@ -188,8 +210,8 @@ export default function PlanetSurface() {
 
   const { seed, name } = planet;
   const ground = useMemo(
-    () => generateSurfaceGround(planetKind, seed, SURFACE_SCENE_HEIGHT),
-    [planetKind, seed],
+    () => generateSurfaceGround(planetKind, seed, sceneHeight),
+    [planetKind, seed, sceneHeight],
   );
   const stars = useMemo(() => generateSkyStars(seed), [seed]);
   // The star of the system the planet belongs to (the map is kept between ticks).
@@ -203,6 +225,7 @@ export default function PlanetSurface() {
   const walkers = getSurfaceWalkers(
     { id: colony.id, population: colony.population, planetSeed: seed },
     user.notables,
+    hasPalaceRow ? WALKER_DEPTH + PALACE_ROW_HEIGHT : WALKER_DEPTH,
   );
   // Nobody is shown once they left the scene (another colony, for instance).
   const selected = walkers.find((walker) => walker.id === selectedId)?.notable;
@@ -216,8 +239,8 @@ export default function PlanetSurface() {
     <>
       <div className="relative w-full overflow-hidden rounded-2xl bg-[linear-gradient(180deg,#070b16_0%,#1b2a48_100%)] shadow-inner">
         <svg
-          className="mx-auto block max-h-[420px] w-full overflow-visible [image-rendering:pixelated]"
-          viewBox={`0 0 ${SCENE_WIDTH} ${SURFACE_SCENE_HEIGHT}`}
+          className="mx-auto block max-h-[520px] w-full overflow-visible [image-rendering:pixelated]"
+          viewBox={`0 0 ${SCENE_WIDTH} ${sceneHeight}`}
           preserveAspectRatio="xMidYMax meet"
           shapeRendering="crispEdges"
           role="group"
@@ -257,6 +280,7 @@ export default function PlanetSurface() {
           <g aria-hidden="true">
             <PixelRuns runs={ground} />
           </g>
+          {colony.feastEndsAt !== null && <SurfaceLanterns />}
           {ordered.map((tile) => (
             <SurfaceBuilding
               key={tile.type}
@@ -267,6 +291,7 @@ export default function PlanetSurface() {
               }
               pace={getBuildingPace(tile.type, economy)}
               pad={pad}
+              flag={tile.type === "palace" ? user.nation?.flag : undefined}
               onOpen={() => setDetail(tile.type)}
             />
           ))}

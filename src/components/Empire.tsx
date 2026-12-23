@@ -179,6 +179,14 @@ export default function Empire({
               <Button onClick={() => onOpenPlanet(planet.id)}>{i18n.t("empire:open")}</Button>
             </div>
             <ConstructionStatus construction={planet.construction} now={user.realTimeSettledAt} />
+            {planet.feastEndsAt !== null && (
+              <p className="m-0 text-[0.78rem] text-(--gray-700)">
+                <span aria-hidden="true">🏮</span>{" "}
+                {i18n.t("empire:feast", {
+                  remaining: formatCountdown(planet.feastEndsAt - user.realTimeSettledAt),
+                })}
+              </p>
+            )}
             <div className={grid}>
               <Stat
                 icon={RESOURCE_ICONS.metal}

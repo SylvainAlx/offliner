@@ -3,7 +3,8 @@ import {
   RADAR_EMPTY_FACTOR,
   getExplorationChances,
 } from "../../models/exploration";
-import { formatChance } from "../../utils/format";
+import { formatChance, formatPercent } from "../../utils/format";
+import { FLAG_HEIGHT, FLAG_WIDTH } from "../../utils/flag";
 import { getSlotCost } from "../../models/slots";
 import {
   BASE_STORAGE_CAPACITY,
@@ -23,6 +24,9 @@ import {
   COLONISTS_PER_SHIP,
   COLONIZATION_COST,
   COLONIZATION_FUEL_PER_AU,
+  FEAST_DURATION_MS,
+  FEAST_MEAL_HOURS,
+  FEAST_METAL_BONUS,
   FLIGHT_MS_PER_AU,
   NIGHT_CREDIT_CAP_MS,
   NIGHT_END_HOUR,
@@ -175,7 +179,8 @@ export default function HelpEn() {
             <li className={bullet}>
               At the exchange counter on the Planet page, Offlinium can be traded for
               metal or food: 1 h of Offlinium is worth 1 h of the shown planet&apos;s
-              production, within the room left in the depot.
+              production, within the room left in the depot. The bonus of a feast does
+              not count.
             </li>
             <li className={bullet}>
               At night, between midnight and {NIGHT_END_HOUR} a.m., at most{" "}
@@ -287,6 +292,10 @@ export default function HelpEn() {
             be upgraded.
           </p>
           <BuildingList requiresLabel="Requires:" />
+          <p className={text}>
+            The palace has a single level and you build only one, on the planet of your
+            choice. It is the only building that also costs food.
+          </p>
         </HelpSection>
 
         <HelpSection icon="🏞️" title="Life on the surface">
@@ -360,6 +369,25 @@ export default function HelpEn() {
             </li>
           </ul>
         </HelpSection>
+
+        <HelpSection icon="🏮" title="Feast">
+          <p className={text}>
+            Too much food in reserve? Give a feast from the Planet page.
+          </p>
+          <ul className={list}>
+            <li className={bullet}>
+              It costs {FEAST_MEAL_HOURS} h of meals for the whole population, paid at
+              once with the planet&apos;s food.
+            </li>
+            <li className={bullet}>
+              The planet produces {formatPercent(FEAST_METAL_BONUS)} more metal for{" "}
+              {FEAST_DURATION_MS / 3600000} h, even with the app closed.
+            </li>
+            <li className={bullet}>
+              Only one feast at a time per planet. Lanterns then float above the surface.
+            </li>
+          </ul>
+        </HelpSection>
       </HelpGroup>
 
       <HelpGroup title="Beyond">
@@ -394,6 +422,32 @@ export default function HelpEn() {
               {BASE_WEEKLY_SLOTS + 1}, then {format(SLOT_COST_FACTOR)} times more each
               time), and the waiting inhabitant arrives at once. No limit on the
               number.
+            </li>
+          </ul>
+        </HelpSection>
+
+        <HelpSection icon="🏛️" title="Nation">
+          <p className={text}>
+            The palace opens the Nation tab. Its planet becomes the capital, and its
+            planetary leader the head of state.
+          </p>
+          <ul className={list}>
+            <li className={bullet}>
+              Choose a name, a motto and a regime. They give no bonus: follow your
+              imagination.
+            </li>
+            <li className={bullet}>
+              Draw the flag on a grid of {FLAG_WIDTH} × {FLAG_HEIGHT} pixels, from a
+              pattern, at random or from scratch. It then flies over the palace.
+            </li>
+            <li className={bullet}>
+              The calling card brings together the flag and the figures of your empire
+              in a picture to share or download. It is made on your device: nothing is
+              sent without you.
+            </li>
+            <li className={bullet}>
+              If you demolish the palace, the nation is hidden. Rebuild it, here or
+              elsewhere, to find it just as it was.
             </li>
           </ul>
         </HelpSection>

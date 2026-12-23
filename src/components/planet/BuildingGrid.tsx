@@ -13,6 +13,8 @@ import i18n from "i18next";
 function actionLabel(tile: BuildingTileData): string {
   // Short labels: the button shares a narrow tile with the "?" button.
   if (tile.isUnderConstruction) return i18n.t("planet:grid.action.underConstruction");
+  if (tile.blocker === "maxLevel") return i18n.t("planet:grid.action.built");
+  if (tile.blocker === "elsewhere") return i18n.t("planet:grid.action.unique");
   if (tile.blocker === "locked") return i18n.t("planet:grid.action.locked");
   if (tile.blocker === "busy") return i18n.t("planet:grid.action.busy");
   if (tile.blocker === "noField") return i18n.t("planet:grid.action.full");
@@ -50,6 +52,10 @@ export default function BuildingGrid() {
                 ? t("grid.status.underConstruction", { level: tile.nextLevel })
                 : tile.blocker === "locked"
                   ? t("grid.status.locked")
+                  : tile.blocker === "maxLevel"
+                    ? t("grid.status.built")
+                  : tile.blocker === "elsewhere"
+                    ? t("grid.status.elsewhere")
                   : tile.level > 0
                   ? t("grid.status.level", { level: tile.level })
                   : t("grid.status.notBuilt")
@@ -63,6 +69,7 @@ export default function BuildingGrid() {
             }
             cost={tile.cost}
             missing={tile.missing}
+            isCostHidden={tile.blocker === "maxLevel"}
             craftTime={formatDuration(tile.constructionMs)}
             canBuild={tile.blocker === null}
             onClick={() => startConstruction(tile.type)}

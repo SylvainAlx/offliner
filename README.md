@@ -38,11 +38,13 @@ une apparence générés au hasard, 10 colons et quelques ressources.
   3 h hors ligne au maximum sont comptées. L’énergie est un bilan : produite
   moins consommée.
 - **Bâtiments.** Mine de métal, ferme, réacteur, dépôt, laboratoire, habitat,
-  spatioport et radar. Seuls la mine, la ferme et le réacteur sont ouverts au
+  spatioport, radar et palais. Seuls la mine, la ferme et le réacteur sont ouverts au
   départ : les autres se débloquent planète par planète (habitat, puis dépôt
-  et laboratoire, puis radar et spatioport).
+  et laboratoire, puis radar et spatioport, enfin le palais).
   Chaque niveau coûte plus cher que le précédent, occupe une case et prend un
   temps réel proportionnel à son coût. Une seule construction à la fois.
+- **Palais.** Un seul pour tout l’empire et un seul niveau, payé aussi en
+  alimentation. Il n’apporte aucun bonus : il ouvre la section Nation.
 - **Accélération.** L’Offlinium permet de terminer une construction plus tôt,
   à raison d’1 Offlinium pour 10 secondes gagnées.
 - **Énergie et personnel.** Les bâtiments consomment de l’énergie et ont
@@ -57,6 +59,9 @@ une apparence générés au hasard, 10 colons et quelques ressources.
   spécialité qui donne un bonus. Les places sont limitées (4 pour les habitants
   de la semaine, 3 pour les rescapés) et s’agrandissent en payant de
   l’alimentation.
+- **Festin.** Pour écouler l’alimentation en trop, une planète peut servir d’un
+  coup 12 h de repas à sa population : elle produit 10 % de métal en plus
+  pendant 24 h. Un seul festin à la fois par planète.
 
 Les règles chiffrées sont regroupées dans `src/models/buildings.ts` et
 `src/utils/constants.ts`.
@@ -75,11 +80,15 @@ Les règles chiffrées sont regroupées dans `src/models/buildings.ts` et
   habitants et les succès débloqués. Il n’est pas enregistré : il se calcule en
   comparant la partie avant et après l’absence (`src/models/absenceReport.ts`),
   et attend la réponse à la question sur le temps non observé ;
-- huit bâtiments à niveaux, débloqués progressivement, avec tableau détaillé
+- neuf bâtiments, dont huit à niveaux, débloqués progressivement, avec tableau détaillé
   des prochains niveaux ;
 - accélération et annulation (remboursement complet) de la construction en
   cours, et démolition d’un niveau avec remboursement ;
-- comptoir d’échange : de l’Offlinium contre du métal ou de l’alimentation ;
+- comptoir d’échange : de l’Offlinium contre du métal ou de l’alimentation, au
+  rythme de production de la planète, sans le bonus d’un festin ;
+- festin : un bonus de métal d’une journée payé en alimentation, avec des
+  lampions au-dessus de la surface et le temps restant dans l’onglet Empire
+  (`src/models/feast.ts`) ;
 - bilan de la planète et explications sur la population, avec alertes en clair
   (énergie, personnel, famine, dépôt plein) ;
 - planète et bâtiments en pixel art générés en code : la planète dépend d’une
@@ -111,6 +120,12 @@ Les règles chiffrées sont regroupées dans `src/models/buildings.ts` et
   renomment (les planètes libres suivent, les colonies gardent leur nom) ;
 - onglet Empire : les stocks, la production et les alertes de toutes les
   planètes sur un seul écran ;
+- section Nation, ouverte par le palais : nom, devise, régime sans effet sur le
+  jeu, drapeau dessiné en pixel art (24 × 16, 16 couleurs) qui flotte sur le
+  palais, et carte de visite en PNG (1200 × 630) à partager ou à télécharger,
+  créée sur l’appareil (`src/models/nation.ts`, `src/utils/flag.ts`,
+  `src/utils/nationCard.ts`). La nation est conservée, mais masquée, si le
+  palais est démoli ;
 - score calculé sur ce que possède l’empire ;
 - explorations de l’inconnu : un vaisseau à la fois, qui rapporte du métal, de
   l’Offlinium, une épave, un rescapé ou rien du tout ;
@@ -143,7 +158,7 @@ La progression est enregistrée dans une base IndexedDB locale, gérée par
 
 La partie est organisée pour accueillir plusieurs planètes : le joueur
 (`User`) possède l’Offlinium, les habitants célèbres, le métal versé à la
-sphère de Dyson et une liste de colonies (`Colony`). Chaque colonie a sa planète, son chantier, son métal,
+sphère de Dyson, sa nation et une liste de colonies (`Colony`). Chaque colonie a sa planète, son chantier, son métal,
 son alimentation et sa population, et toutes avancent sur la même horloge
 temps réel. Les sauvegardes portent un numéro de version (`SAVE_VERSION`) :
 une sauvegarde d’une autre version n’est pas chargée, et la partie repart de
@@ -297,7 +312,7 @@ Tous les tests sont rassemblés dans `tests/`, qui reprend l’organisation de
 
 - `tests/models/` : logique de jeu. Périodes hors ligne et plafond du temps non
   observé, bâtiments et leurs courbes, économie (énergie, personnel,
-  alimentation, dépôt, population), constructions et accélération, Offlinium,
+  alimentation, dépôt, population), festin, palais et nation, constructions et accélération, Offlinium,
   expéditions et explorations, rapport de retour, spécialités, sphère de Dyson, score, signaux
   radar, dessins de la planète et des bâtiments, succès, validation des
   sauvegardes ;
@@ -305,7 +320,7 @@ Tous les tests sont rassemblés dans `tests/`, qui reprend l’organisation de
   affichée selon l’appareil, formats de nombres et de durées, noms des
   bâtiments et succès, textes par défaut des habitants ;
 - `tests/utils/` : fonctions utilitaires (formats, adresses des onglets,
-  contact) et vie de la surface (habitants qui marchent, animations) ;
+  contact), drapeau et carte de visite, et vie de la surface (habitants qui marchent, animations) ;
 - `tests/stores/` : store utilisateur (mise à jour chaque seconde,
   enregistrements, ordre des écritures, import, réinitialisation), invite
   d’installation et notes de version ;
@@ -326,8 +341,9 @@ langue de la machine.
 
 L’adresse publique, `https://offliner.vercel.app/`, est écrite dans
 `index.html` (adresse canonique, aperçus de partage, données structurées),
-`public/robots.txt` et `public/sitemap.xml` : en cas de nom de domaine, les
-changer ensemble, ainsi que dans `tests/seo/seo.test.ts`. L’image de partage
+`public/robots.txt`, `public/sitemap.xml` et `SITE_URL`
+(`src/utils/constants.ts`, pour la carte de visite de la nation) : en cas de nom de domaine, les
+changer ensemble. L’image de partage
 est `public/og-image.png` (1200 × 630). Le bloc de chargement d’`index.html`,
 lu aussi par les robots sans JavaScript, doit rester cohérent avec la page
 d’accueil.
@@ -409,6 +425,7 @@ src/
 │   ├── install/  Installation de l’application
 │   ├── layouts/  En-tête, menu, pied de page, sélecteur de planète
 │   ├── legal/    Mentions légales, une version par langue
+│   ├── nation/   Nation : identité, éditeur de drapeau, carte de visite
 │   ├── planet/   Écran de la planète : surface, bâtiments, population, bilan
 │   ├── radar/    Signaux entre joueurs
 │   ├── release/  Notes de version

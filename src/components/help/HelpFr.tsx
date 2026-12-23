@@ -3,7 +3,8 @@ import {
   RADAR_EMPTY_FACTOR,
   getExplorationChances,
 } from "../../models/exploration";
-import { formatChance } from "../../utils/format";
+import { formatChance, formatPercent } from "../../utils/format";
+import { FLAG_HEIGHT, FLAG_WIDTH } from "../../utils/flag";
 import { getSlotCost } from "../../models/slots";
 import {
   BASE_STORAGE_CAPACITY,
@@ -23,6 +24,9 @@ import {
   COLONISTS_PER_SHIP,
   COLONIZATION_COST,
   COLONIZATION_FUEL_PER_AU,
+  FEAST_DURATION_MS,
+  FEAST_MEAL_HOURS,
+  FEAST_METAL_BONUS,
   FLIGHT_MS_PER_AU,
   NIGHT_CREDIT_CAP_MS,
   NIGHT_END_HOUR,
@@ -186,7 +190,8 @@ export default function HelpFr() {
               Au comptoir d&apos;échange de la page Planète, l&apos;Offlinium
               s&apos;échange contre du métal ou de l&apos;alimentation : 1 h
               d&apos;Offlinium vaut 1 h de production de la planète affichée,
-              dans la limite de la place au dépôt.
+              dans la limite de la place au dépôt. Le bonus d&apos;un festin
+              n&apos;y compte pas.
             </li>
             <li className={bullet}>
               La nuit, entre minuit et {NIGHT_END_HOUR} h, seules{" "}
@@ -306,6 +311,11 @@ export default function HelpFr() {
             reste toujours améliorable.
           </p>
           <BuildingList requiresLabel="Nécessite :" />
+          <p className={text}>
+            Le palais n&apos;a qu&apos;un niveau et vous n&apos;en construisez
+            qu&apos;un seul, sur la planète de votre choix. C&apos;est le seul
+            bâtiment qui coûte aussi de l&apos;alimentation.
+          </p>
         </HelpSection>
 
         <HelpSection icon="🏞️" title="La vie en surface">
@@ -389,6 +399,27 @@ export default function HelpFr() {
             </li>
           </ul>
         </HelpSection>
+
+        <HelpSection icon="🏮" title="Festin">
+          <p className={text}>
+            Trop d&apos;alimentation en réserve ? Donnez un festin depuis la page
+            Planète.
+          </p>
+          <ul className={list}>
+            <li className={bullet}>
+              Il coûte {FEAST_MEAL_HOURS} h de repas de toute la population, payées
+              d&apos;un coup avec l&apos;alimentation de la planète.
+            </li>
+            <li className={bullet}>
+              La planète produit {formatPercent(FEAST_METAL_BONUS)} de métal en plus
+              pendant {FEAST_DURATION_MS / 3600000} h, même application fermée.
+            </li>
+            <li className={bullet}>
+              Un seul festin à la fois par planète. Des lampions flottent alors
+              au-dessus de la surface.
+            </li>
+          </ul>
+        </HelpSection>
       </HelpGroup>
 
       <HelpGroup title="Au-delà">
@@ -427,6 +458,33 @@ export default function HelpFr() {
               {format(SLOT_COST_FACTOR)} fois plus à chaque fois),
               et l&apos;habitant qui attendait arrive aussitôt. Sans limite de
               nombre.
+            </li>
+          </ul>
+        </HelpSection>
+
+        <HelpSection icon="🏛️" title="Nation">
+          <p className={text}>
+            Le palais ouvre l&apos;onglet Nation. Sa planète devient la capitale, et
+            son chef planétaire le chef d&apos;État.
+          </p>
+          <ul className={list}>
+            <li className={bullet}>
+              Choisissez un nom, une devise et un régime. Ils ne donnent aucun
+              bonus : suivez votre imagination.
+            </li>
+            <li className={bullet}>
+              Dessinez le drapeau sur une grille de {FLAG_WIDTH} × {FLAG_HEIGHT}{" "}
+              pixels, à partir d&apos;un modèle, au hasard ou de zéro. Il flotte
+              ensuite sur le palais.
+            </li>
+            <li className={bullet}>
+              La carte de visite réunit le drapeau et les chiffres de votre empire
+              dans une image à partager ou à télécharger. Elle est créée sur votre
+              appareil : rien n&apos;est envoyé sans vous.
+            </li>
+            <li className={bullet}>
+              Si vous démolissez le palais, la nation est masquée. Reconstruisez-le,
+              ici ou ailleurs, pour la retrouver telle quelle.
             </li>
           </ul>
         </HelpSection>

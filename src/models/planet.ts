@@ -1,4 +1,5 @@
 import {
+  BUILDINGS,
   BUILDING_TYPES,
   emptyLevels,
   isBuildingType,
@@ -96,7 +97,9 @@ export class Planet {
     if (isRecord(value.levels)) {
       for (const type of BUILDING_TYPES) {
         const level = value.levels[type];
-        if (isFiniteNumber(level) && level >= 0) this.levels[type] = Math.floor(level);
+        if (isFiniteNumber(level) && level >= 0) {
+          this.levels[type] = Math.min(Math.floor(level), BUILDINGS[type].maxLevel ?? Infinity);
+        }
       }
     }
     this.construction = loadConstruction(value.construction);

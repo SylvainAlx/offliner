@@ -5,6 +5,7 @@ import type { ExchangeResource } from "../models/exchange";
 import type { Colony } from "../models/colony";
 import type { ExpeditionCargo, TravelKind } from "../models/expedition";
 import type { BuildingType } from "../models/buildings";
+import type { NationIdentity } from "../models/nation";
 import type { NotableChanges } from "../models/notable";
 import { buildAbsenceReport, type AbsenceReport } from "../models/absenceReport";
 import { userRepository } from "../services/userRepository";
@@ -31,6 +32,10 @@ export interface UserStore {
   setActiveColony: (id: string) => boolean;
   /** Exchanges Offlinium for metal or food on the planet shown; returns the units received. */
   exchangeOfflinium: (resource: ExchangeResource, offlinium: number) => number;
+  /** Gives a feast on the planet shown, paid with its food. */
+  giveFeast: () => boolean;
+  /** Founds the nation, or changes its identity. */
+  updateNation: (identity: NationIdentity) => boolean;
   /** Gives metal of the planet shown to the Dyson sphere; returns the metal given. */
   contributeToDyson: (metal: number) => number;
   /** Sends a radar signal, signed by the planet's leader; returns it with its code, or null. */
@@ -217,6 +222,10 @@ export const useUser = create<UserStore>((set, get) => {
       });
       return received;
     },
+
+    giveFeast: () => update((user, now) => user.giveFeast(now)),
+
+    updateNation: (identity) => update((user, now) => user.updateNation(identity, now)),
 
     contributeToDyson: (metal) => {
       let given = 0;

@@ -47,6 +47,7 @@ export interface ColonyOptions {
   population?: number;
   specialists?: SpecialistCounts;
   energyBoost?: number;
+  feastEndsAt?: number | null;
 }
 
 /**
@@ -70,6 +71,8 @@ export class Colony {
   specialists: SpecialistCounts;
   /** What the Dyson sphere multiplies the energy by. Not saved either. */
   energyBoost: number;
+  /** Real time at which the feast under way ends; null without one. */
+  feastEndsAt: number | null;
 
   constructor(options: ColonyOptions) {
     this.id = options.id ?? crypto.randomUUID();
@@ -80,10 +83,17 @@ export class Colony {
     this.population = options.population ?? 0;
     this.specialists = { ...emptySpecialists(), ...options.specialists };
     this.energyBoost = options.energyBoost ?? 1;
+    this.feastEndsAt = options.feastEndsAt ?? null;
   }
 
   get economy(): Economy {
-    return computeEconomy(this.planet.levels, this.population, this.specialists, this.energyBoost);
+    return computeEconomy(
+      this.planet.levels,
+      this.population,
+      this.specialists,
+      this.energyBoost,
+      this.feastEndsAt !== null,
+    );
   }
 
   /** Real time to build a level here: engineers speed the site up. */
@@ -134,6 +144,7 @@ export class Colony {
       population: this.population,
       specialists: { ...this.specialists },
       energyBoost: this.energyBoost,
+      feastEndsAt: this.feastEndsAt,
     });
   }
 
@@ -155,6 +166,8 @@ export class Colony {
         food: isNonNegativeNumber(resources.food) ? resources.food : 0,
       },
       population: isNonNegativeNumber(value.population) ? value.population : 0,
+      // A save from before the feasts has none.
+      feastEndsAt: isFiniteNumber(value.feastEndsAt) ? value.feastEndsAt : null,
     });
   }
 }

@@ -57,6 +57,7 @@ describe("animated building sprites", () => {
       ["laboratory", 1, ["glow"]],
       ["radar", 1, ["glow"]],
       ["spaceport", 1, ["rocket"]],
+      ["palace", 1, ["glow"]],
       ["farm", 11, []],
     ];
     for (const [type, level, names] of expected) expect(parts(type, level)).toEqual(names);

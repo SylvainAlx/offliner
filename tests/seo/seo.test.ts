@@ -1,7 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-
-const SITE_URL = "https://offliner.vercel.app/";
+import { SITE_URL } from "../../src/utils/constants";
 
 const file = (path: string) => readFileSync(new URL(`../../${path}`, import.meta.url));
 const text = (path: string) => file(path).toString("utf8");

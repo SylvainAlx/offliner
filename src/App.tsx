@@ -35,6 +35,7 @@ import { useTranslation } from "react-i18next";
 // Screens opened on demand: kept out of the initial bundle. They are still
 // precached by the service worker, so they work offline.
 const Empire = lazy(() => import("./components/Empire"));
+const NationSection = lazy(() => import("./components/nation/NationSection"));
 const Help = lazy(() => import("./components/Help"));
 const Inhabitants = lazy(() => import("./components/inhabitants/Inhabitants"));
 const StarSystemView = lazy(() => import("./components/system/StarSystemView"));
@@ -102,6 +103,8 @@ function AppContent() {
             }}
           />
         );
+      case "nation":
+        return <NationSection onGoToPlanet={() => setActiveSection("planet")} />;
       case "inhabitants":
         return <Inhabitants />;
       case "system":

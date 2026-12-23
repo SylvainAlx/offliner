@@ -62,6 +62,8 @@ export function describeBuildingEffect(type: BuildingType, level: number): strin
         length: getRadarMessageLength(level),
         chance: formatChance(getExplorationChances(level).nothing),
       });
+    case "palace":
+      return i18n.t("buildings:effects.palace");
     case "habitat":
       return `${formatAmount(getPopulationMax(level))} ${POPULATION_ICON} max`;
   }

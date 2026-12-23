@@ -1,0 +1,110 @@
+{
+  "title": "Nation",
+  "subtitle": "{{regime}} · capital: {{capital}}",
+  "foundSubtitle": "The palace of {{capital}} awaits its nation: give it a name, a regime and a flag.",
+  "edit": "Edit the nation",
+  "locked": {
+    "subtitle": "Build the palace to found the nation that rules your planets.",
+    "purpose": "The palace opens the Nation section: a name, a regime, a flag to draw and a calling card to share.",
+    "example": "An example of a calling card"
+  },
+  "form": {
+    "name": "Name of the nation",
+    "motto": "Motto (optional)",
+    "mottoPlaceholder": "Far from screens, close to the stars",
+    "regime": "Regime",
+    "regimeNote": "It changes nothing in the game: pick the one you like.",
+    "flag": "Flag",
+    "save": "Save",
+    "found": "Found the nation"
+  },
+  "regimes": {
+    "republic": {
+      "label": "Stellar republic",
+      "description": "The inhabitants elect their representatives."
+    },
+    "federation": {
+      "label": "Planetary federation",
+      "description": "Each planet keeps its voice."
+    },
+    "empire": {
+      "label": "Galactic empire",
+      "description": "One throne for all the stars."
+    },
+    "kingdom": {
+      "label": "Celestial kingdom",
+      "description": "The crown passes down the generations."
+    },
+    "council": {
+      "label": "Council of elders",
+      "description": "The most experienced deliberate."
+    },
+    "technocracy": {
+      "label": "Technocracy",
+      "description": "Engineers are at the controls."
+    },
+    "commune": {
+      "label": "Free commune",
+      "description": "Everything is decided together, on the square."
+    },
+    "league": {
+      "label": "Merchant league",
+      "description": "Trade routes make the law."
+    }
+  },
+  "flag": {
+    "canvas": "Flag to draw, column {{x}} of {{width}}, row {{y}} of {{height}}. Arrows to move, space to paint.",
+    "colors": "Colors",
+    "tools": "Tools",
+    "pencil": "Pencil",
+    "fill": "Fill",
+    "undo": "Undo",
+    "random": "Random",
+    "patterns": "Start from a pattern",
+    "palette": {
+      "c0": "White",
+      "c1": "Light gray",
+      "c2": "Gray",
+      "c3": "Black",
+      "c4": "Red",
+      "c5": "Orange",
+      "c6": "Yellow",
+      "c7": "Cream",
+      "c8": "Green",
+      "c9": "Dark green",
+      "c10": "Cyan",
+      "c11": "Blue",
+      "c12": "Midnight blue",
+      "c13": "Purple",
+      "c14": "Pink",
+      "c15": "Brown"
+    },
+    "pattern": {
+      "vertical": "Vertical bands",
+      "horizontal": "Horizontal bands",
+      "disc": "Disc",
+      "cross": "Cross",
+      "diagonal": "Diagonal",
+      "triangle": "Triangle",
+      "stars": "Stars",
+      "planet": "Ringed planet"
+    }
+  },
+  "card": {
+    "capital": "Capital",
+    "leader": "Head of state",
+    "founded": "Founded on",
+    "planets": "Planets",
+    "population": "Population",
+    "score": "Score",
+    "footer": "Offliner · {{site}}",
+    "alt": "Calling card of the nation {{name}}, {{regime}}",
+    "share": "Share the card",
+    "download": "Download the picture",
+    "downloaded": "Picture downloaded.",
+    "shareText": "Meet {{name}}, my nation in Offliner.",
+    "shareFailed": "Sharing did not go through. Download the picture to send it yourself.",
+    "failed": "The picture could not be made on this device.",
+    "private": "The picture is made on your device: nothing is sent until you share it."
+  }
+}

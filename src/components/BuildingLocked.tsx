@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { useMemo, type ReactNode } from "react";
 import Card from "./ui/Card";
 import Button from "./ui/Button";
 import BuildingSprite from "./BuildingSprite";
@@ -24,6 +24,7 @@ export default function BuildingLocked({
   subtitle,
   purpose,
   onGoToPlanet,
+  children,
 }: {
   type: BuildingType;
   title: string;
@@ -31,6 +32,8 @@ export default function BuildingLocked({
   /** What the building opens, as a sentence. */
   purpose: string;
   onGoToPlanet: () => void;
+  /** More about what it opens, under the button. */
+  children?: ReactNode;
 }) {
   const { t } = useTranslation("planet");
   const planet = useActiveColony().planet;
@@ -55,7 +58,10 @@ export default function BuildingLocked({
               building: label,
               remaining: formatCountdown(construction.endsAt - now),
             })
-          : t("locked.cost", { purpose, cost: formatResources(getBuildingCost(type, 1)) })}
+          : t(BUILDINGS[type].maxLevel === 1 ? "locked.costSingle" : "locked.cost", {
+              purpose,
+              cost: formatResources(getBuildingCost(type, 1)),
+            })}
       </p>
       {isLocked && (
         <div className="mx-auto flex flex-col items-center gap-1.5">
@@ -68,6 +74,7 @@ export default function BuildingLocked({
       <div className="flex justify-center">
         <Button onClick={onGoToPlanet}>{t("locked.goToBuildings", { icon: BUILDINGS[type].icon })}</Button>
       </div>
+      {children}
     </Card>
   );
 }
