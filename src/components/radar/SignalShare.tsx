@@ -1,6 +1,7 @@
 import { useState } from "react";
 import QrCode from "../install/QrCode";
 import { renderQrCodePng } from "../../utils/qrImage";
+import { downloadBlob, slugify } from "../../utils/download";
 import i18n from "i18next";
 
 const actionClass =
@@ -8,13 +9,7 @@ const actionClass =
 
 /** File name of a downloaded QR code, from the planet's name. */
 function fileName(planetName: string): string {
-  const slug = planetName
-    .normalize("NFD")
-    .replace(/[̀-ͯ]/g, "")
-    .replace(/[^A-Za-z0-9]+/g, "-")
-    .replace(/^-|-$/g, "")
-    .toLowerCase();
-  return `signal-${slug || "offliner"}.png`;
+  return `signal-${slugify(planetName) || "offliner"}.png`;
 }
 
 /**
@@ -35,13 +30,7 @@ export default function SignalShare({ code, planetName }: { code: string; planet
   }
 
   async function download() {
-    const blob = await renderQrCodePng(code);
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = fileName(planetName);
-    link.click();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    downloadBlob(await renderQrCodePng(code), fileName(planetName));
     setStatus(i18n.t("radar:share.downloaded"));
   }
 

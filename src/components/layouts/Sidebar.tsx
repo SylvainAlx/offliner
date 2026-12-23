@@ -9,6 +9,7 @@ export type { AppSection };
 const menuItems: Array<{ id: AppSection; icon: string }> = [
   { id: "planet", icon: "🪐" },
   { id: "empire", icon: "🗺️" },
+  { id: "nation", icon: "🏛️" },
   { id: "inhabitants", icon: "👑" },
   { id: "system", icon: "☀️" },
   { id: "radar", icon: "📡" },
@@ -35,6 +36,7 @@ export default function Sidebar({
   // The star system opens once the spaceport is built.
   const isSystemUnlocked = useUser((state) => state.user.isSystemUnlocked);
   const isRadarBuilt = useUser((state) => state.user.isRadarBuilt);
+  const hasPalace = useUser((state) => state.user.capital !== undefined);
   // Inhabitants who arrived and still wait for the player to tell their story.
   const notablesToCustomize = useUser(
     (state) => state.user.notablesToCustomize,
@@ -106,14 +108,15 @@ export default function Sidebar({
             // A section opens once the building it needs exists.
             const isLocked =
               (menuItem.id === "system" && !isSystemUnlocked) ||
-              (menuItem.id === "radar" && !isRadarBuilt);
+              (menuItem.id === "radar" && !isRadarBuilt) ||
+              (menuItem.id === "nation" && !hasPalace);
             const label = t(`sections.${menuItem.id}.label`);
             const item = {
               id: menuItem.id,
               icon: isLocked ? "🔒" : menuItem.icon,
               label,
               description: isLocked
-                ? t(`sections.${menuItem.id as "system" | "radar"}.locked`)
+                ? t(`sections.${menuItem.id as "system" | "radar" | "nation"}.locked`)
                 : t(`sections.${menuItem.id}.description`),
             };
             const isActive = activeSection === item.id;
@@ -145,7 +148,7 @@ export default function Sidebar({
                   isLocked
                     ? t("common:withStatus", {
                         label,
-                        status: t(`sections.${item.id as "system" | "radar"}.lockedStatus`),
+                        status: t(`sections.${item.id as "system" | "radar" | "nation"}.lockedStatus`),
                       })
                     : badge > 0
                       ? t("common:withStatus", { label, status: badgeLabel })

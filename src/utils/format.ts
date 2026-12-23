@@ -28,6 +28,11 @@ function formatDay(ts: number): string {
   return value.charAt(0).toUpperCase() + value.slice(1);
 }
 
+/** "23 déc. 2026", "Dec 23, 2026". */
+export function formatCalendarDate(ts: number): string {
+  return new Intl.DateTimeFormat(getLanguage(), { dateStyle: "medium" }).format(new Date(ts));
+}
+
 function formatMonth(ts: number): string {
   const value = new Intl.DateTimeFormat(getLanguage(), {
     month: "long",

@@ -9,7 +9,9 @@
     "lockedOn": "Bâtiment verrouillé. Sur {{planet}}, il faut d'abord :",
     "locked": "Verrouillé",
     "build": "Construire",
-    "upgrade": "Améliorer au niveau {{level}}"
+    "upgrade": "Améliorer au niveau {{level}}",
+    "maxLevel": "Ce bâtiment n'a qu'un seul niveau : il est terminé.",
+    "elsewhere": "Un seul palais pour tout l'empire : il est déjà sur une autre de vos planètes, ou en chantier là-bas."
   },
   "detail": {
     "currentLevel": "Niveau actuel",
@@ -36,13 +38,17 @@
       "busy": "Occupé",
       "full": "Complet",
       "build": "Bâtir",
-      "level": "Niv. {{level}}"
+      "level": "Niv. {{level}}",
+      "built": "Terminé",
+      "unique": "Unique"
     },
     "status": {
       "underConstruction": "En construction → {{level}}",
       "locked": "🔒 Verrouillé",
       "level": "Niveau {{level}}",
-      "notBuilt": "Non construit"
+      "notBuilt": "Non construit",
+      "built": "Construit",
+      "elsewhere": "Sur une autre planète"
     },
     "requires": "Nécessite : {{requirements}}"
   },
@@ -60,7 +66,8 @@
     "building": "{{building}} en construction : prêt dans {{remaining}}.",
     "cost": "{{purpose}} Il coûte {{cost}} au niveau 1.",
     "requirementsOn": "Prérequis sur {{planet}} :",
-    "goToBuildings": "{{icon}} Aller aux bâtiments"
+    "goToBuildings": "{{icon}} Aller aux bâtiments",
+    "costSingle": "{{purpose}} Il coûte {{cost}}."
   },
   "demolish": {
     "inhabitantsLeaving_one": "👥 {{count}} habitant sans logement quittera la planète.",
@@ -79,7 +86,8 @@
     "recovered": "Récupéré tout de suite : <strong>{{refund}}</strong>. Une case se libère.",
     "effectAfter": "Effet après démolition : {{effect}}",
     "confirm": "Démolir",
-    "done": "Niveau {{level}} démoli : {{refund}} récupérés."
+    "done": "Niveau {{level}} démoli : {{refund}} récupérés.",
+    "palace": "🏛️ La nation sera masquée jusqu'à la reconstruction du palais. Son drapeau et son identité sont conservés."
   },
   "exchange": {
     "title": "Comptoir d'échange",
@@ -91,6 +99,21 @@
     "done": "Échange fait : {{offlinium}} {{offliniumIcon}} contre {{received}} {{icon}}.",
     "button": "Échanger"
   },
+  "feast": {
+    "title": "Festin",
+    "subtitle": "{{hours}} h de repas servis d'un coup, et la planète produit +{{bonus}} de métal pendant {{duration}}.",
+    "cost": "Coût",
+    "stock": "En réserve : {{food}} {{icon}}",
+    "gain": "Gain au rythme actuel",
+    "gainValue": "environ +{{metal}} {{icon}}",
+    "button": "Donner un festin",
+    "running": "La planète est en fête : +{{metal}} {{icon}}/h. Fin dans {{remaining}}.",
+    "noInhabitants": "Il n'y a personne à inviter sur cette planète.",
+    "missing": "Il manque {{missing}} {{icon}}.",
+    "depot": "Le dépôt ne peut contenir que {{capacity}} {{icon}} : améliorez-le pour pouvoir donner un festin.",
+    "deficit": "Les habitants mangent plus que ce qui est produit : un festin rapproche la famine.",
+    "metalFull": "Le dépôt est plein de métal : le bonus serait perdu tant qu'il n'y a pas de place."
+  },
   "balance": {
     "title": "Bilan de la planète",
     "perHour": "{{value}} /h",
@@ -100,6 +123,7 @@
     "production": "Production",
     "food": "{{produced}} produits · {{eaten}} mangés",
     "offlinium": "Offlinium hors ligne",
+    "feast": "Festin en cours : +{{bonus}}",
     "allPlanets": "Toutes vos planètes réunies",
     "running": "Fonctionnement",
     "yield": "Rendement {{factor}}",
@@ -128,7 +152,9 @@
     "notBuilt": "{{building}}, pas encore construit",
     "upgradable": "{{state}}, amélioration possible",
     "legend": "Touchez un bâtiment pour le construire ou l'améliorer, un habitant célèbre pour savoir qui c'est. <up/> = amélioration possible · <lock/> = prérequis manquants.",
-    "lock": "cadenas"
+    "lock": "cadenas",
+    "built": "{{building}}, construit",
+    "shipAway": "{{state}}, vaisseau en vol"
   },
   "population": {
     "title": "Population",

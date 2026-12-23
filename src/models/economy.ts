@@ -10,6 +10,7 @@ import {
   type StorageCapacity,
   type BuildingType,
 } from "./buildings";
+import { getFeastFactor } from "./feast";
 import type { Planet } from "./planet";
 import type { ColonyResources } from "./colony";
 import {
@@ -47,18 +48,22 @@ export interface Economy {
   offliniumMultiplier: number;
   /** Population growth factor: 1 + the medics' bonus. */
   growthFactor: number;
+  /** What a feast multiplies the metal by, already counted in metalPerHour. */
+  feastFactor: number;
 }
 
 /**
  * The economy of a planet: its buildings, its inhabitants and the specialists
  * living there (geologists, agronomists, physicists, logisticians, medics).
- * `energyBoost` multiplies the energy produced (the Dyson sphere).
+ * `energyBoost` multiplies the energy produced (the Dyson sphere), and a feast
+ * the metal.
  */
 export function computeEconomy(
   levels: BuildingLevels,
   population: number,
   specialists?: SpecialistCounts,
   energyBoost = 1,
+  isFeasting = false,
 ): Economy {
   let energyProduced = 0;
   let energyConsumed = 0;
@@ -87,6 +92,7 @@ export function computeEconomy(
   const staffFactor =
     staffRequired <= 0 ? 1 : Math.min(1, Math.floor(population) / staffRequired);
   const productionFactor = Math.min(energyFactor, staffFactor);
+  const feastFactor = getFeastFactor(isFeasting);
 
   return {
     energyProduced,
@@ -96,7 +102,9 @@ export function computeEconomy(
     staffFactor,
     productionFactor,
     metalPerHour:
-      (BASE_METAL_PER_HOUR + metal * productionFactor) * getSpecialtyFactor(specialists, "geologist"),
+      (BASE_METAL_PER_HOUR + metal * productionFactor) *
+      getSpecialtyFactor(specialists, "geologist") *
+      feastFactor,
     foodPerHour:
       (BASE_FOOD_PER_HOUR + food * productionFactor) * getSpecialtyFactor(specialists, "agronomist"),
     foodEatenPerHour: population * FOOD_PER_INHABITANT_PER_HOUR,
@@ -108,6 +116,7 @@ export function computeEconomy(
     offliniumMultiplier:
       1 + LABORATORY_BONUS_PER_LEVEL * levels.laboratory * productionFactor,
     growthFactor: getSpecialtyFactor(specialists, "medic"),
+    feastFactor,
   };
 }
 
@@ -120,10 +129,27 @@ export interface RealTimeState {
   specialists?: SpecialistCounts;
   /** What the Dyson sphere multiplies the energy by; 1 when left out. */
   energyBoost?: number;
+  /** Real time at which the feast ends; null or left out without one. */
+  feastEndsAt?: number | null;
+}
+
+/** advanceRealTime() clears a feast at its end: one still set is under way. */
+function isFeasting(state: RealTimeState): boolean {
+  return (state.feastEndsAt ?? null) !== null;
+}
+
+function endFeastIfDue(state: RealTimeState, now: number): void {
+  if (typeof state.feastEndsAt === "number" && state.feastEndsAt <= now) state.feastEndsAt = null;
 }
 
 function computeStateEconomy(state: RealTimeState): Economy {
-  return computeEconomy(state.planet.levels, state.population, state.specialists, state.energyBoost);
+  return computeEconomy(
+    state.planet.levels,
+    state.population,
+    state.specialists,
+    state.energyBoost,
+    isFeasting(state),
+  );
 }
 
 export interface CompletedConstruction {
@@ -135,7 +161,7 @@ export interface CompletedConstruction {
 /**
  * Brings the planet from `fromMs` to `toMs` (real time), in place: metal and
  * food production, food eaten, population growth or starvation, and the end
- * of the construction in progress, at its exact time. The economy changes
+ * of the construction and of the feast in progress, at their exact time. The economy changes
  * continuously with the population, so it is computed in steps of
  * SIMULATION_STEP_MS: a week away is about 10 000 steps.
  */
@@ -152,16 +178,19 @@ export function advanceRealTime(
   if (due && due.endsAt <= fromMs) {
     finish(state, completed);
   }
+  endFeastIfDue(state, fromMs);
 
   while (now < toMs) {
     const construction = state.planet.construction;
     let next = Math.min(toMs, now + SIMULATION_STEP_MS);
     if (construction && construction.endsAt > now) next = Math.min(next, construction.endsAt);
+    if (state.feastEndsAt) next = Math.min(next, state.feastEndsAt);
 
     applyStep(state, (next - now) / HOUR_MS);
     now = next;
 
     if (construction && construction.endsAt <= now) finish(state, completed);
+    endFeastIfDue(state, now);
   }
 
   return completed;

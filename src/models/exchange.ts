@@ -7,7 +7,8 @@ export type ExchangeResource = "metal" | "food";
 /**
  * The exchange rate of a planet: one hour of Offlinium (what the player earns
  * in an hour offline, laboratory bonus included) is worth one hour of the
- * planet's production (energy and staff included) of the chosen resource.
+ * planet's production (energy and staff included) of the chosen resource. A
+ * feast does not count: it rewards what the mines dig, not hoarded Offlinium.
  */
 export interface ExchangeQuote {
   offliniumPerHour: number;
@@ -28,7 +29,7 @@ export function getExchangeQuote(
 ): ExchangeQuote {
   const economy = colony.economy;
   const offliniumPerHour = OFFLINIUM_PER_HOUR * offliniumMultiplier;
-  const resourcePerHour = resource === "metal" ? economy.metalPerHour : economy.foodPerHour;
+  const resourcePerHour = resource === "metal" ? economy.metalPerHour / economy.feastFactor : economy.foodPerHour;
   const rate = offliniumPerHour > 0 ? resourcePerHour / offliniumPerHour : 0;
   const freeCapacity = Math.max(0, Math.floor(economy.storageCapacity[resource] - colony.resources[resource]));
   const maxByDepot = rate > 0 ? Math.floor(freeCapacity / rate) : 0;

@@ -46,6 +46,8 @@ import {
   getSpecialtyFactor,
   SPECIALTY_BONUS,
 } from "./specialty";
+import { giveFeast } from "./feast";
+import { foundNation, loadNation, type Nation, type NationIdentity } from "./nation";
 import { getScore } from "./score";
 import {
   getAchievementReward,
@@ -54,8 +56,10 @@ import {
   type AchievementRecords,
 } from "./achievement";
 import {
+  BUILDINGS,
   getBuildingCost,
   getRadarMessageLength,
+  isAtMaxLevel,
   isBuildingLocked,
   type BuildingType,
 } from "./buildings";
@@ -100,7 +104,7 @@ import {
   type DysonProgress,
 } from "./dyson";
 /** Why a building level cannot be started right now. */
-export type ConstructionBlocker = "locked" | "busy" | "noField" | "resources" | null;
+export type ConstructionBlocker = "maxLevel" | "elsewhere" | "locked" | "busy" | "noField" | "resources" | null;
 
 /** Why a level cannot be demolished: nothing built, or the level is being built. */
 export type DemolitionBlocker = "notBuilt" | "underConstruction" | null;
@@ -280,6 +284,8 @@ export class User {
   weeklySlotsUnlocked: number;
   /** Metal given to the Dyson sphere (models/dyson). */
   dysonMetal: number;
+  /** The nation, once founded; kept even without its palace. */
+  nation: Nation | null;
 
   constructor(name = "Joueur", now = Date.now()) {
     this.name = name;
@@ -315,6 +321,7 @@ export class User {
     this.rescueSlotsUnlocked = 0;
     this.weeklySlotsUnlocked = 0;
     this.dysonMetal = 0;
+    this.nation = null;
   }
 
   // --- Colonies -----------------------------------------------------------
@@ -441,10 +448,21 @@ export class User {
 
   // --- Constructions (one site per colony) ---------------------------------
 
+  /** Whether another planet has, or is building, the only one of its kind. */
+  isBuiltElsewhere(type: BuildingType, colony: Colony = this.activeColony): boolean {
+    if (!BUILDINGS[type].isUnique) return false;
+    return this.colonies.some(
+      ({ id, planet }) =>
+        id !== colony.id && (planet.levels[type] > 0 || planet.construction?.type === type),
+    );
+  }
+
   getConstructionBlocker(
     type: BuildingType,
     colony: Colony = this.activeColony,
   ): ConstructionBlocker {
+    if (isAtMaxLevel(type, colony.planet.levels[type])) return "maxLevel";
+    if (this.isBuiltElsewhere(type, colony)) return "elsewhere";
     // A construction already under way is never locked.
     if (
       colony.planet.construction?.type !== type &&
@@ -959,6 +977,30 @@ export class User {
     return received;
   }
 
+  // --- Feast ---------------------------------------------------------------
+
+  /** Gives a feast on a planet, paid with its food. Call advance() first. */
+  giveFeast(now: number, colonyId = this.activeColonyId): boolean {
+    const colony = this.getColony(colonyId);
+    return colony ? giveFeast(colony, now) : false;
+  }
+
+  // --- Nation --------------------------------------------------------------
+
+  /** The planet where the palace stands; undefined without one. */
+  get capital(): Colony | undefined {
+    return this.colonies.find((colony) => colony.planet.levels.palace > 0);
+  }
+
+  /** Founds the nation, or changes its identity. Refused without a palace. */
+  updateNation(identity: NationIdentity, now: number): boolean {
+    if (!this.capital) return false;
+    const nation = foundNation(identity, this.nation?.foundedAt ?? now);
+    if (!nation) return false;
+    this.nation = nation;
+    return true;
+  }
+
   // --- Dyson sphere ----------------------------------------------------------
 
   get dyson(): DysonProgress {
@@ -1235,6 +1277,7 @@ export class User {
     copy.rescueSlotsUnlocked = this.rescueSlotsUnlocked;
     copy.weeklySlotsUnlocked = this.weeklySlotsUnlocked;
     copy.dysonMetal = this.dysonMetal;
+    copy.nation = this.nation && { ...this.nation };
     return copy;
   }
 
@@ -1268,6 +1311,9 @@ export class User {
     if (isNonNegativeNumber(parsed.dysonMetal)) {
       this.dysonMetal = Math.min(DYSON_TOTAL_COST, Math.floor(parsed.dysonMetal));
     }
+
+    // A save from before the palace has no nation.
+    this.nation = loadNation(parsed.nation);
 
     // Expeditions only from known colonies, towards planets of the system or,
     // for explorations, the unknown.

@@ -2,6 +2,7 @@
   "title": "Empire",
   "subtitle": "The resources and production of all your planets, added up.",
   "siteFree": "Construction site free",
+  "feast": "Feast under way · done in {{remaining}}",
   "endsIn": "· done in",
   "total_one": "Empire total · {{count}} planet",
   "total_other": "Empire total · {{count}} planets",

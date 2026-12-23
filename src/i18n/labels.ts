@@ -1,6 +1,7 @@
 import i18n from "i18next";
 import type { AchievementCategory, AchievementId, AchievementTier } from "../models/achievement";
-import type { BuildingType } from "../models/buildings";
+import { BUILDINGS, type BuildingType } from "../models/buildings";
+import type { Regime } from "../models/nation";
 import type { ExpeditionKind } from "../models/expedition";
 import type { ResourceType } from "../models/resources";
 import type { SignalError } from "../models/signal";
@@ -24,9 +25,16 @@ export const buildingLabel = (type: BuildingType) => i18n.t(`buildings:types.${t
 export const buildingDescription = (type: BuildingType) =>
   i18n.t(`buildings:types.${type}.description`);
 
-/** "Mine de métal niv. 3". */
+/** "Mine de métal niv. 3"; just "Palais" for a building with a single level. */
 export const buildingLevelLabel = (type: BuildingType, level: number) =>
-  i18n.t("buildings:requirement", { building: buildingLabel(type), level });
+  BUILDINGS[type].maxLevel === 1
+    ? buildingLabel(type)
+    : i18n.t("buildings:requirement", { building: buildingLabel(type), level });
+
+export const regimeLabel = (regime: Regime) => i18n.t(`nation:regimes.${regime}.label`);
+
+export const regimeDescription = (regime: Regime) =>
+  i18n.t(`nation:regimes.${regime}.description`);
 
 export const achievementTitle = (id: AchievementId) => i18n.t(`achievements:items.${id}.title`);
 

@@ -1,5 +1,5 @@
 import { useUser } from "../../stores/userStore";
-import { getRequirements, type BuildingType } from "../../models/buildings";
+import { getRequirements, isAtMaxLevel, type BuildingType } from "../../models/buildings";
 import {
   RESOURCE_ICONS,
   formatAmount,
@@ -22,6 +22,15 @@ export default function BuildingActions({ type }: { type: BuildingType }) {
   const construction = colony.planet.construction;
 
   if (construction?.type === type) return <ConstructionControls />;
+
+  // The only one of its kind stands here, or on another planet.
+  if (isAtMaxLevel(type, colony.planet.levels[type]) || user.isBuiltElsewhere(type, colony)) {
+    return (
+      <p className="m-0 rounded-xl border border-(--accent-border) bg-(--accent-bg) p-3 text-[0.8rem] text-(--gray-800)">
+        {colony.planet.levels[type] > 0 ? t("actions.maxLevel") : t("actions.elsewhere")}
+      </p>
+    );
+  }
 
   const nextLevel = colony.getNextLevel(type);
   const cost = colony.getNextCost(type);

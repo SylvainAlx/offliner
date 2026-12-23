@@ -335,6 +335,21 @@ code {
   animation: fx-glow calc(1.6s * var(--fx-slowness, 1)) steps(1) infinite;
 }
 
+/* The lanterns of a feast (SurfaceLanterns.tsx), lit in turn. */
+@keyframes feast-lantern {
+  50% {
+    opacity: 0.45;
+  }
+}
+
+.feast-lantern {
+  animation: feast-lantern 2.4s steps(1) infinite;
+}
+
+.feast-lantern-late {
+  animation-delay: -1.2s;
+}
+
 /* The spaceport's rocket leaving its pad, or coming back to it. */
 @keyframes ship-liftoff {
   0%,
@@ -383,6 +398,7 @@ code {
   .fx-smokeLate,
   .fx-cart,
   .fx-glow,
+  .feast-lantern,
   .ship-landing {
     animation: none;
   }

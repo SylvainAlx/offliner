@@ -8,6 +8,7 @@ export type AppSection =
   | "account"
   | "planet"
   | "empire"
+  | "nation"
   | "inhabitants"
   | "system"
   | "radar"
@@ -21,6 +22,7 @@ export const DEFAULT_SECTION: AppSection = "planet";
 export const SECTION_SLUGS: Record<AppSection, string> = {
   planet: "planete",
   empire: "empire",
+  nation: "nation",
   inhabitants: "habitants",
   system: "systeme",
   radar: "communications",

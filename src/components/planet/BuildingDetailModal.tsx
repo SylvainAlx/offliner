@@ -37,7 +37,9 @@ export default function BuildingDetailModal({
   const { t } = useTranslation(["planet", "common"]);
   const colony = useUser((state) => state.user.activeColony);
   const definition = type ? BUILDINGS[type] : null;
-  const levels = Array.from({ length: LEVELS_SHOWN }, (_, index) => level + 1 + index);
+  const levels = Array.from({ length: LEVELS_SHOWN }, (_, index) => level + 1 + index).filter(
+    (next) => next <= (definition?.maxLevel ?? Infinity),
+  );
 
   return (
     <Modal
@@ -67,7 +69,7 @@ export default function BuildingDetailModal({
             <dd className="m-0 text-(--gray-900)">{describeStaff(type, level)}</dd>
           </dl>
 
-          <div className="mt-4 overflow-x-auto rounded-xl border border-(--gray-100)">
+          {levels.length > 0 && <div className="mt-4 overflow-x-auto rounded-xl border border-(--gray-100)">
             <table className="w-full border-collapse font-(--mono) text-[0.72rem] text-(--gray-600)">
               <thead className="bg-(--gray-50)">
                 <tr>
@@ -100,7 +102,7 @@ export default function BuildingDetailModal({
                 ))}
               </tbody>
             </table>
-          </div>
+          </div>}
           <p className="mt-2 text-[0.72rem] text-(--gray-500)">
             {t("detail.solar", { energy: SOLAR_ENERGY_PER_LEVEL, icon: ENERGY_ICON })}
           </p>

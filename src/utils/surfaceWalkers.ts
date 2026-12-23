@@ -45,17 +45,19 @@ export function getWalkerCount(population: number): number {
   return Math.min(MAX_WALKERS, Math.max(1, Math.floor(inhabitants / INHABITANTS_PER_WALKER)));
 }
 
-function standAt(x: number): Position {
-  return { x, y: Math.round(surfaceY(x)) + WALKER_DEPTH };
+function standAt(x: number, depth: number): Position {
+  return { x, y: Math.round(surfaceY(x)) + depth };
 }
 
 /**
  * The walkers of a colony: its leader first, then its notable inhabitants from
- * the newest, then anonymous ones drawn from the planet's seed.
+ * the newest, then anonymous ones drawn from the planet's seed. They walk at
+ * `depth` below the horizon: further down on the capital.
  */
 export function getSurfaceWalkers(
   colony: { id: string; population: number; planetSeed: string },
   notables: readonly Notable[],
+  depth = WALKER_DEPTH,
 ): SurfaceWalker[] {
   const residents = notables
     .filter((notable) => notable.colonyId === colony.id)
@@ -74,9 +76,9 @@ export function getSurfaceWalkers(
       id: notable?.id ?? seed,
       seed,
       notable,
-      from: standAt(center - BEAT_HALF_WIDTH),
-      to: standAt(center + BEAT_HALF_WIDTH),
-      rest: standAt(center),
+      from: standAt(center - BEAT_HALF_WIDTH, depth),
+      to: standAt(center + BEAT_HALF_WIDTH, depth),
+      rest: standAt(center, depth),
       durationS,
       // Negative: already on its way, and not in step with the others.
       delayS: -Math.round(random() * durationS * 20) / 10,

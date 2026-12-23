@@ -21,6 +21,8 @@ interface CraftTileProps {
   cost: ResourceAmounts;
   /** Resources still missing: shown in red in the cost. */
   missing: ResourceAmounts;
+  /** Nothing left to build: neither cost nor time to show. */
+  isCostHidden?: boolean;
   craftTime: string;
   canBuild: boolean;
   onClick: () => void;
@@ -44,6 +46,7 @@ export function CraftTile({
   requirement,
   cost,
   missing,
+  isCostHidden = false,
   craftTime,
   canBuild,
   onClick,
@@ -71,7 +74,7 @@ export function CraftTile({
         <p className="m-0 text-[0.7rem] leading-snug text-(--gray-700)">{requirement}</p>
       )}
 
-      <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 font-(--mono) text-[0.7rem]">
+      {!isCostHidden && <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 font-(--mono) text-[0.7rem]">
         {costParts.map(([type, value]) => (
           <span
             key={type}
@@ -82,7 +85,7 @@ export function CraftTile({
           </span>
         ))}
         <span className="text-(--gray-500)">⏱️ {craftTime}</span>
-      </div>
+      </div>}
 
       <div className="mt-auto flex gap-1.5">
         <button

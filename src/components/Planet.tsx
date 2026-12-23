@@ -7,6 +7,7 @@ import ConstructionInProgress from "./planet/ConstructionInProgress";
 import BuildingGrid from "./planet/BuildingGrid";
 import PlanetBalance from "./planet/PlanetBalance";
 import OffliniumExchange from "./planet/OffliniumExchange";
+import FeastPanel from "./planet/FeastPanel";
 import PopulationPanel from "./planet/PopulationPanel";
 import PlanetLeader from "./planet/PlanetLeader";
 import PlanetRename from "./planet/PlanetRename";
@@ -59,6 +60,7 @@ export default function Planet({ onOpenInhabitants }: { onOpenInhabitants: () =>
       {view === "list" && <BuildingGrid />}
       <PopulationPanel />
       <PlanetBalance />
+      <FeastPanel />
       <OffliniumExchange />
     </Card>
   );

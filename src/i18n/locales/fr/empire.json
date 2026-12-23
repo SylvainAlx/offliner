@@ -2,6 +2,7 @@
   "title": "Empire",
   "subtitle": "Les ressources et la production de toutes vos planètes, additionnées.",
   "siteFree": "Chantier libre",
+  "feast": "Festin en cours · fin dans {{remaining}}",
   "endsIn": "· fin dans",
   "total_one": "Total de l'empire · {{count}} planète",
   "total_other": "Total de l'empire · {{count}} planètes",

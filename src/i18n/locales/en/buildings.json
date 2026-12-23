@@ -31,6 +31,10 @@
     "radar": {
       "label": "Radar",
       "description": "Sends signals into space and picks up those of other planets: each level allows a longer message. It also guides the explorations that leave from here: they come back empty less often."
+    },
+    "palace": {
+      "label": "Palace",
+      "description": "The seat of your nation, only one for the whole empire: its planet becomes the capital. It opens the Nation section and gives no bonus."
     }
   },
   "requirement": "{{building}} lvl {{level}}",
@@ -40,6 +44,7 @@
     "spaceportRange": "Range {{range}} AU · cargo {{cargo}}",
     "spaceportNeighbors_one": "Whole system + {{count}} neighbor · cargo {{cargo}}",
     "spaceportNeighbors_other": "Whole system + {{count}} neighbors · cargo {{cargo}}",
-    "radar": "{{length}}-character messages · {{chance}} empty explorations"
+    "radar": "{{length}}-character messages · {{chance}} empty explorations",
+    "palace": "Opens the Nation section"
   }
 }

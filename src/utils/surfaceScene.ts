@@ -18,6 +18,9 @@ export const SCENE_WIDTH = 136;
 export const SCENE_HEIGHT = 98;
 /** The planet screen is taller: the inhabitants walk below the buildings. */
 export const SURFACE_SCENE_HEIGHT = 106;
+/** The palace has a row of its own, in front: its planet's scene is taller. */
+export const PALACE_ROW_HEIGHT = 28;
+export const CAPITAL_SCENE_HEIGHT = SURFACE_SCENE_HEIGHT + PALACE_ROW_HEIGHT;
 /** Highest point of the horizon. */
 const HORIZON_TOP = 30;
 const HORIZON_RADIUS = 200;
@@ -48,13 +51,14 @@ export function surfaceY(x: number): number {
 
 interface Slot {
   x: number;
-  /** 0: back row, near the horizon; 1: front row. */
-  row: 0 | 1;
+  /** 0: back row, near the horizon; 1: front row; 2: the palace, before them. */
+  row: 0 | 1 | 2;
 }
 
 /**
  * Where each building stands: four in the back row, four in the front row,
- * so that every building stays large enough to be read and tapped.
+ * so that every building stays large enough to be read and tapped. The palace
+ * stands alone in the middle, before the others.
  */
 const SLOTS: Record<BuildingType, Slot> = {
   habitat: { x: 17, row: 0 },
@@ -65,8 +69,9 @@ const SLOTS: Record<BuildingType, Slot> = {
   farm: { x: 51, row: 1 },
   reactor: { x: 85, row: 1 },
   depot: { x: 119, row: 1 },
+  palace: { x: CENTER_X, row: 2 },
 };
-const ROW_DEPTH = [19, 46];
+const ROW_DEPTH = [19, 46, 74];
 
 /** The bottom center of a building: where it touches the ground. */
 export function getBuildingAnchor(type: BuildingType): { x: number; y: number } {

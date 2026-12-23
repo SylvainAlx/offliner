@@ -17,6 +17,12 @@
       "label": "Empire",
       "description": "All your planets at a glance"
     },
+    "nation": {
+      "label": "Nation",
+      "description": "Flag and calling card",
+      "locked": "Build the palace",
+      "lockedStatus": "locked, build the palace"
+    },
     "inhabitants": {
       "label": "Inhabitants",
       "description": "Leader and notables"

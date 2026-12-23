@@ -393,6 +393,30 @@ function drawRadar(canvas: Canvas, tier: number, layers: Layers): void {
   }
 }
 
+function drawPalace(canvas: Canvas, _tier: number, layers: Layers): void {
+  // Two wings under golden roofs.
+  for (const x of [2, 21]) {
+    canvas.wall(x, 10, 9, 6, "#f8fafc", "#e2e8f0", "#94a3b8");
+    canvas.rect(x, 9, 9, 1, "#f59e0b");
+    canvas.dots([[x + 2, 12], [x + 4, 12], [x + 6, 12], [x + 2, 13], [x + 4, 13], [x + 6, 13]], "#7c3aed");
+  }
+  // The great hall and its columns.
+  canvas.wall(10, 9, 12, 7, "#ffffff", "#cbd5e1", "#94a3b8");
+  for (const x of [11, 13, 18, 20]) canvas.rect(x, 9, 1, 7, "#ffffff");
+  canvas.rect(15, 11, 2, 5, "#78350f");
+  canvas.rect(9, 8, 14, 1, "#fbbf24");
+  // The dome and its flagpole.
+  canvas.rect(11, 7, 10, 1, "#a78bfa");
+  canvas.rect(12, 5, 8, 2, "#8b5cf6");
+  canvas.rect(13, 4, 6, 1, "#a78bfa");
+  canvas.dots([[13, 5], [13, 6], [14, 4]], "#ddd6fe");
+  canvas.rect(16, 1, 1, 3, "#fbbf24");
+  // The steps.
+  canvas.rect(1, 16, 30, 1, "#e5e7eb");
+  canvas.rect(12, 16, 8, 1, "#dc2626");
+  layers.glow()?.dots([[4, 12], [8, 13], [23, 13], [27, 12]], "#fde68a");
+}
+
 const DRAWERS: Record<BuildingType, (canvas: Canvas, tier: number, layers: Layers) => void> = {
   metalMine: drawMine,
   farm: drawFarm,
@@ -402,6 +426,7 @@ const DRAWERS: Record<BuildingType, (canvas: Canvas, tier: number, layers: Layer
   habitat: drawHabitat,
   spaceport: drawSpaceport,
   radar: drawRadar,
+  palace: drawPalace,
 };
 
 /** 0, 1 or 2: the look a building has at this level. */
